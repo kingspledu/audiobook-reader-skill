@@ -1,0 +1,15 @@
+{
+  "schema": "drama-review-1",
+  "book_sha256": "8f7001abb88fab114fe2fa9eb2998b27ad46f2fc2c4f11879aee734746629dbb",
+  "reviewed_by": "Original fixture author",
+  "review_evidence": "Authored two-chapter example text and context reviewed for reproducibility. No actual Canvas generation or listening.",
+  "checks": [
+    "source_preservation",
+    "speaker_and_profile",
+    "cue_links",
+    "sentence_acting",
+    "continuity"
+  ],
+  "semantic_review": "operator attestation; not automatically proven",
+  "actual_audio_listening": false
+}

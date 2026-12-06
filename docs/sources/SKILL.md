@@ -38,6 +38,8 @@ Whisper 노래방식 재생은 [타이밍→단어→문장 연결 규약](refer
 
 ## 현재 프로필 제한
 
+추가 제작 영역은 [전체 제작 리소스](references/COMPLETE_PRODUCTION_RESOURCES.md)를 읽는다. PDF 쪽수/OCR·교정, 캐릭터 승인·4×4 장면/분리, 임의 장·권·부록 읽기, 다중 문맥 어휘, 연결 인쇄/PDF, 전체장 순차 TTS HTML, Canvas 입력량/시간 도구와 창작 예제가 포함된다. 확장 읽기는 `scripts/production_kit.py reader`이며 기존 프로필을 덮어쓰지 않는다. 책별 실제 자산·모델 실행·청취는 별도 입력과 검증이다.
+
 기본 읽기 생성기·전체 파이프라인은 영어 토큰과 1~29장·3권을 기준으로 한다. 이미 존재하는 읽기 사이트의 30장 이후는 매뉴얼의 `scripts/incremental_audio.py`로 장·권을 명시해 추가한다(현재 1~99장). 기존 catalog와 본문을 보존하고 빈 staging에서 작업한다. 다른 언어·권수는 문서의 고정값을 모두 수정하고 시험한다. TTS 생성기가 한국어를 지원해도 읽기 도구의 한국어 정렬까지 검증된 것은 아니다. `--real-speech` 스모크는 과거 책의 로컬 fixture를 요구하므로 공개 기본 시험에는 사용하지 않는다.
 
 `python scripts/validate_package.py`로 포함 파일과 해시를 검사한다. 작업공간에서 `python production/smoke_template.py` 및 브라우저 시험을 수행한다. Canvas 생성·사람 청취·휴대폰 잠금 재생을 자동 시험 통과로 대체하지 않는다.

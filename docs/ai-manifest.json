@@ -1,6 +1,6 @@
 {
   "schema": "audiobook-playbook-1",
-  "manual_revision": 2,
+  "manual_revision": 3,
   "date": "2026-12-06",
   "canonical_url": "https://kingspledu.github.io/audiobook-reader-skill/",
   "start_here": "llms.txt",
@@ -8,17 +8,19 @@
   "verification": "verification.json",
   "review_example": "review-example/",
   "production_contract": "dramatic-tts-2",
+  "supplementary_resources": "production-kit/",
+  "supplementary_manifest": "production-kit/resources.json",
   "scope": {
     "language": "English alignment profile; TTS can use input language",
-    "fresh_reader": "chapters 1..29, 3 volumes",
+    "fresh_reader": "legacy profile chapters 1..29, 3 volumes; extended production_kit reader accepts explicit positive chapter/volume numbers",
     "incremental": "explicit existing HTML chapters 1..99"
   },
   "source_archive": {
     "url": "reproduction-source.zip",
-    "bytes": 497589,
-    "sha256": "3b900de9085d5738cdbf8ec06a60355bf83da4954b27ef66be08fcaad1654f06"
+    "bytes": 1495998,
+    "sha256": "bfa8f02bf6b32f191f7d57fe47ac579bd3bdc92ca03d7818c0dc2c0818103dfc"
   },
-  "manual_sha256": "12b664ca0f4221f3493023944a5ad521533f1728bf022e98f6b58eeb041f17ac",
+  "manual_sha256": "ec19180814722e11efbc21998d262c10feec3b80ce2155ac79ac380b0fbea218",
   "documents": [
     {
       "source": "assets/gemini-canvas-tts/assets/demo-drama/script-review/DRAMA_SCRIPT.md",
@@ -57,12 +59,40 @@
       "url": "reference/README.html"
     },
     {
+      "source": "references/ALL_CHAPTER_CANVAS.md",
+      "url": "reference/references-ALL_CHAPTER_CANVAS.html"
+    },
+    {
       "source": "references/AUDIOBOOK_READER_TEMPLATE_KO.md",
       "url": "reference/references-AUDIOBOOK_READER_TEMPLATE_KO.html"
     },
     {
+      "source": "references/CANVAS_CAPACITY_TEST.md",
+      "url": "reference/references-CANVAS_CAPACITY_TEST.html"
+    },
+    {
+      "source": "references/CHARACTER_CONTINUITY.md",
+      "url": "reference/references-CHARACTER_CONTINUITY.html"
+    },
+    {
+      "source": "references/COMPLETE_PRODUCTION_RESOURCES.md",
+      "url": "reference/references-COMPLETE_PRODUCTION_RESOURCES.html"
+    },
+    {
+      "source": "references/CONTEXT_VOCABULARY.md",
+      "url": "reference/references-CONTEXT_VOCABULARY.html"
+    },
+    {
       "source": "references/DRAMATIC_SCRIPT_REVIEW.md",
       "url": "reference/references-DRAMATIC_SCRIPT_REVIEW.html"
+    },
+    {
+      "source": "references/EXTENDED_READER.md",
+      "url": "reference/references-EXTENDED_READER.html"
+    },
+    {
+      "source": "references/ILLUSTRATION_4X4.md",
+      "url": "reference/references-ILLUSTRATION_4X4.html"
     },
     {
       "source": "references/IMPROVEMENT_EXECUTION_REPORT_KO.md",
@@ -81,6 +111,10 @@
       "url": "reference/references-PARAGRAPH_JUMP_CUTS.html"
     },
     {
+      "source": "references/PRINT_READER_PDF.md",
+      "url": "reference/references-PRINT_READER_PDF.html"
+    },
+    {
       "source": "references/PRODUCTION_PLAYBOOK_KO.md",
       "url": "reference/references-PRODUCTION_PLAYBOOK_KO.html"
     },
@@ -95,6 +129,10 @@
     {
       "source": "references/REPRODUCIBILITY_REPORT_KO.md",
       "url": "reference/references-REPRODUCIBILITY_REPORT_KO.html"
+    },
+    {
+      "source": "references/SCAN_SOURCE_RECONSTRUCTION.md",
+      "url": "reference/references-SCAN_SOURCE_RECONSTRUCTION.html"
     },
     {
       "source": "references/START_HERE.md",
@@ -325,6 +363,12 @@
       "sha256": "16e5147208773ebb6974d1dee1014d56ae65a03b99d5d3d94f39ac6c09419f4d"
     },
     {
+      "path": "assets/gemini-canvas-tts/scripts/build_all_chapters.py",
+      "url": "sources/assets/gemini-canvas-tts/scripts/build_all_chapters.py",
+      "bytes": 7474,
+      "sha256": "ce1ee2da8e349da24d6cce924dca620a2bed90a95cf2d587b6d4db605acc133f"
+    },
+    {
       "path": "assets/gemini-canvas-tts/scripts/copy_site.py",
       "url": "sources/assets/gemini-canvas-tts/scripts/copy_site.py",
       "bytes": 3709,
@@ -395,6 +439,180 @@
       "url": "sources/assets/gemini-canvas-tts/SKILL.md",
       "bytes": 8603,
       "sha256": "16a260eaf069c591bfdf7a30face896f5818d02d1da18c9efea5d2bb8b96fdf2"
+    },
+    {
+      "path": "assets/production-kit/canvas-capacity.html",
+      "url": "sources/assets/production-kit/canvas-capacity.html",
+      "bytes": 5086,
+      "sha256": "cb7c5737461aca831946023b4bf58ec59e8bcacfbfbe2e2ddd99d3023443192f"
+    },
+    {
+      "path": "assets/production-kit/character-bible.template.json",
+      "url": "sources/assets/production-kit/character-bible.template.json",
+      "bytes": 1088,
+      "sha256": "d68ab077daa4848c973bcfa755adf6fbfa02e42c9536e5f7c7a22ebe92048f32"
+    },
+    {
+      "path": "assets/production-kit/environment.json",
+      "url": "sources/assets/production-kit/environment.json",
+      "bytes": 406,
+      "sha256": "e873e22ba9b564da0f6e46b597454737e77fa2e2b23b15d48f2d37100d08aa1b"
+    },
+    {
+      "path": "assets/production-kit/example/all-chapters-book.json",
+      "url": "sources/assets/production-kit/example/all-chapters-book.json",
+      "bytes": 13061,
+      "sha256": "abe7d964984efbc8d0bb868a5801b96702c14e655fb4cb0825a11881e5bb5b3d"
+    },
+    {
+      "path": "assets/production-kit/example/all-chapters-review.json",
+      "url": "sources/assets/production-kit/example/all-chapters-review.json",
+      "bytes": 555,
+      "sha256": "693db5befea7316f76dc5ef3524325a13d95511c374fce636c32fdcf1ea0114b"
+    },
+    {
+      "path": "assets/production-kit/example/book.json",
+      "url": "sources/assets/production-kit/example/book.json",
+      "bytes": 9592,
+      "sha256": "cb5d1639d7167927a6701210556c8700622812c78f11881c7e81b2b7a1f7b8aa"
+    },
+    {
+      "path": "assets/production-kit/example/page-order.json",
+      "url": "sources/assets/production-kit/example/page-order.json",
+      "bytes": 502,
+      "sha256": "a41a054855cb1eedf4fa4469bac33178062670d9c959bdc908f11d3961e783c4"
+    },
+    {
+      "path": "assets/production-kit/example/scene-plan.json",
+      "url": "sources/assets/production-kit/example/scene-plan.json",
+      "bytes": 7849,
+      "sha256": "7b737aa1a1197f0636fbfbe4ea4cd1b634d967edb2bff88b80224057b00ac3b3"
+    },
+    {
+      "path": "assets/production-kit/example/synthetic-character.png",
+      "url": "sources/assets/production-kit/example/synthetic-character.png",
+      "bytes": 2320,
+      "sha256": "80c818fc0461eb5f519a0276d77bc53d02e008b2e05896e4da3a27a50b13b704"
+    },
+    {
+      "path": "assets/production-kit/example/synthetic-grid.png",
+      "url": "sources/assets/production-kit/example/synthetic-grid.png",
+      "bytes": 32325,
+      "sha256": "d05d9dfb2ee0f8f5f47a5ed1316511d06b6f05747b3398f313b4c5d7584970ba"
+    },
+    {
+      "path": "assets/production-kit/example/synthetic-scan.pdf",
+      "url": "sources/assets/production-kit/example/synthetic-scan.pdf",
+      "bytes": 1869,
+      "sha256": "75dc362e26be4d0f44b4b8c23eb0f27224e5e789f22235ec296eed2eb1ef3dc9"
+    },
+    {
+      "path": "assets/production-kit/example-print-contact.png",
+      "url": "sources/assets/production-kit/example-print-contact.png",
+      "bytes": 59050,
+      "sha256": "e5889d4adc33ed239d372d4dbb9fe5410a20761a6f4e16ebffae5223629c6bae"
+    },
+    {
+      "path": "assets/production-kit/example-print-flattened.pdf",
+      "url": "sources/assets/production-kit/example-print-flattened.pdf",
+      "bytes": 595268,
+      "sha256": "aedef0f833c0d508d2a699cb4c4bdf00ef879bfbefb7358e3607697e10df0570"
+    },
+    {
+      "path": "assets/production-kit/example-print.pdf",
+      "url": "sources/assets/production-kit/example-print.pdf",
+      "bytes": 208448,
+      "sha256": "8309811db517fcf2a35b104042232035937d56248fb3adafe434f0bb2300703b"
+    },
+    {
+      "path": "assets/production-kit/example-tts/ALL_CHAPTERS_CANVAS.html",
+      "url": "sources/assets/production-kit/example-tts/ALL_CHAPTERS_CANVAS.html",
+      "bytes": 111573,
+      "sha256": "972f13fc3b32abee0470f00190431d13276fe8f788d2bf2766577396c5566f6d"
+    },
+    {
+      "path": "assets/production-kit/example-tts/code-copy/.gitattributes",
+      "url": "sources/assets/production-kit/example-tts/code-copy/.gitattributes",
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "path": "assets/production-kit/example-tts/code-copy/chapters/KIT_C01_V01_GEMINI_CANVAS_TTS.html",
+      "url": "sources/assets/production-kit/example-tts/code-copy/chapters/KIT_C01_V01_GEMINI_CANVAS_TTS.html",
+      "bytes": 81752,
+      "sha256": "dfcbd655b7d1ea15bae779055d6a4496708cb14b4aedf69f9d27e239d7a69a29"
+    },
+    {
+      "path": "assets/production-kit/example-tts/code-copy/chapters/KIT_C02_V01_GEMINI_CANVAS_TTS.html",
+      "url": "sources/assets/production-kit/example-tts/code-copy/chapters/KIT_C02_V01_GEMINI_CANVAS_TTS.html",
+      "bytes": 81846,
+      "sha256": "ba5f8b951bcaaa93962d06f55158fa09d07c3a38391522a8846295cb857e1c18"
+    },
+    {
+      "path": "assets/production-kit/example-tts/code-copy/index.html",
+      "url": "sources/assets/production-kit/example-tts/code-copy/index.html",
+      "bytes": 5195,
+      "sha256": "32cbc42932c51e0ead2ddd9d4ec801bd216b53836d56fef10f7c38338062349a"
+    },
+    {
+      "path": "assets/production-kit/example-tts/code-copy/manifest.json",
+      "url": "sources/assets/production-kit/example-tts/code-copy/manifest.json",
+      "bytes": 753,
+      "sha256": "9c92f5585964923c731f2c1feb97d0e1fad50a392367d22d385daffad146a46f"
+    },
+    {
+      "path": "assets/production-kit/example-tts/KIT_AUDIO_INDEX_V01.csv",
+      "url": "sources/assets/production-kit/example-tts/KIT_AUDIO_INDEX_V01.csv",
+      "bytes": 1385,
+      "sha256": "2df820291a3e519d4801d005270dda60beeabe5ffdc3e2d84c1ab0f77d3c5999"
+    },
+    {
+      "path": "assets/production-kit/example-tts/KIT_AUDIO_INDEX_V01.json",
+      "url": "sources/assets/production-kit/example-tts/KIT_AUDIO_INDEX_V01.json",
+      "bytes": 3163,
+      "sha256": "f2f2b7e70bf0008bb5d4b6344ce55e30daa4f0ba8a8eff5e637caa3d0e2df4e0"
+    },
+    {
+      "path": "assets/production-kit/example-tts/KIT_C01_V01_GEMINI_CANVAS_TTS.html",
+      "url": "sources/assets/production-kit/example-tts/KIT_C01_V01_GEMINI_CANVAS_TTS.html",
+      "bytes": 81752,
+      "sha256": "dfcbd655b7d1ea15bae779055d6a4496708cb14b4aedf69f9d27e239d7a69a29"
+    },
+    {
+      "path": "assets/production-kit/example-tts/KIT_C01_V01_SCRIPT.json",
+      "url": "sources/assets/production-kit/example-tts/KIT_C01_V01_SCRIPT.json",
+      "bytes": 16377,
+      "sha256": "f0388bac76f8575eb5799ee02111596fd945279306815a5215bc0a2a5f14bac5"
+    },
+    {
+      "path": "assets/production-kit/example-tts/KIT_C02_V01_GEMINI_CANVAS_TTS.html",
+      "url": "sources/assets/production-kit/example-tts/KIT_C02_V01_GEMINI_CANVAS_TTS.html",
+      "bytes": 81846,
+      "sha256": "ba5f8b951bcaaa93962d06f55158fa09d07c3a38391522a8846295cb857e1c18"
+    },
+    {
+      "path": "assets/production-kit/example-tts/KIT_C02_V01_SCRIPT.json",
+      "url": "sources/assets/production-kit/example-tts/KIT_C02_V01_SCRIPT.json",
+      "bytes": 16455,
+      "sha256": "c87485e404a1804101afbcbd6bafdf572b3fbd45857d88f39ec1d17a990004b4"
+    },
+    {
+      "path": "assets/production-kit/requirements-tested.txt",
+      "url": "sources/assets/production-kit/requirements-tested.txt",
+      "bytes": 79,
+      "sha256": "54b213ae3abf5576f356da53072cc0422e6bb8f3b5a2b4fd4cd364120a705747"
+    },
+    {
+      "path": "assets/production-kit/requirements.txt",
+      "url": "sources/assets/production-kit/requirements.txt",
+      "bytes": 243,
+      "sha256": "ebc5fb1787c4ab87c86e132af5899b34a9237b2fd12bcf79ce0e4400accb9b67"
+    },
+    {
+      "path": "assets/production-kit/source-review.template.json",
+      "url": "sources/assets/production-kit/source-review.template.json",
+      "bytes": 843,
+      "sha256": "83364b36fb0ec3955b6621caac395d9255f9c1f829586fd5f9b24de7ce8e7d0c"
     },
     {
       "path": "assets/reader-pipeline/docs/AUDIOBOOK_READER_TEMPLATE_KO.md",
@@ -699,8 +917,14 @@
     {
       "path": "README.md",
       "url": "sources/README.md",
-      "bytes": 2583,
-      "sha256": "42afe49dbeb17c3ef193737ec986cf93b2ef13127c9dfb93e431e020975ae0b5"
+      "bytes": 3150,
+      "sha256": "4502b3d882f174825164f7bbf0c4d50fecbccd03e993d435fc430fad3f455cfe"
+    },
+    {
+      "path": "references/ALL_CHAPTER_CANVAS.md",
+      "url": "sources/references/ALL_CHAPTER_CANVAS.md",
+      "bytes": 4056,
+      "sha256": "88e7a1d25be2ec029364f321aaa4579d03aaca6b0310c500a2fbb3f2c7bbe321"
     },
     {
       "path": "references/AUDIOBOOK_READER_TEMPLATE_KO.md",
@@ -709,10 +933,46 @@
       "sha256": "deaf6c28e618ceb71f1f9084a8003e6dc9c4c6b7c6d9812017984bf01c9eb0bb"
     },
     {
+      "path": "references/CANVAS_CAPACITY_TEST.md",
+      "url": "sources/references/CANVAS_CAPACITY_TEST.md",
+      "bytes": 2625,
+      "sha256": "789b202ac9c002b3521a802ac6f1627ffadd45d87a0cbd250347dcb23cfe4646"
+    },
+    {
+      "path": "references/CHARACTER_CONTINUITY.md",
+      "url": "sources/references/CHARACTER_CONTINUITY.md",
+      "bytes": 2923,
+      "sha256": "0215801fb54e8445271cac864090f74f4890da5e66f66a8c9e88563f962a8570"
+    },
+    {
+      "path": "references/COMPLETE_PRODUCTION_RESOURCES.md",
+      "url": "sources/references/COMPLETE_PRODUCTION_RESOURCES.md",
+      "bytes": 6484,
+      "sha256": "90364edbb2d5e59ebec89549dc16183b8cfc8797423191bca00f73982cc191fa"
+    },
+    {
+      "path": "references/CONTEXT_VOCABULARY.md",
+      "url": "sources/references/CONTEXT_VOCABULARY.md",
+      "bytes": 2269,
+      "sha256": "6b0767ef5e574398b5f8d21e02e74219e3b89743f0dc6e1fc010281d4a519ed0"
+    },
+    {
       "path": "references/DRAMATIC_SCRIPT_REVIEW.md",
       "url": "sources/references/DRAMATIC_SCRIPT_REVIEW.md",
       "bytes": 7962,
       "sha256": "06a951cff203da5dc0eb4554305bce511599e4a9bc97f13b633c3bf27076e1fb"
+    },
+    {
+      "path": "references/EXTENDED_READER.md",
+      "url": "sources/references/EXTENDED_READER.md",
+      "bytes": 3328,
+      "sha256": "9ae583308024a40a7b5160ee55cd044764dc3c008e6e2a11169bdd13e59ee501"
+    },
+    {
+      "path": "references/ILLUSTRATION_4X4.md",
+      "url": "sources/references/ILLUSTRATION_4X4.md",
+      "bytes": 4456,
+      "sha256": "813f6640581b97b61c27bf42eec27374bd9fb082ed435b7306316b66919e18ce"
     },
     {
       "path": "references/IMPROVEMENT_EXECUTION_REPORT_KO.md",
@@ -739,10 +999,16 @@
       "sha256": "0c74e7ccd43b0f0282e81187a4293de4f7c079912ebb81a198fbb93a1bb65195"
     },
     {
+      "path": "references/PRINT_READER_PDF.md",
+      "url": "sources/references/PRINT_READER_PDF.md",
+      "bytes": 3671,
+      "sha256": "d246007ee79dc08ba961ead51e4f248b2a861072cd2112a71099f48a59420e4c"
+    },
+    {
       "path": "references/PRODUCTION_PLAYBOOK_KO.md",
       "url": "sources/references/PRODUCTION_PLAYBOOK_KO.md",
-      "bytes": 62809,
-      "sha256": "12b664ca0f4221f3493023944a5ad521533f1728bf022e98f6b58eeb041f17ac"
+      "bytes": 63836,
+      "sha256": "ec19180814722e11efbc21998d262c10feec3b80ce2155ac79ac380b0fbea218"
     },
     {
       "path": "references/READER_FEATURE_PARITY.md",
@@ -753,8 +1019,8 @@
     {
       "path": "references/READER_RESOURCES.md",
       "url": "sources/references/READER_RESOURCES.md",
-      "bytes": 3622,
-      "sha256": "892e0c05dc4567bb841007265c63ba12bdf2fc535dbeca6dc81a83d12d183a8c"
+      "bytes": 4004,
+      "sha256": "2351ac830953c330091ea3a73addead10d484c47c29a08859728bc95e9f4079a"
     },
     {
       "path": "references/REPRODUCIBILITY_REPORT_KO.md",
@@ -775,16 +1041,22 @@
       "sha256": "5fef9828474e9af641f5d3b94932493af5b0e20ab66af5a63b9200551aaa3652"
     },
     {
+      "path": "references/SCAN_SOURCE_RECONSTRUCTION.md",
+      "url": "sources/references/SCAN_SOURCE_RECONSTRUCTION.md",
+      "bytes": 3623,
+      "sha256": "f30289461ce3d123e6898b0127b6c1dd25831b2b54231093be821aae3b0c4557"
+    },
+    {
       "path": "references/START_HERE.md",
       "url": "sources/references/START_HERE.md",
-      "bytes": 5679,
-      "sha256": "ef2b1a1f3f9b1263ec5ed97a725406d8d391330b94f87a7c961cbc85bb1b9d24"
+      "bytes": 5984,
+      "sha256": "e494f97f9a752c16809a230d0aa3c6dae62de0fcb64d7169addff9bed4f5d3c2"
     },
     {
       "path": "references/TTS_CODE_COPY_SITE.md",
       "url": "sources/references/TTS_CODE_COPY_SITE.md",
-      "bytes": 6564,
-      "sha256": "8ee4de3879c3583de49d1aa396cb49d9cef58b61a97d27add9cb793e13509940"
+      "bytes": 6904,
+      "sha256": "58b08dfde5ae985e9f0dd80ea132b9f829230b1e3263f1633e4b9821c28a9a7e"
     },
     {
       "path": "references/WHISPER_KARAOKE.md",
@@ -793,10 +1065,34 @@
       "sha256": "d4d7d0bb2063278311d256a13b7acd276666c5772b8ddee6f2b837017b567471"
     },
     {
+      "path": "scripts/assemble_reviewed_source.py",
+      "url": "sources/scripts/assemble_reviewed_source.py",
+      "bytes": 3011,
+      "sha256": "9008da4db42217bb6aa5fbf31393130fcf642f1ca2b264d806db4b418cf7d3bd"
+    },
+    {
       "path": "scripts/build_playbook.py",
       "url": "sources/scripts/build_playbook.py",
-      "bytes": 25203,
-      "sha256": "83a2bc3bb9e19f00abee6156ef5033eba95810558958f096eb3f10d00d65fd8b"
+      "bytes": 26380,
+      "sha256": "96ff411a80a7e380e28ceea77e59a98cfa86b8687c14140f3411c6dcfc73dbbe"
+    },
+    {
+      "path": "scripts/build_resource_hub.py",
+      "url": "sources/scripts/build_resource_hub.py",
+      "bytes": 3259,
+      "sha256": "45ad69ae88958e348775c83dbaef1fc4945920c659c0ae9c794e1cf80a3d2d82"
+    },
+    {
+      "path": "scripts/create_kit_examples.py",
+      "url": "sources/scripts/create_kit_examples.py",
+      "bytes": 6541,
+      "sha256": "e1db0fab99d4e56622b11c61cdcd98841b61f9e557b4ee17829a6452104c023a"
+    },
+    {
+      "path": "scripts/export_print_pdf.py",
+      "url": "sources/scripts/export_print_pdf.py",
+      "bytes": 3004,
+      "sha256": "23f5046696d7e4f6655c7c117afcf0863de068f1f239506fc285ada3344c0ace"
     },
     {
       "path": "scripts/incremental_audio.py",
@@ -827,6 +1123,12 @@
       "url": "sources/scripts/prepare_drama_example.py",
       "bytes": 2233,
       "sha256": "d63409ced45adfaddbd617e27bf4d98c412ab9c8a129f02d83dd4998a28883b5"
+    },
+    {
+      "path": "scripts/production_kit.py",
+      "url": "sources/scripts/production_kit.py",
+      "bytes": 19553,
+      "sha256": "20ef835fc5146ac3a97d13df295cd46259af9457a37f239ec35cb99be16197d4"
     },
     {
       "path": "scripts/refresh_reader_bundle.py",
@@ -879,8 +1181,14 @@
     {
       "path": "scripts/verify_playbook.py",
       "url": "sources/scripts/verify_playbook.py",
-      "bytes": 15695,
-      "sha256": "535847170a60b531ef06477bbe7ebdb1e6e58ab2159c42e5eb822805ea01795e"
+      "bytes": 15834,
+      "sha256": "ffdaa5ed425a51c2f1f14f7233ff498450f5000fb17432636dc5c979767e8d42"
+    },
+    {
+      "path": "scripts/verify_production_kit.py",
+      "url": "sources/scripts/verify_production_kit.py",
+      "bytes": 12259,
+      "sha256": "ca7f894b0da2bce7b145c3571869ae4b69a7c0d0fd77c13e78afa3047acd0e39"
     },
     {
       "path": "scripts/verify_reader_features.py",
@@ -891,14 +1199,14 @@
     {
       "path": "SKILL.md",
       "url": "sources/SKILL.md",
-      "bytes": 9478,
-      "sha256": "a14d8fd378613b4086844ba4f894f58cf8c95f69a075df26174ebba8f8fba73b"
+      "bytes": 9997,
+      "sha256": "04a0ad007e129e69ef5c9da26ec4f4994e669b3ffea5fa44969e422bec040bd2"
     },
     {
       "path": "CONTENT_MANIFEST.json",
       "url": "sources/CONTENT_MANIFEST.json",
-      "bytes": 16305,
-      "sha256": "411386b2666ce241be66541e153cd39197d054ae3d87b403b00e2106aade438c"
+      "bytes": 21809,
+      "sha256": "71a0f1399aea642b9d776d805bc2aca2e21608bf31f416437fcab2f512dc34f5"
     }
   ]
 }

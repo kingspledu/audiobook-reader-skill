@@ -1,0 +1,15 @@
+{
+  "schema": "character-bible-1",
+  "characters": [{
+    "id": "replace-with-stable-id",
+    "name": "Character name from source",
+    "source_facts": [{"sentence_id": "source-sentence-id", "quote": "Exact source words", "fact": "Only the fact established by the quoted source"}],
+    "design_choices": {"age_appearance": "Reviewed choice", "face": "Reviewed choice", "hair": "Reviewed choice", "body": "Reviewed choice", "clothing_baseline": "Reviewed choice", "palette": "Reviewed choice"},
+    "approved_reference_files": [],
+    "reference_sha256": {},
+    "continuity_states": [{"from_sentence_id": "source-sentence-id", "costume": "Source-dependent state", "props": [], "evidence": "Exact event and reviewer explanation"}],
+    "reviewed": false,
+    "review_evidence": "Fill after comparing sheet to approved earlier illustrations; do not auto-approve",
+    "sheet_prompt": "Create a consistent identity sheet with front, three-quarter, profile, full-body and restrained expressions. Attach the approved original references; preserve this identity. No new events or text."
+  }]
+}

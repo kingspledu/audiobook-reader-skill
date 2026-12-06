@@ -11,7 +11,10 @@
 ```shell
 python scripts/init_workspace.py --out PROJECT_ROOT
 # PROJECT_ROOT에서 실행
-python tts/scripts/build.py book.json --out output
+python tts/scripts/review_script.py prepare tts-book.json --out script-review
+# 실제 대본 확인 후 검토자와 근거를 기록한다.
+python tts/scripts/review_script.py approve tts-book.json --out script-review --reviewer "실제 검토자" --note "실제로 검토한 판단 근거"
+python tts/scripts/build.py tts-book.json --review script-review/REVIEW_RECEIPT.json --out output
 node tts/scripts/verify.cjs output
 ```
 

@@ -1,0 +1,24 @@
+{
+  "pdf_sha256": "75dc362e26be4d0f44b4b8c23eb0f27224e5e789f22235ec296eed2eb1ef3dc9",
+  "approved": true,
+  "pages": [
+    {
+      "physical_page": 2,
+      "printed_page": 1,
+      "rotate": 0,
+      "deskew_degrees": 0,
+      "chapter": 30,
+      "include": true,
+      "reviewed": true
+    },
+    {
+      "physical_page": 1,
+      "printed_page": 2,
+      "rotate": 0,
+      "deskew_degrees": 0,
+      "chapter": 30,
+      "include": true,
+      "reviewed": true
+    }
+  ]
+}

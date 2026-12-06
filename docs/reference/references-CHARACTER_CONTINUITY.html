@@ -1,0 +1,11 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CHARACTER_CONTINUITY · 오디오북 제작 자료</title><link rel="stylesheet" href="../style.css"><main class="ref-main"><a class="back" href="../">← 전체 제작 매뉴얼</a><p><a href="../sources/references/CHARACTER_CONTINUITY.md">원문 Markdown</a></p><article><h1 id="heading-1">캐릭터 일관성 시트 제작과 승인</h1>
+<p><a href="https://kingspledu.github.io/audiobook-reader-skill/sources/assets/production-kit/character-bible.template.json">캐릭터 기준 양식</a>을 책별 프로젝트로 복사한다. 인물·조연·동물 전체를 목록화하되 등장하지 않은 외형이나 관계를 원문 사실처럼 채우지 않는다. source_facts에는 실제 문장 ID와 정확 인용, design_choices에는 제작상 선택을 분리한다.</p>
+<h2 id="heading-2">기준 우선순위</h2>
+<p>기존 사이트 수정은 사용자가 승인한 기존 삽화가 외형 기준이다. 나중에 만든 시트가 기존 모습과 다르면 시트를 먼저 고친다. 새 책은 원문 외형 사실과 사용자가 승인한 디자인을 기준으로 삼는다. 시트가 있다는 이유만으로 승인됐다고 추정하지 않는다. 각 reference 파일의 실제 SHA와 검수 근거를 기록한다.</p>
+<p>시트 요청에는 정면·3/4·옆얼굴·전신·절제된 표정·기본 의상과 색을 포함한다. 모델에 실제 기존 이미지를 첨부한다. 동일 인물을 다른 나이·다른 머리·다른 인종적 외형으로 재설계하지 않는다. 얼굴을 과장하거나 모든 표정이 같은 표정이 되지 않도록 확인한다. 캐릭터 시트는 사건을 담는 삽화와 분리한다.</p>
+<h2 id="heading-3">상태표</h2>
+<p>머리·얼굴·체격 같은 정체성 속성과 비·계절·장면 때문에 변하는 옷·소품·상처·젖음 상태를 나눈다. continuity_states에 시작 문장, 변화 근거, 유지 구간을 기록한다. 새 장의 첫 셀에는 직전 승인 장면과 시트를 함께 전달해 앞 장의 상태를 이어 간다. 회상·이야기 속 등장인물은 별도 ID로 구분한다.</p>
+<h2 id="heading-4">승인과 실패 처리</h2>
+<p>원문 외형 일치, 기존 승인 삽화와 얼굴/나이 일치, 의상·색, 전신 비율, 표정별 동일 인물 여부를 검토한다. reviewed=false를 초기값으로 두고 실제 검토자가 근거를 작성한다. 승인본을 고정한 후 장면을 생성한다. 일관성이 깨진 새 배치는 폐기 목록으로 옮기고 승인 시트·기존 장면을 다시 기준으로 사용한다. 전체 일괄 삭제 대신 정확한 해당 배치의 경로와 참조 상태를 확인한다.</p>
+<p>읽기 사이트용 캐릭터 페이지는 book.json의 characters name/description/visual_notes/sheets를 받아 생성한다. 페이지를 만든 것과 시트 이미지를 생성·승인한 것은 별개다. <code>production_kit.py reader</code>는 각 권에서 characters 페이지로 연결한다. 기본 권별 오프라인 manifest에는 별도 characters 페이지가 포함되지 않는다. 이를 오프라인으로 제공하려면 루트 scope 또는 공유 경로 캐시 설계를 추가 시험한다.</p>
+<p>책별 실제 시트와 기존 승인 삽화는 범용 공개 스킬에 복사하지 않는다. 재현에 필요한 양식·프롬프트·검수 절차·창작 테스트 참조만 패키지에 포함한다.</p></article></main><script src="../site.js" defer></script></html>

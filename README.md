@@ -6,6 +6,8 @@
 
 신규 TTS는 [검수 대본과 고정 말투·억양 프로필](references/DRAMATIC_SCRIPT_REVIEW.md)을 먼저 작성합니다. 검수 HTML/MD → 명시적 검수 기록 → TTS HTML 순서이며, 원문·프로필 변경 시 재검수합니다. [웹 검수 대본 예제](https://kingspledu.github.io/audiobook-reader-skill/review-example/)도 제공합니다.
 
+[전체 제작 리소스 웹페이지](https://kingspledu.github.io/audiobook-reader-skill/production-kit/)에는 PDF/OCR·캐릭터/4×4 삽화·임의 장/권 읽기·전체장 순차 TTS·문맥 어휘·인쇄/PDF·Canvas 용량/시간 도구를 묶었습니다. [리소스 안내 원문](references/COMPLETE_PRODUCTION_RESOURCES.md)에 실제 명령과 범위가 있습니다. 창작 예제·합성 그림·일반/Flattened PDF와 모든 실행 소스가 소스 ZIP에 포함됩니다. 실제 생성 삽화나 소설 원문·음성은 포함하지 않습니다.
+
 Codex에서 이 저장소를 스킬 폴더 `audiobook-reader`로 설치하고 `$audiobook-reader`로 호출합니다. 스킬 폴더에는 책 파일을 생성하지 않습니다.
 
 ```shell

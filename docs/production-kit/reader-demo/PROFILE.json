@@ -1,0 +1,233 @@
+{
+  "schema": "extended-reader-1",
+  "book_id": "production-kit-demo",
+  "volumes": [
+    3,
+    4
+  ],
+  "chapters": [
+    {
+      "number": 30,
+      "volume": 3,
+      "kind": "chapter",
+      "label": null
+    },
+    {
+      "number": 46,
+      "volume": 4,
+      "kind": "chapter",
+      "label": null
+    },
+    {
+      "number": 47,
+      "volume": 4,
+      "kind": "appendix",
+      "label": "Author note"
+    }
+  ],
+  "sentences": 33,
+  "language": "en",
+  "audio_alignment_language": "English only",
+  "vocabulary": {
+    "schema": "context-vocabulary-1",
+    "items": [
+      {
+        "id": "v001",
+        "sentence_id": "c30-p001-s2",
+        "term": "quiet",
+        "meaning": "조용한",
+        "sentenceMeaning": "조용한 순간이 이어진다.",
+        "start": 2,
+        "end": 7,
+        "chapter": 30
+      },
+      {
+        "id": "v002",
+        "sentence_id": "c30-p002-s2",
+        "term": "quiet",
+        "meaning": "조용한",
+        "sentenceMeaning": "조용한 순간이 이어진다.",
+        "start": 2,
+        "end": 7,
+        "chapter": 30
+      },
+      {
+        "id": "v003",
+        "sentence_id": "c30-p003-s2",
+        "term": "quiet",
+        "meaning": "조용한",
+        "sentenceMeaning": "조용한 순간이 이어진다.",
+        "start": 2,
+        "end": 7,
+        "chapter": 30
+      },
+      {
+        "id": "v004",
+        "sentence_id": "c30-p004-s2",
+        "term": "quiet",
+        "meaning": "조용한",
+        "sentenceMeaning": "조용한 순간이 이어진다.",
+        "start": 2,
+        "end": 7,
+        "chapter": 30
+      },
+      {
+        "id": "v005",
+        "sentence_id": "c30-p005-s2",
+        "term": "quiet",
+        "meaning": "조용한",
+        "sentenceMeaning": "조용한 순간이 이어진다.",
+        "start": 2,
+        "end": 7,
+        "chapter": 30
+      },
+      {
+        "id": "v006",
+        "sentence_id": "c30-p006-s2",
+        "term": "quiet",
+        "meaning": "조용한",
+        "sentenceMeaning": "조용한 순간이 이어진다.",
+        "start": 2,
+        "end": 7,
+        "chapter": 30
+      },
+      {
+        "id": "v007",
+        "sentence_id": "c30-p007-s2",
+        "term": "quiet",
+        "meaning": "조용한",
+        "sentenceMeaning": "조용한 순간이 이어진다.",
+        "start": 2,
+        "end": 7,
+        "chapter": 30
+      },
+      {
+        "id": "v008",
+        "sentence_id": "c30-p008-s2",
+        "term": "quiet",
+        "meaning": "조용한",
+        "sentenceMeaning": "조용한 순간이 이어진다.",
+        "start": 2,
+        "end": 7,
+        "chapter": 30
+      },
+      {
+        "id": "v009",
+        "sentence_id": "c46-p001-s2",
+        "term": "quiet",
+        "meaning": "조용한",
+        "sentenceMeaning": "조용한 순간이 이어진다.",
+        "start": 2,
+        "end": 7,
+        "chapter": 46
+      },
+      {
+        "id": "v010",
+        "sentence_id": "c46-p002-s2",
+        "term": "quiet",
+        "meaning": "조용한",
+        "sentenceMeaning": "조용한 순간이 이어진다.",
+        "start": 2,
+        "end": 7,
+        "chapter": 46
+      },
+      {
+        "id": "v011",
+        "sentence_id": "c46-p003-s2",
+        "term": "quiet",
+        "meaning": "조용한",
+        "sentenceMeaning": "조용한 순간이 이어진다.",
+        "start": 2,
+        "end": 7,
+        "chapter": 46
+      },
+      {
+        "id": "v012",
+        "sentence_id": "c46-p004-s2",
+        "term": "quiet",
+        "meaning": "조용한",
+        "sentenceMeaning": "조용한 순간이 이어진다.",
+        "start": 2,
+        "end": 7,
+        "chapter": 46
+      },
+      {
+        "id": "v013",
+        "sentence_id": "c46-p005-s2",
+        "term": "quiet",
+        "meaning": "조용한",
+        "sentenceMeaning": "조용한 순간이 이어진다.",
+        "start": 2,
+        "end": 7,
+        "chapter": 46
+      },
+      {
+        "id": "v014",
+        "sentence_id": "c46-p006-s2",
+        "term": "quiet",
+        "meaning": "조용한",
+        "sentenceMeaning": "조용한 순간이 이어진다.",
+        "start": 2,
+        "end": 7,
+        "chapter": 46
+      },
+      {
+        "id": "v015",
+        "sentence_id": "c46-p007-s2",
+        "term": "quiet",
+        "meaning": "조용한",
+        "sentenceMeaning": "조용한 순간이 이어진다.",
+        "start": 2,
+        "end": 7,
+        "chapter": 46
+      },
+      {
+        "id": "v016",
+        "sentence_id": "c46-p008-s2",
+        "term": "quiet",
+        "meaning": "조용한",
+        "sentenceMeaning": "조용한 순간이 이어진다.",
+        "start": 2,
+        "end": 7,
+        "chapter": 46
+      },
+      {
+        "id": "v999",
+        "sentence_id": "c30-p001-s2",
+        "term": "moment",
+        "meaning": "순간",
+        "start": 8,
+        "end": 14,
+        "chapter": 30
+      }
+    ],
+    "chapter_counts": {
+      "30": 9,
+      "46": 8,
+      "47": 0
+    },
+    "chapters_without_vocabulary": [
+      47
+    ],
+    "sentences_without_vocabulary": [
+      "c30-p001-s1",
+      "c30-p002-s1",
+      "c30-p003-s1",
+      "c30-p004-s1",
+      "c30-p005-s1",
+      "c30-p006-s1",
+      "c30-p007-s1",
+      "c30-p008-s1",
+      "c46-p001-s1",
+      "c46-p002-s1",
+      "c46-p003-s1",
+      "c46-p004-s1",
+      "c46-p005-s1",
+      "c46-p006-s1",
+      "c46-p007-s1",
+      "c46-p008-s1",
+      "note-p001-s1"
+    ],
+    "semantic_meanings_reviewed": false
+  }
+}

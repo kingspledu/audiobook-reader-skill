@@ -1,0 +1,23 @@
+{
+  "schema": "canvas-code-copy-1",
+  "title": "Original production example · TTS HTML 코드 복사",
+  "template_sha256": "89e9fcb93879c59e740d7b085b51e39ce45742d9109f1d9c813cf1c2b88b1a3b",
+  "chapters": [
+    {
+      "chapter": 1,
+      "title": "The open window",
+      "file": "chapters/KIT_C01_V01_GEMINI_CANVAS_TTS.html",
+      "bytes": 81752,
+      "sha256": "dfcbd655b7d1ea15bae779055d6a4496708cb14b4aedf69f9d27e239d7a69a29",
+      "segments": 3
+    },
+    {
+      "chapter": 2,
+      "title": "Original second chapter",
+      "file": "chapters/KIT_C02_V01_GEMINI_CANVAS_TTS.html",
+      "bytes": 81846,
+      "sha256": "ba5f8b951bcaaa93962d06f55158fa09d07c3a38391522a8846295cb857e1c18",
+      "segments": 3
+    }
+  ]
+}

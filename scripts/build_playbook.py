@@ -136,6 +136,7 @@ def main():
     page=page.replace('<a href="llms.txt">AI 시작 문서</a>','<a href="llms.txt">AI 시작 문서</a><button id="copy-ai-url" type="button">AI 참조 주소 복사</button>')
     page=page.replace('<main class="shell">','<p id="ai-address" hidden class="ref-main"><a href="llms.txt">'+URL+'llms.txt</a></p><main class="shell">')
     page=page.replace('<a href="verification.json">이번 검증 결과</a>','<a href="verification.html">이번 검증 결과</a>')
+    page=page.replace('<a href="llms.txt">AI 시작 문서</a>','<a href="production-kit/">전체 제작 리소스</a><a href="llms.txt">AI 시작 문서</a>',1)
     (OUT/'index.html').write_text(page,'utf8');(OUT/'.nojekyll').touch()
     example=ROOT/'assets/gemini-canvas-tts/assets/demo-drama/script-review'
     if example.exists():
@@ -152,7 +153,7 @@ def main():
     report=ROOT/'verification/PLAYBOOK_VERIFICATION.json'
     verification=json.loads(report.read_text('utf8')) if report.exists() else {'status':'NOT_RUN','actual_canvas_generation':False,'actual_listening':False,'physical_devices':False}
     supplements={}
-    for name in ('PLAYBOOK_KARAOKE.json','PLAYBOOK_FULLSCREEN.json','PLAYBOOK_READER_FEATURES.json','PLAYBOOK_PIPELINE.json','PLAYBOOK_CANVAS_ZIP.json','DRAMA_WORKFLOW.json'):
+    for name in ('PLAYBOOK_KARAOKE.json','PLAYBOOK_FULLSCREEN.json','PLAYBOOK_READER_FEATURES.json','PLAYBOOK_PIPELINE.json','PLAYBOOK_CANVAS_ZIP.json','DRAMA_WORKFLOW.json','PRODUCTION_KIT.json'):
         path=ROOT/'verification'/name
         if path.exists():supplements[name]=json.loads(path.read_text('utf8'))
     verification['additional_current_checks']=supplements
@@ -160,12 +161,17 @@ def main():
     status=html.escape(verification['status'])
     summary='<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>제작 매뉴얼 검증 결과</title><link rel="stylesheet" href="style.css"></head><body><main class="ref-main"><a href="./">← 제작 매뉴얼</a><h1>검증 결과</h1><p>전체 자동 검증: <strong>'+status+'</strong></p><p>검증은 코드·메타데이터·실행 경로의 확인입니다. 실제 음성의 억양·연기 품질을 자동으로 증명하지 않습니다.</p><table><tr><th>구분</th><th>이번 실시 여부</th></tr><tr><td>새 폴더 재현·본문/ZIP 보존·브라우저 검사</td><td>'+status+'</td></tr><tr><td>실제 Gemini Canvas 음성 생성</td><td>미실시</td></tr><tr><td>실제 사람 청취·억양 검수</td><td>미실시</td></tr><tr><td>Android·iPhone 실기기 잠금 재생</td><td>미실시</td></tr></table><h2>세부 검사</h2><pre>'+html.escape(json.dumps(verification,ensure_ascii=False,indent=2))+'</pre><p><a href="verification.json">기계 판독용 JSON</a></p></main></body></html>'
     (OUT/'verification.html').write_text(summary,'utf8')
-    manifest=dict(schema='audiobook-playbook-1',manual_revision=2,date='2026-12-06',canonical_url=URL,
+    from build_resource_hub import build as build_resources
+    resource_count=build_resources()
+    manifest=dict(schema='audiobook-playbook-1',manual_revision=3,date='2026-12-06',canonical_url=URL,
         start_here='llms.txt',manual='manual.md',verification='verification.json',review_example='review-example/',production_contract='dramatic-tts-2',
-        scope=dict(language='English alignment profile; TTS can use input language',fresh_reader='chapters 1..29, 3 volumes',incremental='explicit existing HTML chapters 1..99'),
+        supplementary_resources='production-kit/',supplementary_manifest='production-kit/resources.json',
+        scope=dict(language='English alignment profile; TTS can use input language',fresh_reader='legacy profile chapters 1..29, 3 volumes; extended production_kit reader accepts explicit positive chapter/volume numbers',incremental='explicit existing HTML chapters 1..99'),
         source_archive=dict(url=archive.name,bytes=archive.stat().st_size,sha256=sha(archive.read_bytes())),
         manual_sha256=sha((OUT/'manual.md').read_bytes()),documents=[dict(source=n,url='reference/'+ref_name(n)) for n in DOCUMENTS],files=entries)
     (OUT/'ai-manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n','utf8')
     (OUT/'llms.txt').write_text('# Audiobook production playbook\n\nCanonical: '+URL+'\n\nRead these without executing browser JavaScript:\n- '+URL+'manual.md — complete Korean reproducible workflow, revision 2\n- '+URL+'ai-manifest.json — schemas, file inventory, SHA-256 and source ZIP\n- '+URL+'sources/references/DRAMATIC_SCRIPT_REVIEW.md — new dramatic-tts-2 contract and exact commands\n- '+URL+'review-example/DRAMA_SCRIPT.md — authored demonstration of separate spoken text, direction and context\n- '+URL+'verification.json — exact automatic and unperformed human/device checks\n- '+URL+'reproduction-source.zip — TTS renderer, templates, reader runtime, incremental importer, tests and docs\n\nNew TTS: freeze body IDs; define cast voice/persona/speech_profile; prepare a separate review HTML/Markdown; review actual text, acting, cues and continuity; record an explicit reviewer attestation; build with the matching REVIEW_RECEIPT.json. Changed input invalidates the receipt. Profiles are natural-language directions, not new model API parameters. Legacy material remains a compatibility path and is never automatically promoted to reviewed v2.\n\nPreserve source text and stable IDs. Use a new staging workspace. Canvas host only, no key input. Keep MP3s separate; browser-only paragraph cuts. Do not invent word times or claim forced alignment validates speech. Inspect profile limits before execution. Do not claim actual Canvas generation, accent consistency, listening or physical-device checks from mocks.\n','utf8')
+    llms=(OUT/'llms.txt').read_text('utf8').replace('revision 2','revision 3')+'\nSupplementary production knowledge:\n- '+URL+'production-kit/manual.md — art/character approval, PDF/OCR/source reconstruction, arbitrary chapter/volume reader, all-chapter Canvas, contextual vocabulary, print/PDF, capacity/timing experiment\n- '+URL+'production-kit/resources.json — exact supplementary demo file inventory\nUse scripts/production_kit.py for the extended reader; do not silently broaden the legacy audio pipeline. Scan OCR needs a local Tesseract binary and language data. Capacity and model-quality results require actual manual experiments.\n'
+    (OUT/'llms.txt').write_text(llms,'utf8')
     print(json.dumps(dict(status='BUILT',sources=len(entries),documents=len(DOCUMENTS),sections=len(headings),archive_bytes=archive.stat().st_size,html_bytes=len(page.encode('utf8')))))
 if __name__=='__main__':main()

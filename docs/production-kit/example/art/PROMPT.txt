@@ -1,0 +1,18 @@
+Generate one 4x4 contact sheet of 16 distinct story scenes in row-major order. No captions, letters, panel numbers or speech balloons. Keep equal cells, consistent characters and the supplied approved visual references. This prompt does not replace attaching the actual references.
+STYLE: Original fictional illustration; this package fixture is synthetic, not generated art.
+CELL 1: scene-001 | ['traveler'] | opens the gate | camera wide establishing view | Original fictional garden | continuity Same green coat and short dark hair; maintain the prior action state.
+CELL 2: scene-002 | ['traveler'] | examines a leaf | camera hands close-up | Original fictional garden | continuity Same green coat and short dark hair; maintain the prior action state.
+CELL 3: scene-003 | ['traveler'] | crosses the bridge | camera side medium view | Original fictional garden | continuity Same green coat and short dark hair; maintain the prior action state.
+CELL 4: scene-004 | ['traveler'] | holds a lantern | camera face close-up | Original fictional garden | continuity Same green coat and short dark hair; maintain the prior action state.
+CELL 5: scene-005 | ['traveler'] | studies the map | camera wide establishing view | Original fictional garden | continuity Same green coat and short dark hair; maintain the prior action state.
+CELL 6: scene-006 | ['traveler'] | ties a ribbon | camera hands close-up | Original fictional garden | continuity Same green coat and short dark hair; maintain the prior action state.
+CELL 7: scene-007 | ['traveler'] | opens a notebook | camera side medium view | Original fictional garden | continuity Same green coat and short dark hair; maintain the prior action state.
+CELL 8: scene-008 | ['traveler'] | watches a cloud | camera face close-up | Original fictional garden | continuity Same green coat and short dark hair; maintain the prior action state.
+CELL 9: scene-009 | ['traveler'] | finds a smooth stone | camera wide establishing view | Original fictional garden | continuity Same green coat and short dark hair; maintain the prior action state.
+CELL 10: scene-010 | ['traveler'] | kneels beside a stream | camera hands close-up | Original fictional garden | continuity Same green coat and short dark hair; maintain the prior action state.
+CELL 11: scene-011 | ['traveler'] | counts the windows | camera side medium view | Original fictional garden | continuity Same green coat and short dark hair; maintain the prior action state.
+CELL 12: scene-012 | ['traveler'] | turns toward the hill | camera face close-up | Original fictional garden | continuity Same green coat and short dark hair; maintain the prior action state.
+CELL 13: scene-013 | ['traveler'] | closes the umbrella | camera wide establishing view | Original fictional garden | continuity Same green coat and short dark hair; maintain the prior action state.
+CELL 14: scene-014 | ['traveler'] | looks through the doorway | camera hands close-up | Original fictional garden | continuity Same green coat and short dark hair; maintain the prior action state.
+CELL 15: scene-015 | ['traveler'] | sets down the basket | camera side medium view | Original fictional garden | continuity Same green coat and short dark hair; maintain the prior action state.
+CELL 16: scene-016 | ['traveler'] | waves to a friend | camera face close-up | Original fictional garden | continuity Same green coat and short dark hair; maintain the prior action state.

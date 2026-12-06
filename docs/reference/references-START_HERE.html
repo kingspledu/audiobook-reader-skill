@@ -1,4 +1,5 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>START_HERE · 오디오북 제작 자료</title><link rel="stylesheet" href="../style.css"><main class="ref-main"><a class="back" href="../">← 전체 제작 매뉴얼</a><p><a href="../sources/references/START_HERE.md">원문 Markdown</a></p><article><h1 id="heading-1">처음부터 제작하는 순서</h1>
+<p>PDF/OCR부터 시작하거나 30장 이후의 새 읽기 페이지·4×4 삽화·전체장 Canvas·인쇄/PDF·용량 실험이 필요하면 <a href="https://kingspledu.github.io/audiobook-reader-skill/reference/references-COMPLETE_PRODUCTION_RESOURCES.html">전체 제작 리소스</a>를 먼저 읽는다. 아래 기본 전체 파이프라인과 새 확장 생성기는 별도 경로다.</p>
 <h2 id="heading-2">1. 독립 작업공간</h2>
 <p>스킬 루트에서 <code>python scripts/init_workspace.py --out 새폴더</code>를 실행합니다. 비어 있지 않은 폴더에는 덮어쓰지 않습니다. 작업공간에 production/, docs/, tts/가 생깁니다.</p>
 <p><code>docs/requirements-audiobook-full-lock.txt</code>로 Python 가상환경을 구성하고, Node.js·Git·Whisper base 모델을 준비합니다. 상세 단계는 <a href="https://kingspledu.github.io/audiobook-reader-skill/reference/references-AUDIOBOOK_READER_TEMPLATE_KO.html">매뉴얼</a>에 있습니다. 상대경로가 다른 테스트 환경은 Playwright 경로를 설치 위치에 맞춥니다.</p>

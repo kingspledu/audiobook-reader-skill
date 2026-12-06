@@ -1,0 +1,17 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ALL_CHAPTER_CANVAS · 오디오북 제작 자료</title><link rel="stylesheet" href="../style.css"><main class="ref-main"><a class="back" href="../">← 전체 제작 매뉴얼</a><p><a href="../sources/references/ALL_CHAPTER_CANVAS.md">원문 Markdown</a></p><article><h1 id="heading-1">한 HTML에서 전 장 순차 TTS와 장별 ZIP</h1>
+<p>장별 TTS HTML은 유지하고 <strong>전체장 실행 HTML을 추가</strong>한다. 각 장의 전체 대본은 생성 결과 내부에 포함한다. 현재 창 열기·새 창·iframe·외부 장 JSON 가져오기를 사용하지 않는다. 실제 음성 생성은 기존 키 입력 없는 Canvas 호스트의 지원 여부에 달려 있으며 정적 Pages 실행으로 보장하지 않는다.</p>
+<h2 id="heading-2">생성</h2>
+<p>전체 책의 고정 배역·프로필·드라마 검수 기록으로 장별 HTML을 먼저 생성한다. 같은 입력 지문과 cast_sha256의 dramatic-tts-2 자료만 묶는다. 파일명만 같거나 서로 다른 버전/배역인 자료를 섞지 않는다.</p>
+<pre><code># init_workspace로 전개한 PROJECT_ROOT에서
+python tts/scripts/build.py tts-book.json --review script-review/REVIEW_RECEIPT.json --out output
+python tts/scripts/build_all_chapters.py --chapters output --out output/ALL_CHAPTERS_CANVAS.html</code></pre>
+<p>전체 파일은 별도 산출물이며 기존 장별 HTML·SCRIPT·INDEX·코드 복사 사이트를 삭제하지 않는다. 전체 HTML도 일반 텍스트로 복사해 Canvas에 넣는다. 파일 경로나 링크만 넣지 않는다. 원고가 매우 크면 전체 파일의 입력 한도를 따로 실험하고 장별 방식을 보존한다.</p>
+<h2 id="heading-3">실행 순서</h2>
+<p>주 버튼은 ‘전체 장 순차 생성 · 장별 MP3 ZIP 다운로드’다. 1장 미생성/실패 구간 순차 생성 → 제한 재시도 → 개별 MP3 변환 → 장 ZIP 다운로드 <strong>요청</strong> → 다음 장으로 진행한다. 원본 전체 문장을 확인하는 접힘 영역을 제공한다. 모델에게는 현재 한 발화만 낭독시키고 전체 장을 한 번에 합성하지 않는다.</p>
+<p>한 장에 누락이나 ZIP 오류가 있으면 그 장에서 멈춘다. 다시 누르면 이미 성공한 현재 장 음성은 재사용한다. ‘현재 장 후 중지’는 처리 중인 장과 ZIP 요청이 끝난 뒤 멈춘다. 이미 완료한 장은 세션 메모리에서 건너뛴다. 성공 장의 ZIP URL은 유지해 다시 다운로드할 수 있고 문장 WAV URL은 다음 장에서 해제한다. 다음 장은 HTML 내부의 reviewed episode로 교체한다.</p>
+<p>전체장 화면은 오류를 진행 상태에 비차단 방식으로 표시한다. 닫기 버튼이 숨겨진 모달 때문에 시작 버튼이 막히지 않도록 별도 전체장 스타일과 오류 처리를 사용한다. 실패한 장의 재시작과 다음 장 진행을 브라우저 시험에 포함한다.</p>
+<p>브라우저 다중 다운로드 허용이 필요할 수 있다. 다운로드 요청 이벤트와 OS 디스크 저장 완료는 다르다. 브라우저가 자동 다운로드를 막으면 남겨둔 장별 링크를 직접 누른다. OS 저장 완료를 기다릴 수 있다고 설명하지 않는다. 탭 새로고침·다른 origin으로 이동한 뒤 진행 상태와 음원이 자동 복구되는 기능은 현재 없다. 받은 ZIP을 보관한다.</p>
+<p>ETA는 현재 실행에서 완료한 장의 경과 평균과 남은 장 수로 추정한다. 장 길이와 재시도 차이가 크므로 보장 시간이 아니다. 장 안의 기존 문장 진행률·인코딩 진행률과 구분한다. 한 장 실패 후 다음 장을 성공으로 잘못 표시하지 않도록 complete 결과를 확인한다.</p>
+<h2 id="heading-4">검증</h2>
+<p>검수한 창작 2장·6발화로 실제 브라우저의 순서, 두 ZIP의 chapter/order/text/voice, 전체 원문 내장, 외부 장 fetch 없음, 실패 시 중단, 요청 바이트, 실제 MP3·ZIP CRC를 확인한다. 음성 응답만 합성 PCM으로 대체한다. 단일 장 renderer와 원본 JS에 명시적으로 필요한 큐 연결만 추가하며 코드를 장마다 따로 복제해 편집하지 않는다. 최종 HTML을 수정하면 다시 검사한다.</p>
+<p>실제 Canvas에서의 무키 실행·다중 다운로드 허용·연기·청취는 별도다. 파일 크기만으로 Canvas 지원이 확인된 것은 아니다. 용량 실험 결과와 해당 환경/모델을 함께 기록한다.</p></article></main><script src="../site.js" defer></script></html>

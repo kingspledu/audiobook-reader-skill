@@ -4,7 +4,7 @@ Synthetic sine-wave audio tests codecs and plumbing, never speech or listening.
 Whisper runs separately in smoke_template.py; these known-uncertain words are null.
 """
 from pathlib import Path
-import argparse, functools, hashlib, http.server, importlib.util, json, math, shutil, subprocess, sys, tempfile, threading, zipfile
+import argparse, functools, hashlib, http.server, importlib.util, json, math, shutil, subprocess, sys, tempfile, threading, zipfile,re
 from bs4 import BeautifulSoup
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -160,13 +160,14 @@ def main():
                     page=browser.new_page(viewport=dict(width=width,height=844));errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
                     page.add_init_script("Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{window.copied=text}}})")
                     page.goto(f'http://127.0.0.1:{server.server_port}/')
-                    assert page.locator('#manual h2').count()==28
+                    section_count=len(re.findall(r'^## \d\d\.',(ROOT/'docs/manual.md').read_text('utf8'),re.M))+1
+                    assert page.locator('#manual h2').count()==section_count
                     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
                     page.locator('#toc-search').fill('Whisper');assert page.locator('#toc a:visible').count()>0
                     page.locator('#toc-search').fill('억양');assert page.locator('#toc a[href="#step-05"]').is_visible()
                     page.locator('#toc-search').fill('unfindable-search-term-xyz');assert page.locator('#toc-empty').is_visible()
                     assert page.locator('#toc a:visible').count()==0
-                    page.locator('#clear-search').click();assert page.locator('#toc a:visible').count()==28
+                    page.locator('#clear-search').click();assert page.locator('#toc a:visible').count()==section_count
                     page.locator('#copy-ai-url').click();assert page.evaluate('window.copied')==f'http://127.0.0.1:{server.server_port}/llms.txt'
                     page.locator('pre button').first.click()
                     assert page.evaluate('window.copied')==page.locator('pre code').first.inner_text()

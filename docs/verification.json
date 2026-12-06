@@ -5,7 +5,7 @@
   "physical_devices": false,
   "fixture_audio": "synthetic sine wave; not speech",
   "checks": {
-    "source_bundle_crc_and_every_file_sha": 131,
+    "source_bundle_crc_and_every_file_sha": 176,
     "manual_markdown_exact_source": true,
     "generated_page_links_and_anchors": "PASS",
     "unpacked_bundle_own_content_manifest": "PASS",
@@ -166,6 +166,54 @@
       "actual_canvas_generation": false,
       "actual_audio_listened": false,
       "physical_device_tested": false
+    },
+    "PRODUCTION_KIT.json": {
+      "status": "PASS",
+      "checks": {
+        "4x4_sixteen_cells_order_coordinates_reference_hashes": "PASS",
+        "arbitrary_chapters_30_46_appendix47_volumes3_4_33_exact_sentences": "PASS",
+        "multiple_context_terms_figure_before_text_and_offline_manifest": "PASS",
+        "pdf_physical_vs_printed_page_reordering": "PASS",
+        "reviewed_source_assembly_and_provenance": "PASS",
+        "multi_page_pdf_all_source_sentences_and_rendered_pages": "PASS",
+        "separate_raster_flattened_pdf_page_count_no_text": "PASS",
+        "extended_reader_browser_landscape_and_vocab": "PASS",
+        "capacity_timer_json_csv_download": "PASS",
+        "all_chapters_two_real_mp3_zips_in_order_and_failure_stop": "PASS",
+        "failed_chapter_resume_without_blocking_modal": "PASS"
+      },
+      "actual_image_model_generation": false,
+      "actual_scan_ocr_engine": false,
+      "actual_canvas_generation": false,
+      "human_listening": false,
+      "physical_devices": false,
+      "print_pages": 8,
+      "resource_page_qa": [
+        {
+          "page": "hub-desktop",
+          "viewport_width": 1440,
+          "horizontal_overflow": false,
+          "page_errors": []
+        },
+        {
+          "page": "hub-mobile",
+          "viewport_width": 390,
+          "horizontal_overflow": false,
+          "page_errors": []
+        },
+        {
+          "page": "capacity-mobile",
+          "viewport_width": 390,
+          "horizontal_overflow": false,
+          "page_errors": []
+        },
+        {
+          "page": "reader-mobile",
+          "viewport_width": 390,
+          "horizontal_overflow": false,
+          "page_errors": []
+        }
+      ]
     }
   }
 }

@@ -5,7 +5,7 @@
   "physical_devices": false,
   "fixture_audio": "synthetic sine wave; not speech",
   "checks": {
-    "source_bundle_crc_and_every_file_sha": 131,
+    "source_bundle_crc_and_every_file_sha": 176,
     "manual_markdown_exact_source": true,
     "generated_page_links_and_anchors": "PASS",
     "unpacked_bundle_own_content_manifest": "PASS",

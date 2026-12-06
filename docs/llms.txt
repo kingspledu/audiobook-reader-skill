@@ -3,7 +3,7 @@
 Canonical: https://kingspledu.github.io/audiobook-reader-skill/
 
 Read these without executing browser JavaScript:
-- https://kingspledu.github.io/audiobook-reader-skill/manual.md — complete Korean reproducible workflow, revision 2
+- https://kingspledu.github.io/audiobook-reader-skill/manual.md — complete Korean reproducible workflow, revision 3
 - https://kingspledu.github.io/audiobook-reader-skill/ai-manifest.json — schemas, file inventory, SHA-256 and source ZIP
 - https://kingspledu.github.io/audiobook-reader-skill/sources/references/DRAMATIC_SCRIPT_REVIEW.md — new dramatic-tts-2 contract and exact commands
 - https://kingspledu.github.io/audiobook-reader-skill/review-example/DRAMA_SCRIPT.md — authored demonstration of separate spoken text, direction and context
@@ -13,3 +13,8 @@ Read these without executing browser JavaScript:
 New TTS: freeze body IDs; define cast voice/persona/speech_profile; prepare a separate review HTML/Markdown; review actual text, acting, cues and continuity; record an explicit reviewer attestation; build with the matching REVIEW_RECEIPT.json. Changed input invalidates the receipt. Profiles are natural-language directions, not new model API parameters. Legacy material remains a compatibility path and is never automatically promoted to reviewed v2.
 
 Preserve source text and stable IDs. Use a new staging workspace. Canvas host only, no key input. Keep MP3s separate; browser-only paragraph cuts. Do not invent word times or claim forced alignment validates speech. Inspect profile limits before execution. Do not claim actual Canvas generation, accent consistency, listening or physical-device checks from mocks.
+
+Supplementary production knowledge:
+- https://kingspledu.github.io/audiobook-reader-skill/production-kit/manual.md — art/character approval, PDF/OCR/source reconstruction, arbitrary chapter/volume reader, all-chapter Canvas, contextual vocabulary, print/PDF, capacity/timing experiment
+- https://kingspledu.github.io/audiobook-reader-skill/production-kit/resources.json — exact supplementary demo file inventory
+Use scripts/production_kit.py for the extended reader; do not silently broaden the legacy audio pipeline. Scan OCR needs a local Tesseract binary and language data. Capacity and model-quality results require actual manual experiments.

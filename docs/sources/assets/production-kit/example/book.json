@@ -1,0 +1,377 @@
+{
+  "book_id": "production-kit-demo",
+  "title": "Original production toolkit example",
+  "language": "en",
+  "chapters": [
+    {
+      "number": 30,
+      "volume": 3,
+      "title": "Original chapter 30",
+      "paragraphs": [
+        {
+          "id": "c30-p001",
+          "sentences": [
+            {
+              "id": "c30-p001-s1",
+              "text": "The traveler opens the gate. "
+            },
+            {
+              "id": "c30-p001-s2",
+              "text": "A quiet moment follows."
+            }
+          ]
+        },
+        {
+          "id": "c30-p002",
+          "sentences": [
+            {
+              "id": "c30-p002-s1",
+              "text": "The traveler examines a leaf. "
+            },
+            {
+              "id": "c30-p002-s2",
+              "text": "A quiet moment follows."
+            }
+          ]
+        },
+        {
+          "id": "c30-p003",
+          "sentences": [
+            {
+              "id": "c30-p003-s1",
+              "text": "The traveler crosses the bridge. "
+            },
+            {
+              "id": "c30-p003-s2",
+              "text": "A quiet moment follows."
+            }
+          ]
+        },
+        {
+          "id": "c30-p004",
+          "sentences": [
+            {
+              "id": "c30-p004-s1",
+              "text": "The traveler holds a lantern. "
+            },
+            {
+              "id": "c30-p004-s2",
+              "text": "A quiet moment follows."
+            }
+          ]
+        },
+        {
+          "id": "c30-p005",
+          "sentences": [
+            {
+              "id": "c30-p005-s1",
+              "text": "The traveler studies the map. "
+            },
+            {
+              "id": "c30-p005-s2",
+              "text": "A quiet moment follows."
+            }
+          ]
+        },
+        {
+          "id": "c30-p006",
+          "sentences": [
+            {
+              "id": "c30-p006-s1",
+              "text": "The traveler ties a ribbon. "
+            },
+            {
+              "id": "c30-p006-s2",
+              "text": "A quiet moment follows."
+            }
+          ]
+        },
+        {
+          "id": "c30-p007",
+          "sentences": [
+            {
+              "id": "c30-p007-s1",
+              "text": "The traveler opens a notebook. "
+            },
+            {
+              "id": "c30-p007-s2",
+              "text": "A quiet moment follows."
+            }
+          ]
+        },
+        {
+          "id": "c30-p008",
+          "sentences": [
+            {
+              "id": "c30-p008-s1",
+              "text": "The traveler watches a cloud. "
+            },
+            {
+              "id": "c30-p008-s2",
+              "text": "A quiet moment follows."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 46,
+      "volume": 4,
+      "title": "Original chapter 46",
+      "paragraphs": [
+        {
+          "id": "c46-p001",
+          "sentences": [
+            {
+              "id": "c46-p001-s1",
+              "text": "The traveler finds a smooth stone. "
+            },
+            {
+              "id": "c46-p001-s2",
+              "text": "A quiet moment follows."
+            }
+          ]
+        },
+        {
+          "id": "c46-p002",
+          "sentences": [
+            {
+              "id": "c46-p002-s1",
+              "text": "The traveler kneels beside a stream. "
+            },
+            {
+              "id": "c46-p002-s2",
+              "text": "A quiet moment follows."
+            }
+          ]
+        },
+        {
+          "id": "c46-p003",
+          "sentences": [
+            {
+              "id": "c46-p003-s1",
+              "text": "The traveler counts the windows. "
+            },
+            {
+              "id": "c46-p003-s2",
+              "text": "A quiet moment follows."
+            }
+          ]
+        },
+        {
+          "id": "c46-p004",
+          "sentences": [
+            {
+              "id": "c46-p004-s1",
+              "text": "The traveler turns toward the hill. "
+            },
+            {
+              "id": "c46-p004-s2",
+              "text": "A quiet moment follows."
+            }
+          ]
+        },
+        {
+          "id": "c46-p005",
+          "sentences": [
+            {
+              "id": "c46-p005-s1",
+              "text": "The traveler closes the umbrella. "
+            },
+            {
+              "id": "c46-p005-s2",
+              "text": "A quiet moment follows."
+            }
+          ]
+        },
+        {
+          "id": "c46-p006",
+          "sentences": [
+            {
+              "id": "c46-p006-s1",
+              "text": "The traveler looks through the doorway. "
+            },
+            {
+              "id": "c46-p006-s2",
+              "text": "A quiet moment follows."
+            }
+          ]
+        },
+        {
+          "id": "c46-p007",
+          "sentences": [
+            {
+              "id": "c46-p007-s1",
+              "text": "The traveler sets down the basket. "
+            },
+            {
+              "id": "c46-p007-s2",
+              "text": "A quiet moment follows."
+            }
+          ]
+        },
+        {
+          "id": "c46-p008",
+          "sentences": [
+            {
+              "id": "c46-p008-s1",
+              "text": "The traveler waves to a friend. "
+            },
+            {
+              "id": "c46-p008-s2",
+              "text": "A quiet moment follows."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 47,
+      "volume": 4,
+      "kind": "appendix",
+      "label": "Author note",
+      "title": "Original example note",
+      "paragraphs": [
+        {
+          "id": "note-p001",
+          "sentences": [
+            {
+              "id": "note-p001-s1",
+              "text": "This is an original demonstration, not an excerpt from a book."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "v001",
+      "sentence_id": "c30-p001-s2",
+      "term": "quiet",
+      "meaning": "조용한",
+      "sentenceMeaning": "조용한 순간이 이어진다."
+    },
+    {
+      "id": "v002",
+      "sentence_id": "c30-p002-s2",
+      "term": "quiet",
+      "meaning": "조용한",
+      "sentenceMeaning": "조용한 순간이 이어진다."
+    },
+    {
+      "id": "v003",
+      "sentence_id": "c30-p003-s2",
+      "term": "quiet",
+      "meaning": "조용한",
+      "sentenceMeaning": "조용한 순간이 이어진다."
+    },
+    {
+      "id": "v004",
+      "sentence_id": "c30-p004-s2",
+      "term": "quiet",
+      "meaning": "조용한",
+      "sentenceMeaning": "조용한 순간이 이어진다."
+    },
+    {
+      "id": "v005",
+      "sentence_id": "c30-p005-s2",
+      "term": "quiet",
+      "meaning": "조용한",
+      "sentenceMeaning": "조용한 순간이 이어진다."
+    },
+    {
+      "id": "v006",
+      "sentence_id": "c30-p006-s2",
+      "term": "quiet",
+      "meaning": "조용한",
+      "sentenceMeaning": "조용한 순간이 이어진다."
+    },
+    {
+      "id": "v007",
+      "sentence_id": "c30-p007-s2",
+      "term": "quiet",
+      "meaning": "조용한",
+      "sentenceMeaning": "조용한 순간이 이어진다."
+    },
+    {
+      "id": "v008",
+      "sentence_id": "c30-p008-s2",
+      "term": "quiet",
+      "meaning": "조용한",
+      "sentenceMeaning": "조용한 순간이 이어진다."
+    },
+    {
+      "id": "v009",
+      "sentence_id": "c46-p001-s2",
+      "term": "quiet",
+      "meaning": "조용한",
+      "sentenceMeaning": "조용한 순간이 이어진다."
+    },
+    {
+      "id": "v010",
+      "sentence_id": "c46-p002-s2",
+      "term": "quiet",
+      "meaning": "조용한",
+      "sentenceMeaning": "조용한 순간이 이어진다."
+    },
+    {
+      "id": "v011",
+      "sentence_id": "c46-p003-s2",
+      "term": "quiet",
+      "meaning": "조용한",
+      "sentenceMeaning": "조용한 순간이 이어진다."
+    },
+    {
+      "id": "v012",
+      "sentence_id": "c46-p004-s2",
+      "term": "quiet",
+      "meaning": "조용한",
+      "sentenceMeaning": "조용한 순간이 이어진다."
+    },
+    {
+      "id": "v013",
+      "sentence_id": "c46-p005-s2",
+      "term": "quiet",
+      "meaning": "조용한",
+      "sentenceMeaning": "조용한 순간이 이어진다."
+    },
+    {
+      "id": "v014",
+      "sentence_id": "c46-p006-s2",
+      "term": "quiet",
+      "meaning": "조용한",
+      "sentenceMeaning": "조용한 순간이 이어진다."
+    },
+    {
+      "id": "v015",
+      "sentence_id": "c46-p007-s2",
+      "term": "quiet",
+      "meaning": "조용한",
+      "sentenceMeaning": "조용한 순간이 이어진다."
+    },
+    {
+      "id": "v016",
+      "sentence_id": "c46-p008-s2",
+      "term": "quiet",
+      "meaning": "조용한",
+      "sentenceMeaning": "조용한 순간이 이어진다."
+    },
+    {
+      "id": "v999",
+      "sentence_id": "c30-p001-s2",
+      "term": "moment",
+      "meaning": "순간"
+    }
+  ],
+  "characters": [
+    {
+      "name": "Traveler",
+      "description": "Original fictional example; no source novel.",
+      "visual_notes": "Synthetic test reference, not approved model art.",
+      "sheets": [
+        "synthetic-character.png"
+      ]
+    }
+  ]
+}

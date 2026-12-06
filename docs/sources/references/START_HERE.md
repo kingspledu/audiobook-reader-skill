@@ -1,5 +1,7 @@
 # 처음부터 제작하는 순서
 
+PDF/OCR부터 시작하거나 30장 이후의 새 읽기 페이지·4×4 삽화·전체장 Canvas·인쇄/PDF·용량 실험이 필요하면 [전체 제작 리소스](COMPLETE_PRODUCTION_RESOURCES.md)를 먼저 읽는다. 아래 기본 전체 파이프라인과 새 확장 생성기는 별도 경로다.
+
 ## 1. 독립 작업공간
 
 스킬 루트에서 `python scripts/init_workspace.py --out 새폴더`를 실행합니다. 비어 있지 않은 폴더에는 덮어쓰지 않습니다. 작업공간에 production/, docs/, tts/가 생깁니다.

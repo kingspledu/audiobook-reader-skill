@@ -1,0 +1,437 @@
+{
+  "schema": "scene-production-1",
+  "batch_id": "example-001",
+  "reference_sha256": {
+    "synthetic-character.png": "80c818fc0461eb5f519a0276d77bc53d02e008b2e05896e4da3a27a50b13b704"
+  },
+  "scenes": [
+    {
+      "id": "scene-001",
+      "sentence_id": "c30-p001-s1",
+      "insert_before_paragraph_id": "c30-p001",
+      "characters": [
+        "traveler"
+      ],
+      "action": "opens the gate",
+      "camera": "wide establishing view",
+      "location": "Original fictional garden",
+      "continuity": "Same green coat and short dark hair; maintain the prior action state.",
+      "source_quote": "opens the gate",
+      "image": "scene-001.webp",
+      "image_sha256": "b192c9e9ff9c36e86c4f9eaf104e87ab3f7ae3c5a35ac485c8f3520d03f78498",
+      "crop_box": [
+        0,
+        0,
+        320,
+        320
+      ],
+      "pixel_size": [
+        320,
+        320
+      ]
+    },
+    {
+      "id": "scene-002",
+      "sentence_id": "c30-p002-s1",
+      "insert_before_paragraph_id": "c30-p002",
+      "characters": [
+        "traveler"
+      ],
+      "action": "examines a leaf",
+      "camera": "hands close-up",
+      "location": "Original fictional garden",
+      "continuity": "Same green coat and short dark hair; maintain the prior action state.",
+      "source_quote": "examines a leaf",
+      "image": "scene-002.webp",
+      "image_sha256": "9bac2316740f8d0bcc71b56bc3a4e5aad2ccb58136b475828b48ac6d3ac458ef",
+      "crop_box": [
+        320,
+        0,
+        640,
+        320
+      ],
+      "pixel_size": [
+        320,
+        320
+      ]
+    },
+    {
+      "id": "scene-003",
+      "sentence_id": "c30-p003-s1",
+      "insert_before_paragraph_id": "c30-p003",
+      "characters": [
+        "traveler"
+      ],
+      "action": "crosses the bridge",
+      "camera": "side medium view",
+      "location": "Original fictional garden",
+      "continuity": "Same green coat and short dark hair; maintain the prior action state.",
+      "source_quote": "crosses the bridge",
+      "image": "scene-003.webp",
+      "image_sha256": "cbbea8c2bac200d80ce3d098cff893005570c7c3398a38fe4f2dc48d5400217c",
+      "crop_box": [
+        640,
+        0,
+        960,
+        320
+      ],
+      "pixel_size": [
+        320,
+        320
+      ]
+    },
+    {
+      "id": "scene-004",
+      "sentence_id": "c30-p004-s1",
+      "insert_before_paragraph_id": "c30-p004",
+      "characters": [
+        "traveler"
+      ],
+      "action": "holds a lantern",
+      "camera": "face close-up",
+      "location": "Original fictional garden",
+      "continuity": "Same green coat and short dark hair; maintain the prior action state.",
+      "source_quote": "holds a lantern",
+      "image": "scene-004.webp",
+      "image_sha256": "45042e0353fb2cccf11b4f7adf6b25d00a04298306da6cbd90b0fe937f8d367a",
+      "crop_box": [
+        960,
+        0,
+        1280,
+        320
+      ],
+      "pixel_size": [
+        320,
+        320
+      ]
+    },
+    {
+      "id": "scene-005",
+      "sentence_id": "c30-p005-s1",
+      "insert_before_paragraph_id": "c30-p005",
+      "characters": [
+        "traveler"
+      ],
+      "action": "studies the map",
+      "camera": "wide establishing view",
+      "location": "Original fictional garden",
+      "continuity": "Same green coat and short dark hair; maintain the prior action state.",
+      "source_quote": "studies the map",
+      "image": "scene-005.webp",
+      "image_sha256": "7ebaa27ddb78369e098eca10f38d03ed086afea92e5ad0f9241593f12acf887b",
+      "crop_box": [
+        0,
+        320,
+        320,
+        640
+      ],
+      "pixel_size": [
+        320,
+        320
+      ]
+    },
+    {
+      "id": "scene-006",
+      "sentence_id": "c30-p006-s1",
+      "insert_before_paragraph_id": "c30-p006",
+      "characters": [
+        "traveler"
+      ],
+      "action": "ties a ribbon",
+      "camera": "hands close-up",
+      "location": "Original fictional garden",
+      "continuity": "Same green coat and short dark hair; maintain the prior action state.",
+      "source_quote": "ties a ribbon",
+      "image": "scene-006.webp",
+      "image_sha256": "1f67221db5cc7a1894272fc380e71e5dea90763117b7e7f0f902b9b48710bb4e",
+      "crop_box": [
+        320,
+        320,
+        640,
+        640
+      ],
+      "pixel_size": [
+        320,
+        320
+      ]
+    },
+    {
+      "id": "scene-007",
+      "sentence_id": "c30-p007-s1",
+      "insert_before_paragraph_id": "c30-p007",
+      "characters": [
+        "traveler"
+      ],
+      "action": "opens a notebook",
+      "camera": "side medium view",
+      "location": "Original fictional garden",
+      "continuity": "Same green coat and short dark hair; maintain the prior action state.",
+      "source_quote": "opens a notebook",
+      "image": "scene-007.webp",
+      "image_sha256": "0d167825eb68aa23e98a51e6f9a2eca52bb33f0d0d21664a7a47cbd6655892a5",
+      "crop_box": [
+        640,
+        320,
+        960,
+        640
+      ],
+      "pixel_size": [
+        320,
+        320
+      ]
+    },
+    {
+      "id": "scene-008",
+      "sentence_id": "c30-p008-s1",
+      "insert_before_paragraph_id": "c30-p008",
+      "characters": [
+        "traveler"
+      ],
+      "action": "watches a cloud",
+      "camera": "face close-up",
+      "location": "Original fictional garden",
+      "continuity": "Same green coat and short dark hair; maintain the prior action state.",
+      "source_quote": "watches a cloud",
+      "image": "scene-008.webp",
+      "image_sha256": "c9ffee955c94f229ecbedefdafe99aa36542a300a35c8c347a2fd81fb68d6459",
+      "crop_box": [
+        960,
+        320,
+        1280,
+        640
+      ],
+      "pixel_size": [
+        320,
+        320
+      ]
+    },
+    {
+      "id": "scene-009",
+      "sentence_id": "c46-p001-s1",
+      "insert_before_paragraph_id": "c46-p001",
+      "characters": [
+        "traveler"
+      ],
+      "action": "finds a smooth stone",
+      "camera": "wide establishing view",
+      "location": "Original fictional garden",
+      "continuity": "Same green coat and short dark hair; maintain the prior action state.",
+      "source_quote": "finds a smooth stone",
+      "image": "scene-009.webp",
+      "image_sha256": "f0a8205e6cb6b0a9273f6cb9fddd0e3d235848f816da8efdd77f74219b07c280",
+      "crop_box": [
+        0,
+        640,
+        320,
+        960
+      ],
+      "pixel_size": [
+        320,
+        320
+      ]
+    },
+    {
+      "id": "scene-010",
+      "sentence_id": "c46-p002-s1",
+      "insert_before_paragraph_id": "c46-p002",
+      "characters": [
+        "traveler"
+      ],
+      "action": "kneels beside a stream",
+      "camera": "hands close-up",
+      "location": "Original fictional garden",
+      "continuity": "Same green coat and short dark hair; maintain the prior action state.",
+      "source_quote": "kneels beside a stream",
+      "image": "scene-010.webp",
+      "image_sha256": "7497ac20af152662416d314f0107a1ad8ca019d40484355176c41486026029dd",
+      "crop_box": [
+        320,
+        640,
+        640,
+        960
+      ],
+      "pixel_size": [
+        320,
+        320
+      ]
+    },
+    {
+      "id": "scene-011",
+      "sentence_id": "c46-p003-s1",
+      "insert_before_paragraph_id": "c46-p003",
+      "characters": [
+        "traveler"
+      ],
+      "action": "counts the windows",
+      "camera": "side medium view",
+      "location": "Original fictional garden",
+      "continuity": "Same green coat and short dark hair; maintain the prior action state.",
+      "source_quote": "counts the windows",
+      "image": "scene-011.webp",
+      "image_sha256": "9c075f1122074fcae799b311b22b69d8f3552f0f0f17f54068c23f8f8491c877",
+      "crop_box": [
+        640,
+        640,
+        960,
+        960
+      ],
+      "pixel_size": [
+        320,
+        320
+      ]
+    },
+    {
+      "id": "scene-012",
+      "sentence_id": "c46-p004-s1",
+      "insert_before_paragraph_id": "c46-p004",
+      "characters": [
+        "traveler"
+      ],
+      "action": "turns toward the hill",
+      "camera": "face close-up",
+      "location": "Original fictional garden",
+      "continuity": "Same green coat and short dark hair; maintain the prior action state.",
+      "source_quote": "turns toward the hill",
+      "image": "scene-012.webp",
+      "image_sha256": "8869fdd733582a60b7d2d353292307db4e0a694296b7391f1198cf509a1c724b",
+      "crop_box": [
+        960,
+        640,
+        1280,
+        960
+      ],
+      "pixel_size": [
+        320,
+        320
+      ]
+    },
+    {
+      "id": "scene-013",
+      "sentence_id": "c46-p005-s1",
+      "insert_before_paragraph_id": "c46-p005",
+      "characters": [
+        "traveler"
+      ],
+      "action": "closes the umbrella",
+      "camera": "wide establishing view",
+      "location": "Original fictional garden",
+      "continuity": "Same green coat and short dark hair; maintain the prior action state.",
+      "source_quote": "closes the umbrella",
+      "image": "scene-013.webp",
+      "image_sha256": "36db38f9feb212c8e6cba84cdb03991ea71dab3d9115f37752c0a6a556f7dc83",
+      "crop_box": [
+        0,
+        960,
+        320,
+        1280
+      ],
+      "pixel_size": [
+        320,
+        320
+      ]
+    },
+    {
+      "id": "scene-014",
+      "sentence_id": "c46-p006-s1",
+      "insert_before_paragraph_id": "c46-p006",
+      "characters": [
+        "traveler"
+      ],
+      "action": "looks through the doorway",
+      "camera": "hands close-up",
+      "location": "Original fictional garden",
+      "continuity": "Same green coat and short dark hair; maintain the prior action state.",
+      "source_quote": "looks through the doorway",
+      "image": "scene-014.webp",
+      "image_sha256": "c6d8fbceb650c8577fe7c431993bd8a1d4e18beade2e1a14b0622d6ba9a85097",
+      "crop_box": [
+        320,
+        960,
+        640,
+        1280
+      ],
+      "pixel_size": [
+        320,
+        320
+      ]
+    },
+    {
+      "id": "scene-015",
+      "sentence_id": "c46-p007-s1",
+      "insert_before_paragraph_id": "c46-p007",
+      "characters": [
+        "traveler"
+      ],
+      "action": "sets down the basket",
+      "camera": "side medium view",
+      "location": "Original fictional garden",
+      "continuity": "Same green coat and short dark hair; maintain the prior action state.",
+      "source_quote": "sets down the basket",
+      "image": "scene-015.webp",
+      "image_sha256": "2d8bd3ebf47f880d753a552bca70a34c82a565450470e779e46488d04805096d",
+      "crop_box": [
+        640,
+        960,
+        960,
+        1280
+      ],
+      "pixel_size": [
+        320,
+        320
+      ]
+    },
+    {
+      "id": "scene-016",
+      "sentence_id": "c46-p008-s1",
+      "insert_before_paragraph_id": "c46-p008",
+      "characters": [
+        "traveler"
+      ],
+      "action": "waves to a friend",
+      "camera": "face close-up",
+      "location": "Original fictional garden",
+      "continuity": "Same green coat and short dark hair; maintain the prior action state.",
+      "source_quote": "waves to a friend",
+      "image": "scene-016.webp",
+      "image_sha256": "ac44c35f07a2e3b01d97040456d70c5a00e188a6e38c4473cbdc0d64a1f2f77e",
+      "crop_box": [
+        960,
+        960,
+        1280,
+        1280
+      ],
+      "pixel_size": [
+        320,
+        320
+      ]
+    }
+  ],
+  "review_required": [
+    "face/age/hair/clothes",
+    "correct actor relationship",
+    "action matches source",
+    "distinct composition",
+    "chronological continuity",
+    "cell borders and text artifacts"
+  ],
+  "sentence_gaps": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "actual_model_generated": false,
+  "grid_sha256": "d05d9dfb2ee0f8f5f47a5ed1316511d06b6f05747b3398f313b4c5d7584970ba",
+  "grid_review_evidence": "Synthetic numbered colors visually distinguish all 16 cells; not a generated-art quality claim."
+}

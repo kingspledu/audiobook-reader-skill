@@ -1,0 +1,14 @@
+{
+  "reviewed": false,
+  "full_character_proofread": false,
+  "correction_evidence": "Record precise OCR repairs, removed running headers/folios and original page comparisons. Never approve by filling this placeholder.",
+  "joins": [{"previous_paragraph_id": "old-chapter-tail", "next_paragraph_id": "new-source-start", "review_evidence": "Explain the exact page boundary and confirm no text overlap or omitted bridge"}],
+  "book": {
+    "book_id": "new-book",
+    "title": "User source title",
+    "language": "en",
+    "chapters": [{"number": 30, "volume": 3, "title": "Original chapter title", "paragraphs": [{"id": "c30-p001", "pages": [1], "review_evidence": "Compare to the printed original", "sentences": [{"id": "c30-p001-s1", "text": "Replace with exact corrected source text."}]}]}],
+    "vocabulary": [],
+    "characters": []
+  }
+}
