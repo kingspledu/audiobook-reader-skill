@@ -1,6 +1,6 @@
 # TTS HTML부터 오디오북 읽기 사이트까지: 재현용 제작 매뉴얼
 
-기준일: 2026-12-06 · 문서 규격: audiobook-production-playbook-1 · 대상: 제작을 이어받는 AI와 작업자.
+기준일: 2026-12-06 · 문서 규격: audiobook-production-playbook-2 · 신규 TTS 규약: dramatic-tts-2 · 대상: 제작을 이어받는 AI와 작업자.
 
 이 문서는 실제 사용한 소스, 입력 계약, 실행 순서, 실패 처리와 검증 범위를 연결한다. 원문을 넣고 버튼 하나를 누르면 검토까지 모두 끝나는 시스템이라는 뜻은 아니다. 편집 판단, Canvas 호스트의 음성 생성 지원, 실제 청취와 실기기 검사는 별도로 확인한다. 특정 작품의 본문·음성·개인 경로는 이 자료에 포함하지 않는다.
 
@@ -11,6 +11,7 @@
 - 한 문장 또는 그 안에서 화자가 바뀌는 한 발화 = 한 요청 = 한 MP3. 서로 다른 문장을 요청 하나로 합치지 않는다. 기존 다문장 음원은 이관 자료로 표시하고 신규 제작 규칙과 혼동하지 않는다.
 - voice와 persona는 전 장 공통 배역표에서 고정한다. 1인칭 서술과 주인공 독백은 같은 인물이다. 대사·나레이션·독백의 발성 차이 때문에 다른 배우로 바꾸지 않는다.
 - 문장별 연기 지침은 본문과 분리한다. 미확정 화자를 임시 나레이터로 대체하거나 검토 상태를 자동 승인하지 않는다.
+- 신규 제작은 배역의 말투·억양 프로필과 검수용 읽기 대본을 먼저 작성한다. 검토자가 원문·화자·연기·연결을 확인한 입력 지문의 검수 기록이 있어야 TTS HTML을 생성한다.
 - API 키를 직접 입력하지 않는 Gemini Canvas 실행만 사용한다. 일반 GitHub Pages에서 생성 버튼이 보인다고 실제 음성 생성이 가능한 것은 아니다.
 - ZIP은 개별 MP3 묶음이다. 서버에서 장 전체를 합치거나 문단 경계 무음을 잘라 업로드하지 않는다. 화자별 상수 gain만 보정한다. 동일 문단의 연결은 브라우저에서 처리한다.
 - Whisper 단어 타이밍은 음성에 근거한 값만 쓴다. 실패 단어를 균등 시간으로 메우지 않는다. 강제 정렬은 원문 정확도에 대한 독립 검증이 아니다.
@@ -37,6 +38,8 @@ Whisper 근거 타이밍, 문단 경계, 카탈로그, 오프라인 해시를 �
 | scripts/init_workspace.py | 빈 작업공간에 읽기 소스와 tts/ 전개 | 스킬 저장소 |
 | assets/gemini-canvas-tts/scripts/build.py | 장별 Canvas HTML·SCRIPT·INDEX·복사 사이트 생성 | 전개 후 프로젝트 |
 | assets/gemini-canvas-tts/scripts/copy_site.py | 동일 템플릿으로 HTML 렌더링·복사본 해시 생성 | 생성기가 호출 |
+| assets/gemini-canvas-tts/scripts/review_script.py | 검수 대본 HTML·Markdown 작성과 명시적 검토 기록 | 전개 후 프로젝트 |
+| assets/gemini-canvas-tts/scripts/drama_contract.py | 고정 말투·억양, 원문 참조와 검수 지문 확인 | 생성기가 호출 |
 | scripts/package_tts_audio.py | 생성 색인 + 개별 WAV/MP3 → 읽기 입력 ZIP | 스킬 저장소 |
 | scripts/incremental_audio.py | 기존 읽기 본문과 장별 ZIP 검증·추가 배포 자료 생성 | 스킬 저장소 |
 | scripts/level_incremental.py | 기존 화자 gain을 보존하며 새 음원 보정 | 스킬 저장소 |
@@ -146,6 +149,8 @@ Set-Location ..
 
 ## 05. 화자·성우·문장별 연기 설계
 
+제작 순서는 원문·ID 확정 → 배역 프로필 → 연기 대본 → 검수 대본 확인 → TTS HTML → 대표 발화 청취 → 전체 생성 → 음량·Whisper → 읽기 배포다. 원문 낭독에서 ‘오디오 드라마 대본’은 원문과 별도의 연기 메타데이터를 뜻한다. 본문의 문장을 다시 쓰거나 묘사를 삭제해 대사로 바꾸지 않는다.
+
 원문과 인물 관계를 읽어 narration / dialogue / monologue를 판별한다. 따옴표만으로 대사를 분류하거나 가장 가까운 이름으로 화자를 고르지 않는다. 회상·인용 속 이야기·전화 상대·한 문단 내 화자 변경을 점검한다. 1인칭 관찰은 주인공의 목소리이며 이름 없는 별도 전지적 나레이터를 자동 추가하지 않는다.
 
 각 문장에 다음 여섯 항목을 작성한다. 같은 추상 문구를 전 문장에 복제하면 구조 검사는 통과할 수 있어도 연기 품질은 보장하지 못한다.
@@ -163,17 +168,19 @@ Set-Location ..
 
 독백은 나직한 정상 발성으로 원음을 생성한다. 과한 속삭임·ASMR·숨소리를 피한다. 짧은 echo/reverb는 생성 후 독백에만 적용하고 narration/dialogue는 dry로 둔다. 실제 DSP 계수는 포함된 템플릿과 `runtime-and-download.md`가 기준이며 임의로 전 장에 잔향을 적용하지 않는다.
 
+배역별 `speech_profile`에는 language, accent, intonation, pace_baseline, pronunciation, avoid를 둔다. 원문과 배역에 맞춰 지정하며 특정 출신 인물의 억양을 모두 제거하는 공통 금지 규칙으로 만들지 않는다. 의도한 다언어 발화나 장면별 연기 변화와 예기치 않은 억양 변경을 구분한다. 이 프로필은 고정 persona와 함께 자연어 프롬프트에 전달한다. 모델의 새 API 옵션이나 공식 효과음 태그가 아니다. 설정을 고정했다고 실제 소리의 일관성이 보장되는 것은 아니다.
+
 ## 06. TTS 입력 JSON과 검토 차단
 
-아래는 구조 설명용 한 문장이다. 실제 사용자는 배역·앞뒤 문맥·검토 근거를 자신의 원문에 맞춰 작성한다. `confirmed`를 복사해 채우는 것은 검토가 아니다. 전체 재현 시험용으로 검토된 짧은 창작 예제는 `examples/reviewed-tts-book.json`으로 제공한다.
+아래는 구조 설명용 한 문장이다. 실제 사용자는 배역·앞뒤 문맥·검토 근거를 자신의 원문에 맞춰 작성한다. `confirmed`를 복사해 채우는 것은 검토가 아니다. 신규 제작의 전체 창작 예제는 전개된 프로젝트의 `tts/assets/dramatic-example.json`이다. 공개 웹페이지의 검수 대본 예제에서 본문·연기 지시·배역을 나누어 볼 수 있다.
 
 ```json
 {
   "title": "My Reader", "prefix": "MYBOOK", "revision": "V01",
-  "language": "en-US", "execution_mode": "canvas-host",
+  "language": "en-US", "execution_mode": "canvas-host", "production_contract": "dramatic-tts-2",
   "model": "gemini-2.5-flash-preview-tts",
   "editorial_status": "reviewed", "detailed_performance_required": true,
-  "cast": {"narrator": {"name": "Narrator", "voice": "Charon", "persona": "Clear, restrained, normally voiced first-person narrator."}},
+  "cast": {"narrator": {"name": "Narrator", "voice": "Charon", "persona": "Clear, restrained, normally voiced first-person narrator.", "speech_profile": {"language": "en-US", "accent": "Consistent General American English for this example.", "intonation": "Restrained, clearly resolved phrases.", "pace_baseline": "Conversational with clear consonants.", "pronunciation": [], "avoid": ["Unplanned dialect switches.", "Whisper or invented nonverbal events."]}}},
   "chapters": [{"number": 1, "title": "Chapter 1", "segments": [{
     "scene_id": "C01_P001", "cast_id": "narrator", "kind": "narration",
     "sentence_id": "p0001-s1", "paragraph_id": "p0001",
@@ -201,22 +208,35 @@ Set-Location ..
 
 `sentence_contract.py`는 ID·문맥 배열·문장별 persona·명시적인 cue_links·여섯 연기 항목·여섯 검토 상태와 근거를 확인한다. 미검토·누락·복수 문장 의심 경계는 실패한다. 약어·소수·인용부호 등은 자동 규칙만으로 완전 판정할 수 없어 의미 검토가 필요하다. 생성기는 배역 누락을 조용히 대체하지 않는다.
 
-현재 배포된 `assets/example-book.json`도 문장 계약에 맞춰 갱신했다. 이전에 받은 패키지의 다문장 예제는 최신 생성기에서 거부될 수 있다. 현재 제작은 이 매뉴얼의 `examples/reviewed-tts-book.json`을 기준으로 한다.
+`drama_contract.py`는 문장 ID의 전체 유일성, 실제 앞뒤 참조와 순서, 장 경계의 이웃 문장, 원문에 실제 존재하는 cue_text, 적용 대상 배역을 추가 검사한다. 생성된 장별 HTML에는 ID만 남기지 않고 참조 문장의 본문·화자·발화 종류를 포함한다. 다른 장의 문맥도 원래 본문 순서대로 유지한다. 구조 검사만으로 행동 묘사가 실제로 누구를 가리키는지 증명하지는 못하므로 편집 검토는 계속 필요하다.
+
+기존 `assets/example-book.json`과 `examples/reviewed-tts-book.json`은 이전 문장 계약의 호환 예제다. 기존 자료를 읽거나 검증하는 경로는 유지하지만, 말투 프로필과 사전 대본 검수까지 통과한 신규 규약이라고 표시하지 않는다. 신규 제작은 `dramatic-example.json`과 아래 검수 절차를 따른다.
 
 ## 07. 장별 TTS HTML과 코드 복사 페이지 생성
 
-스킬 저장소의 `examples/reviewed-tts-book.json`을 프로젝트의 `tts-book.json`으로 복사한 뒤 실제 입력으로 편집한다.
+전개된 프로젝트의 `tts/assets/dramatic-example.json`을 `tts-book.json`으로 복사한 뒤 실제 입력으로 편집한다. 먼저 검수용 대본을 생성한다.
 
 ```powershell
-python tts/scripts/build.py tts-book.json --out output
+python tts/scripts/review_script.py prepare tts-book.json --out script-review
+```
+
+`script-review/DRAMA_SCRIPT.html`과 `.md`에서 낭독 본문, 배역의 고정 말투·억양, 여섯 연기 항목, 앞뒤 화자·발화, 행동 근거, 미검토 상태를 확인한다. 이 파일은 음성을 생성하지 않는다. 원문을 고치면 입력 JSON을 고치고 prepare를 다시 실행한다. 미확정 항목은 대본에서 표시되며 다음 단계가 차단된다. 검토한 작업자 또는 AI는 자신이 확인한 근거를 기록한다. 아래 이름·메모는 실제 검토 내용으로 바꾼다.
+
+```powershell
+python tts/scripts/review_script.py approve tts-book.json --out script-review --reviewer "실제 검토자 이름" --note "원문·화자·배역 프로필·행동 근거·문장별 연기·문단 연결을 확인한 구체적인 근거"
+python tts/scripts/build.py tts-book.json --review script-review/REVIEW_RECEIPT.json --out output
 node tts/scripts/verify.cjs output
 python tts/scripts/copy_site.py --chapters output --out output/code-copy
 node tts/scripts/verify_site_episodes.cjs output/code-copy
 ```
 
+approve는 누락 검토를 confirmed로 바꾸거나 화자를 추측해 채우지 않는다. 기존 검토 항목이 통과한 원본에 검토자의 명시적 진술을 연결한다. 검수 기록은 원문의 객관적 진실을 자동 인증한 증명서가 아니다. 본문·연기·배역·억양 등 입력이 바뀌면 기존 검수 지문이 맞지 않아 HTML 생성이 차단된다. 검수 화면 파일이 변경돼도 approve를 거부한다. Canvas 실행 화면의 대본 편집에서 본문이나 프로필을 바꿔도 생성이 차단된다. HTML 파일 자체를 수작업 수정해 검수를 우회하지 않으며, 배포 전 원본 SCRIPT/INDEX와 최종 HTML을 다시 대조한다.
+
 장별 HTML 안에는 그 장의 전체 `originalEpisode` JSON이 포함되어야 한다. 파일 경로나 외부 JSON 링크만 복사해 Canvas에서 가져오게 만들지 않는다. 외부 라이브러리를 사용하는 현재 템플릿의 네트워크 요구와 본문 자체가 포함되는 것은 다른 사항이다.
 
 파일명 규칙은 생성기를 그대로 따른다. 장·버전·0부터 시작하는 발화 순서·장면·배역을 보존한다. MP3는 WAV의 stem에 확장자만 바꾼다.
+
+아래 MYBOOK/V01은 형식 설명이다. 제공된 신규 창작 예제는 DRAMA/V02를 사용하므로 실제 다운로드 이름은 입력 prefix와 revision을 기준으로 확인한다.
 
 ```text
 MYBOOK_C01_V01_GEMINI_CANVAS_TTS.html
@@ -357,6 +377,10 @@ sample_out = sample_in * 10 ** (speaker_gain_db / 20)
 
 샘플레이트는 원음 기준, 단일 채널 MP3는 192000bps로 저장한다. 분석 시 24kHz로 리샘플링하는 것과 업로드 MP3의 샘플레이트는 구분한다. 감쇄만 해도 인코더 재구성 피크와 길이 변화를 확인한다. 디코딩 실패·무음·피크 초과·예상 길이 차이·화자별 중앙값 잔차를 보고한다. 청취 편안함은 실제 청취로 추가 확인한다.
 
+증분 음량 보정 도구는 모든 출력 파일을 다시 디코딩해 길이·샘플 수·peak·실제 gain을 확인한다. 같은 화자의 중앙값에서 기본 6dB 이상 차이 나는 발화는 청취 검토 대상으로 기록한다(`--outlier-db`로 변경 가능). 이 값은 표준 음량 판정 기준이 아닌 이상 후보 탐지용이다. 감정 표현 때문에 큰 문장까지 자동으로 같은 크기로 맞추지 않는다. 청취 후 재생성이 필요한 실패와 의도된 강약을 구분한다.
+
+무음에 가까운 측정값이나 잘못된 활성 구간을 화자 기준에 포함하지 않는다. 현재 증분 도구는 원본 음성 RMS가 -80dBFS 미만이거나 출력 peak가 1e-5 이하이면 실패 처리한다. 이는 음성 파일 입고 오류를 찾는 보수적 운영 값이며 표준 청감 음량 기준은 아니다. 목표 음량을 무음 파일에 맞춰 전체를 감쇄하는 일을 막는다.
+
 기존 원본은 내부 보관하고 공개에는 `clips/` 보정본만 stage한다. ZIP 재압축·재인코딩을 반복하지 않는다. 원음이 바뀌면 파일 해시·레벨·정렬·timing·manifest를 갱신한다. gain만 바뀌어도 보정 MP3의 새 해시 경로를 사용한다.
 
 `render_audiobook.py`는 decode/bounds 헬퍼를 제공하지만 과거 main은 장 합본을 만든다. 최신 개별 MP3 경로에서는 **이 파일의 main을 실행하지 않는다**. 측정기가 헬퍼를 import하는 것은 합본 생성이 아니다.
@@ -490,6 +514,7 @@ python scripts/verify_paragraph_cuts.py
 python scripts/verify_karaoke.py --browser-path "C:/Program Files/Google/Chrome/Application/chrome.exe"
 python scripts/verify_fullscreen.py --browser-path "C:/Program Files/Google/Chrome/Application/chrome.exe"
 python scripts/verify_reader_features.py --browser-path "C:/Program Files/Google/Chrome/Application/chrome.exe"
+python scripts/verify_drama_workflow.py --browser-path "C:/Program Files/Google/Chrome/Application/chrome.exe"
 # 전개된 프로젝트의 전체 재현: 모델 준비 필요, 인공 톤 사용
 python production/smoke_template.py
 ```
@@ -564,3 +589,11 @@ GitHub Pages가 branch source를 사용하면 저장소 루트 또는 `/docs`를
 ## 26. 상세 부록 읽기 순서
 
 `START_HERE.md` → `AUDIOBOOK_READER_TEMPLATE_KO.md` → `TTS_CODE_COPY_SITE.md` → TTS 입력/연기/모델/운영/검증 reference → `WHISPER_KARAOKE.md` → `PARAGRAPH_JUMP_CUTS.md` → `LANDSCAPE_INTEGRATION.md` → `READER_RESOURCES.md` → `READER_FEATURE_PARITY.md` 순서로 읽는다. 웹사이트의 자료실에는 이 파일들의 전문과 현재 소스를 모두 제공한다. 부록의 과거 장 제한·예제와 이번 매뉴얼의 최신 문장 규약이 다르면 이번 매뉴얼 및 실제 검증된 소스의 제한을 우선하고 차이를 기록한다.
+
+## 27. 말투·억양·감정선의 실제 청취 검수
+
+세부 계약은 [드라마 대본과 고정 말투 프로필](DRAMATIC_SCRIPT_REVIEW.md)을 따른다. 화자마다 평온한 나레이션, 질문, 긴장, 작은 말, 감정 전환과 독백이 있는 대표 발화를 골라 먼저 생성한다. 원문에 없는 감정을 만들려고 표본을 각색하지 않는다. 승인한 기준 음성의 모델·voice·프로필 지문·본문·파일 해시를 내부 제작 기록에 저장한다.
+
+검수자는 언어와 의도한 억양, 말끝·기본 속도·강세, 인물 정체성, 문맥이 이어지는지, 지시문·화자명이 읽히지 않았는지, 불필요한 웃음·한숨·기침이 없는지 듣는다. 문단 안의 앞뒤 음성도 함께 들어 연결을 확인한다. 청취한 파일과 결과·판단 근거를 기록한다. 이후 장은 기준 음성과 비교하며 문제가 있는 문장만 다시 생성한다.
+
+자동 검사는 프로필·문맥·cue가 요청에 전달됐는지, 원문·고정 배역과 검수 지문이 유지됐는지 확인한다. 실제로 억양이 바뀌지 않았는지, 감정선이 자연스러운지는 청취 항목이다. Whisper의 단어 정렬과 텍스트 해시가 통과해도 이 항목이 자동 통과하지 않는다. 같은 voice명과 프롬프트만으로 모든 생성이 같은 소리가 난다고 보장하지 않는다.

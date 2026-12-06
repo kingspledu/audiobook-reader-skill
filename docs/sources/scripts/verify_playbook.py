@@ -34,8 +34,11 @@ def main():
         assert '\ufffd' not in str(doc)
         for node in doc.select('[href],[src]'):
             address=node.get('href') or node.get('src')
-            if address.startswith(('http:','https:','mailto:','data:')):continue
+            if address.startswith('https://kingspledu.github.io/audiobook-reader-skill/'):
+                address='/'+address.split('https://kingspledu.github.io/audiobook-reader-skill/',1)[1]
+            elif address.startswith(('http:','https:','mailto:','data:')):continue
             name,sep,frag=address.partition('#');target=(path.parent/name).resolve() if name else path
+            if name.startswith('/'):target=(ROOT/'docs'/name.lstrip('/')).resolve()
             if target.is_dir():target=target/'index.html'
             if not target.exists():broken.append([path.name,address])
             elif frag and target.suffix=='.html' and not BeautifulSoup(target.read_text('utf8'),'html.parser').find(id=frag):broken.append([path.name,address])
@@ -119,6 +122,9 @@ def main():
         py('scripts/level_incremental.py','--project',project,'--baseline',base/'baseline.json')
         gain=load(project/'production/audiobook/normalization-report.json')
         assert gain['speaker_gain_db']['Narrator']==-2 and gain['speaker_gain_db']['Friend']<=0
+        assert gain['all_output_files_decoded'] and len(gain['files'])==3
+        assert all(abs(f['gain_error_db'])<=.5 and f['output_peak']<=1.001 for f in gain['files'])
+        checks['all_normalized_outputs_decoded_peak_and_gain_checked']='PASS'
         data=load(project/'production/audiobook/ch30.json');aligned={}
         for s in data['segments']:
             with av.open(str(project/'story-reader/volume-3/audio/ch30'/s['filename'])) as c:duration=sum(f.samples/f.sample_rate for f in c.decode(audio=0))
@@ -154,14 +160,36 @@ def main():
                     page=browser.new_page(viewport=dict(width=width,height=844));errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
                     page.add_init_script("Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{window.copied=text}}})")
                     page.goto(f'http://127.0.0.1:{server.server_port}/')
-                    assert page.locator('#manual h2').count()==27
+                    assert page.locator('#manual h2').count()==28
                     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
                     page.locator('#toc-search').fill('Whisper');assert page.locator('#toc a:visible').count()>0
+                    page.locator('#toc-search').fill('억양');assert page.locator('#toc a[href="#step-05"]').is_visible()
+                    page.locator('#toc-search').fill('unfindable-search-term-xyz');assert page.locator('#toc-empty').is_visible()
+                    assert page.locator('#toc a:visible').count()==0
+                    page.locator('#clear-search').click();assert page.locator('#toc a:visible').count()==28
+                    page.locator('#copy-ai-url').click();assert page.evaluate('window.copied')==f'http://127.0.0.1:{server.server_port}/llms.txt'
                     page.locator('pre button').first.click()
                     assert page.evaluate('window.copied')==page.locator('pre code').first.inner_text()
+                    if width==1440:
+                        with page.expect_download() as download:
+                            page.locator('a[href="reproduction-source.zip"]').first.click()
+                        assert sha(Path(download.value.path()).read_bytes())==manifest['source_archive']['sha256']
+                        with page.expect_download() as download:
+                            page.locator('a[href="manual.md"][download]').click()
+                        assert sha(Path(download.value.path()).read_bytes())==manifest['manual_sha256']
                     assert not errors,errors;page.close()
+                page=browser.new_page(viewport=dict(width=390,height=844))
+                page.add_init_script("Object.defineProperty(navigator,'clipboard',{value:{writeText:async()=>{throw new Error('denied')}}})")
+                page.goto(f'http://127.0.0.1:{server.server_port}/')
+                for _ in range(2):page.locator('pre button').first.click()
+                assert page.locator('.copy-fallback').count()==1
+                assert page.locator('.copy-fallback').input_value()==page.locator('pre code').first.inner_text()
+                page.locator('#copy-ai-url').click();assert page.locator('#ai-address').is_visible()
+                page.close()
                 browser.close()
             checks['browser_desktop_mobile_toc_clipboard_no_horizontal_overflow']='PASS'
+            checks['body_search_empty_reset_ai_url_copy_and_denied_fallback']='PASS'
+            checks['browser_download_markdown_and_source_zip_hashes']='PASS'
         finally:server.shutdown();server.server_close()
     report['status']='PASS'
     save(ROOT/'verification/PLAYBOOK_VERIFICATION.json',report)

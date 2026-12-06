@@ -1,0 +1,171 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>제작 매뉴얼 검증 결과</title><link rel="stylesheet" href="style.css"></head><body><main class="ref-main"><a href="./">← 제작 매뉴얼</a><h1>검증 결과</h1><p>전체 자동 검증: <strong>PASS</strong></p><p>검증은 코드·메타데이터·실행 경로의 확인입니다. 실제 음성의 억양·연기 품질을 자동으로 증명하지 않습니다.</p><table><tr><th>구분</th><th>이번 실시 여부</th></tr><tr><td>새 폴더 재현·본문/ZIP 보존·브라우저 검사</td><td>PASS</td></tr><tr><td>실제 Gemini Canvas 음성 생성</td><td>미실시</td></tr><tr><td>실제 사람 청취·억양 검수</td><td>미실시</td></tr><tr><td>Android·iPhone 실기기 잠금 재생</td><td>미실시</td></tr></table><h2>세부 검사</h2><pre>{
+  &quot;status&quot;: &quot;PASS&quot;,
+  &quot;actual_canvas_generation&quot;: false,
+  &quot;actual_listening&quot;: false,
+  &quot;physical_devices&quot;: false,
+  &quot;fixture_audio&quot;: &quot;synthetic sine wave; not speech&quot;,
+  &quot;checks&quot;: {
+    &quot;source_bundle_crc_and_every_file_sha&quot;: 131,
+    &quot;manual_markdown_exact_source&quot;: true,
+    &quot;generated_page_links_and_anchors&quot;: &quot;PASS&quot;,
+    &quot;unpacked_bundle_own_content_manifest&quot;: &quot;PASS&quot;,
+    &quot;fresh_unpacked_tts_generation_and_canonical_rerender&quot;: &quot;PASS&quot;,
+    &quot;tts_rejects_unreviewed_or_incomplete_sentence&quot;: &quot;PASS&quot;,
+    &quot;zip_rejects_partial_hash_mismatch_text_mismatch_path_escape_duplicate_order&quot;: &quot;PASS&quot;,
+    &quot;all_normalized_outputs_decoded_peak_and_gain_checked&quot;: &quot;PASS&quot;,
+    &quot;incremental_mp3_decode_normalization_fixed_gain_and_hash_paths&quot;: &quot;PASS&quot;,
+    &quot;original_reader_and_prior_catalog_preserved&quot;: &quot;PASS&quot;,
+    &quot;same_paragraph_cut_and_different_paragraph_pause&quot;: &quot;PASS&quot;,
+    &quot;offline_existing_entries_and_all_new_hashes&quot;: &quot;PASS&quot;,
+    &quot;alignment_for_this_fixture&quot;: &quot;explicit null timing for synthetic tones; no invented word times&quot;,
+    &quot;browser_desktop_mobile_toc_clipboard_no_horizontal_overflow&quot;: &quot;PASS&quot;,
+    &quot;body_search_empty_reset_ai_url_copy_and_denied_fallback&quot;: &quot;PASS&quot;,
+    &quot;browser_download_markdown_and_source_zip_hashes&quot;: &quot;PASS&quot;
+  },
+  &quot;additional_current_checks&quot;: {
+    &quot;PLAYBOOK_KARAOKE.json&quot;: {
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;real_audiobook_js&quot;: true,
+      &quot;controlled_clock&quot;: true,
+      &quot;trim_offset_word_boundaries&quot;: true,
+      &quot;null_sentence_fallback&quot;: true,
+      &quot;nested_vocab_preserved&quot;: true,
+      &quot;vocab_click_does_not_seek&quot;: true,
+      &quot;rate_change&quot;: true,
+      &quot;text_preserved&quot;: true,
+      &quot;actual_whisper_run&quot;: false,
+      &quot;actual_audio_listened&quot;: false
+    },
+    &quot;PLAYBOOK_FULLSCREEN.json&quot;: {
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;real_bundled_module&quot;: true,
+      &quot;enter_exit&quot;: true,
+      &quot;browser_exit_state&quot;: true,
+      &quot;split_state_preserved&quot;: true,
+      &quot;default_layout_button_visible&quot;: true,
+      &quot;denied_fallback&quot;: true,
+      &quot;unsupported_fallback&quot;: true,
+      &quot;physical_device_tested&quot;: false,
+      &quot;actual_audio_listened&quot;: false
+    },
+    &quot;PLAYBOOK_READER_FEATURES.json&quot;: {
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;fresh_generated_volumes&quot;: 3,
+      &quot;vocab_slide_close_escape&quot;: true,
+      &quot;context_meaning&quot;: true,
+      &quot;progress&quot;: true,
+      &quot;paragraph_position_resume&quot;: true,
+      &quot;character_page_and_links&quot;: true,
+      &quot;actual_book_assets_included&quot;: false
+    },
+    &quot;PLAYBOOK_PIPELINE.json&quot;: {
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;fresh_unpacked_project&quot;: &quot;[new isolated workspace]&quot;,
+      &quot;initial_reader_html&quot;: &quot;PASS&quot;,
+      &quot;source_sentence_preservation&quot;: &quot;PASS&quot;,
+      &quot;fixture_chapters&quot;: [
+        1,
+        11,
+        21
+      ],
+      &quot;fixture_segments&quot;: 5,
+      &quot;real_whisper_executed&quot;: true,
+      &quot;fixture_audio&quot;: &quot;synthetic sine wave, no speech&quot;,
+      &quot;claims_not_covered&quot;: [
+        &quot;human-annotated speech timing accuracy&quot;,
+        &quot;human listening&quot;,
+        &quot;physical phone lock playback&quot;,
+        &quot;full book processing&quot;
+      ],
+      &quot;offline_hashes&quot;: &quot;PASS&quot;
+    },
+    &quot;PLAYBOOK_CANVAS_ZIP.json&quot;: {
+      &quot;source&quot;: &quot;installed skill, supplied public-site snapshot, fresh workspace&quot;,
+      &quot;actual_canvas_generation_tested&quot;: false,
+      &quot;actual_audio_listened&quot;: false,
+      &quot;public_copy_browser&quot;: {
+        &quot;status&quot;: &quot;PASS&quot;,
+        &quot;chapters&quot;: 1,
+        &quot;render_bytes_exact&quot;: true,
+        &quot;clipboard_content_exact_after_os_newline_normalization&quot;: true,
+        &quot;http_404_rejected&quot;: true,
+        &quot;hash_mismatch_rejected&quot;: true,
+        &quot;rapid_selection_tested&quot;: false,
+        &quot;clipboard_denied_fallback&quot;: true,
+        &quot;actual_canvas_generation_tested&quot;: false,
+        &quot;actual_audio_listened&quot;: false
+      },
+      &quot;public_html_exact_rerender&quot;: true,
+      &quot;public_chapters&quot;: 1,
+      &quot;production_contract&quot;: &quot;dramatic-tts-2&quot;,
+      &quot;fresh_generated_copy_browser&quot;: {
+        &quot;status&quot;: &quot;PASS&quot;,
+        &quot;chapters&quot;: 2,
+        &quot;render_bytes_exact&quot;: true,
+        &quot;clipboard_content_exact_after_os_newline_normalization&quot;: true,
+        &quot;http_404_rejected&quot;: true,
+        &quot;hash_mismatch_rejected&quot;: true,
+        &quot;rapid_selection_tested&quot;: true,
+        &quot;clipboard_denied_fallback&quot;: true,
+        &quot;actual_canvas_generation_tested&quot;: false,
+        &quot;actual_audio_listened&quot;: false
+      },
+      &quot;fresh_workspace_2_chapters_6_segments&quot;: true,
+      &quot;zip_smoke&quot;: [
+        {
+          &quot;scenario&quot;: &quot;retry_then_complete&quot;,
+          &quot;status&quot;: &quot;PASS&quot;,
+          &quot;api_attempts&quot;: {
+            &quot;0&quot;: 1,
+            &quot;1&quot;: 2,
+            &quot;2&quot;: 1
+          },
+          &quot;mp3_files&quot;: 3,
+          &quot;actual_browser_pcm_wav_dsp_mp3_zip&quot;: true,
+          &quot;download_event_received&quot;: true,
+          &quot;button_reenabled&quot;: true,
+          &quot;all_design_fields_in_request&quot;: true
+        },
+        {
+          &quot;scenario&quot;: &quot;permanent_failure_partial&quot;,
+          &quot;status&quot;: &quot;PASS&quot;,
+          &quot;api_attempts&quot;: {
+            &quot;0&quot;: 1,
+            &quot;1&quot;: 3,
+            &quot;2&quot;: 1
+          },
+          &quot;mp3_files&quot;: 2,
+          &quot;actual_browser_pcm_wav_dsp_mp3_zip&quot;: true,
+          &quot;download_event_received&quot;: true,
+          &quot;button_reenabled&quot;: true,
+          &quot;all_design_fields_in_request&quot;: true
+        }
+      ],
+      &quot;status&quot;: &quot;PASS&quot;
+    },
+    &quot;DRAMA_WORKFLOW.json&quot;: {
+      &quot;status&quot;: &quot;PASS&quot;,
+      &quot;contract&quot;: &quot;dramatic-tts-2&quot;,
+      &quot;contract_tests&quot;: 17,
+      &quot;review_script_html_and_markdown&quot;: true,
+      &quot;profile_and_resolved_context_in_actual_prompt&quot;: true,
+      &quot;unreviewed_runtime_text_or_profile_blocked&quot;: true,
+      &quot;mobile_review_no_horizontal_overflow&quot;: true,
+      &quot;canonical_copy_browser&quot;: {
+        &quot;status&quot;: &quot;PASS&quot;,
+        &quot;chapters&quot;: 1,
+        &quot;render_bytes_exact&quot;: true,
+        &quot;clipboard_content_exact_after_os_newline_normalization&quot;: true,
+        &quot;http_404_rejected&quot;: true,
+        &quot;hash_mismatch_rejected&quot;: true,
+        &quot;rapid_selection_tested&quot;: false,
+        &quot;clipboard_denied_fallback&quot;: true,
+        &quot;actual_canvas_generation_tested&quot;: false,
+        &quot;actual_audio_listened&quot;: false
+      },
+      &quot;actual_canvas_generation&quot;: false,
+      &quot;actual_audio_listened&quot;: false,
+      &quot;physical_device_tested&quot;: false
+    }
+  }
+}</pre><p><a href="verification.json">기계 판독용 JSON</a></p></main></body></html>

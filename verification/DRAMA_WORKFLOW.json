@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "contract": "dramatic-tts-2",
+  "contract_tests": 17,
+  "review_script_html_and_markdown": true,
+  "profile_and_resolved_context_in_actual_prompt": true,
+  "unreviewed_runtime_text_or_profile_blocked": true,
+  "mobile_review_no_horizontal_overflow": true,
+  "canonical_copy_browser": {
+    "status": "PASS",
+    "chapters": 1,
+    "render_bytes_exact": true,
+    "clipboard_content_exact_after_os_newline_normalization": true,
+    "http_404_rejected": true,
+    "hash_mismatch_rejected": true,
+    "rapid_selection_tested": false,
+    "clipboard_denied_fallback": true,
+    "actual_canvas_generation_tested": false,
+    "actual_audio_listened": false
+  },
+  "actual_canvas_generation": false,
+  "actual_audio_listened": false,
+  "physical_device_tested": false
+}

@@ -365,11 +365,26 @@ const apiKey = "";
             if(!turn.sentence_id||!turn.paragraph_id||!p.sentence_persona||['speaker_pass','cue_pass','continuity_pass'].some(k=>turn.review?.[k]!=='confirmed'))throw Error('문장별 화자·연기·문맥 검토가 필요합니다. 생성 보류.');
             if (!turn.review || ['attribution','classification','performance'].some(k=>turn.review[k]!=='confirmed') || !turn.review.evidence?.trim() || /^(pending|unresolved|unknown|placeholder|tbd)(?:[_\s:-]|$)/i.test(turn.cast_id)) throw new Error('대본 검토 정보가 없거나 미확정 화자입니다. 원문 문맥과 배역을 수정한 검증 완료 HTML을 사용하세요.');
             if (!turn.voice || originalEpisode.voices[turn.speaker]!==turn.voice || !p.character_persona) throw new Error('고정 배역 목소리 또는 페르소나가 일치하지 않습니다.');
-            return `드라마 오디오북. 낭독 언어: ${originalEpisode.language}. 청자에게 친절하고 선명하게. 화자: ${turn.speaker}. 목소리 정체성 고정. 전화 효과 없음.
+            const v2=originalEpisode.production_contract==='dramatic-tts-2';
+            const profile=turn.speech_profile;
+            if(v2){
+                const actor=originalEpisode.cast_profiles?.[turn.cast_id],receipt=originalEpisode.script_review;
+                if(!receipt?.reviewed_by||receipt.book_sha256!==originalEpisode.reviewed_book_sha256)throw Error('사전 대본 검수 기록이 없습니다. 생성 보류.');
+                if(!actor||actor.voice!==turn.voice||actor.persona!==p.character_persona||JSON.stringify(actor.speech_profile)!==JSON.stringify(profile))throw Error('고정 말투·억양 프로필이 변경되었습니다. 재검수하세요.');
+                const original=originalEpisode.scenes.flatMap(s=>s.segments).find(s=>s.sentence_id===turn.sentence_id);
+                if(!original||['text','cast_id','kind','voice','performance','context_before_resolved','context_after_resolved','cue_sources'].some(k=>JSON.stringify(original[k])!==JSON.stringify(turn[k])))throw Error('검수 후 대본이 변경되었습니다. 원본 JSON으로 재검수·재생성하세요.');
+            }
+            const before=turn.context_before_resolved||[turns[index-1]].filter(Boolean).map(t=>({speaker:t.speaker,kind:t.kind,text:t.text}));
+            const after=turn.context_after_resolved||[turns[index+1]].filter(Boolean).map(t=>({speaker:t.speaker,kind:t.kind,text:t.text}));
+            return `드라마 오디오북. 낭독 언어: ${profile?.language||originalEpisode.language}. 발음은 선명하게 유지하되 현재 문장의 감정·상대·목적을 우선한다. 모든 문장을 같은 친절한 톤으로 읽지 않는다. 화자: ${turn.speaker}. 목소리 정체성 고정. 전화 효과 없음.
 모델: ${turn.model}; 배역표 지문: ${turn.cast_sha256}; 고정 음색: ${turn.voice}; 배역 ID: ${turn.cast_id}; 발화 종류: ${turn.kind}.
 배역 페르소나: ${p.character_persona}
+고정 말투·억양 프로필(연기 지시이며 읽지 않음): ${profile?JSON.stringify(profile):'기존 배역 페르소나를 유지한다.'}
+프로필은 자연어 연기 조건이다. 별도 API 옵션이나 효과음 태그가 아니다. 감정에 따른 일시적 속도·강세 변화는 허용하되 언어·배역 정체성·기본 억양은 임의 변경하지 않는다.
+기본 속도·음량 값보다 아래 문장별 prosody와 감정 전환 지침을 우선하며, 앞뒤의 서로 다른 감정을 한 톤으로 평준화하지 않는다.
 이 문장에 적용할 페르소나: ${p.sentence_persona}
 문맥 연기 근거: ${JSON.stringify(p.cue_links||[])}
+행동 묘사 원문과 화자(읽지 않음): ${JSON.stringify(turn.cue_sources||[])}
 현재 인물 상태: ${p.character_state}
 감정: ${p.emotion}; 강도 ${p.intensity}; 속도 ${p.pace}; 발성 ${p.delivery}.
 마이크 거리와 친밀감: ${p.mic_direction}
@@ -382,8 +397,8 @@ const apiKey = "";
 다음 문장으로 이어지는 감정·호흡: ${p.design?.continuation || '다음 문장으로 자연스럽게 연결'}
 비언어 연기: ${p.nonverbal}
 기침/과잉 연기: ${p.cough_rule}
-앞 구간(읽지 않음): ${turns[index-1]?.text||'시작'}
-뒤 구간(읽지 않음): ${turns[index+1]?.text||'끝'}
+앞 문맥·화자·발화 종류(읽지 않음): ${JSON.stringify(before)}
+뒤 문맥·화자·발화 종류(읽지 않음): ${JSON.stringify(after)}
 화자명, 괄호 지시, 메타데이터를 읽지 않는다. 본문의 단어를 추가하거나 생략하지 않는다. 비언어음은 단어가 아닌 짧은 실제 연기로만, 필요할 때만. 배경음악과 환경 효과음은 넣지 않는다. 끝 쉼 ${p.pause_after_ms}ms는 후처리한다.
 낭독 본문:
 ${turn.text}`;
@@ -413,7 +428,7 @@ ${turn.text}`;
                 const summary = document.createElement('summary'); summary.textContent='연기 지침 보기'; guide.append(summary);
                 const guideBody = document.createElement('div'); guideBody.className='text-sm text-gray-700 whitespace-pre-wrap';
                 const d = turn.performance.design || {};
-                guideBody.textContent = `발화 목적: ${d.addressee_intention || '본문의 상황을 다음 문장으로 연결'}\n겉감정·속마음: ${d.outer_inner || turn.performance.emotion || ''}\n감정 전환: ${d.pivot || '명시된 전환 없음'}\n속도·강세·말끝: ${d.prosody || turn.performance.pace || ''}\n멈춤: ${turn.performance.pause_after_ms || 0}ms\n비언어 표현: ${d.nonverbal || turn.performance.nonverbal || '추가 표현 없음'}\n다음 호흡: ${d.continuation || '다음 문장으로 자연스럽게 연결'}`;
+                guideBody.textContent = `발화 목적: ${d.addressee_intention || '본문의 상황을 다음 문장으로 연결'}\n겉감정·속마음: ${d.outer_inner || turn.performance.emotion || ''}\n감정 전환: ${d.pivot || '명시된 전환 없음'}\n속도·강세·말끝: ${d.prosody || turn.performance.pace || ''}\n멈춤: ${turn.performance.pause_after_ms || 0}ms\n비언어 표현: ${d.nonverbal || turn.performance.nonverbal || '추가 표현 없음'}\n다음 호흡: ${d.continuation || '다음 문장으로 자연스럽게 연결'}\n고정 말투·억양: ${turn.speech_profile?JSON.stringify(turn.speech_profile,null,2):'배역 페르소나 기준'}\n앞뒤 문맥과 화자: ${JSON.stringify({before:turn.context_before_resolved||[],after:turn.context_after_resolved||[]},null,2)}\n행동 묘사 근거: ${JSON.stringify(turn.cue_sources||[],null,2)}`;
                 guide.append(guideBody);
                 const actions = document.createElement('div'); actions.className = 'flex gap-3 items-center';
                 const play = document.createElement('button'); play.className = 'play-btn bg-blue-50 text-blue-700 px-4 py-2 rounded-lg'; play.textContent = '생성 / 재생';

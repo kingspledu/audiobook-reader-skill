@@ -1,10 +1,13 @@
 {
   "schema": "audiobook-playbook-1",
+  "manual_revision": 2,
   "date": "2026-12-06",
   "canonical_url": "https://kingspledu.github.io/audiobook-reader-skill/",
   "start_here": "llms.txt",
   "manual": "manual.md",
   "verification": "verification.json",
+  "review_example": "review-example/",
+  "production_contract": "dramatic-tts-2",
   "scope": {
     "language": "English alignment profile; TTS can use input language",
     "fresh_reader": "chapters 1..29, 3 volumes",
@@ -12,11 +15,15 @@
   },
   "source_archive": {
     "url": "reproduction-source.zip",
-    "bytes": 408222,
-    "sha256": "8cbab7ed2b3e61c3b91e83a23100d15da149571b9f02de7251dc8b238716c34a"
+    "bytes": 497589,
+    "sha256": "3b900de9085d5738cdbf8ec06a60355bf83da4954b27ef66be08fcaad1654f06"
   },
-  "manual_sha256": "21c03bac0ae46afa9af8ae9f929912018b8cc52e6b4741150f15c65c0fe4d021",
+  "manual_sha256": "12b664ca0f4221f3493023944a5ad521533f1728bf022e98f6b58eeb041f17ac",
   "documents": [
+    {
+      "source": "assets/gemini-canvas-tts/assets/demo-drama/script-review/DRAMA_SCRIPT.md",
+      "url": "reference/assets-gemini-canvas-tts-assets-demo-drama-script-review-DRAMA_SCRIPT.html"
+    },
     {
       "source": "assets/gemini-canvas-tts/references/input-and-index.md",
       "url": "reference/assets-gemini-canvas-tts-references-input-and-index.html"
@@ -52,6 +59,10 @@
     {
       "source": "references/AUDIOBOOK_READER_TEMPLATE_KO.md",
       "url": "reference/references-AUDIOBOOK_READER_TEMPLATE_KO.html"
+    },
+    {
+      "source": "references/DRAMATIC_SCRIPT_REVIEW.md",
+      "url": "reference/references-DRAMATIC_SCRIPT_REVIEW.html"
     },
     {
       "source": "references/IMPROVEMENT_EXECUTION_REPORT_KO.md",
@@ -136,8 +147,8 @@
     {
       "path": "assets/gemini-canvas-tts/assets/canvas-template.html",
       "url": "sources/assets/gemini-canvas-tts/assets/canvas-template.html",
-      "bytes": 67901,
-      "sha256": "725e44beff1c64aa74f4831c1bf8a743c19dc688e0185dd5af254e6e2c859e04"
+      "bytes": 70464,
+      "sha256": "89e9fcb93879c59e740d7b085b51e39ce45742d9109f1d9c813cf1c2b88b1a3b"
     },
     {
       "path": "assets/gemini-canvas-tts/assets/code-copy-template.html",
@@ -154,8 +165,8 @@
     {
       "path": "assets/gemini-canvas-tts/assets/demo/code-copy/chapters/MYBOOK_C01_V01_GEMINI_CANVAS_TTS.html",
       "url": "sources/assets/gemini-canvas-tts/assets/demo/code-copy/chapters/MYBOOK_C01_V01_GEMINI_CANVAS_TTS.html",
-      "bytes": 74301,
-      "sha256": "59be0b8f738f7e145c7c59b90ed569e358c397c1a2a8c48619382386e5b6bed7"
+      "bytes": 76849,
+      "sha256": "fb926db4cd9a7dfe637568f632e349b22d8ab5456dc7346f196c988568758c30"
     },
     {
       "path": "assets/gemini-canvas-tts/assets/demo/code-copy/index.html",
@@ -167,7 +178,7 @@
       "path": "assets/gemini-canvas-tts/assets/demo/code-copy/manifest.json",
       "url": "sources/assets/gemini-canvas-tts/assets/demo/code-copy/manifest.json",
       "bytes": 486,
-      "sha256": "ea86cdca0443e9f2d243299360b85df1344c8f9ee256641cd97652e5c6a2eb47"
+      "sha256": "32776ab5489919d0a42693678174839766f3a9c2478d957d4f6cedea85c7e461"
     },
     {
       "path": "assets/gemini-canvas-tts/assets/demo/MYBOOK_AUDIO_INDEX_V01.csv",
@@ -184,14 +195,92 @@
     {
       "path": "assets/gemini-canvas-tts/assets/demo/MYBOOK_C01_V01_GEMINI_CANVAS_TTS.html",
       "url": "sources/assets/gemini-canvas-tts/assets/demo/MYBOOK_C01_V01_GEMINI_CANVAS_TTS.html",
-      "bytes": 74301,
-      "sha256": "59be0b8f738f7e145c7c59b90ed569e358c397c1a2a8c48619382386e5b6bed7"
+      "bytes": 76849,
+      "sha256": "fb926db4cd9a7dfe637568f632e349b22d8ab5456dc7346f196c988568758c30"
     },
     {
       "path": "assets/gemini-canvas-tts/assets/demo/MYBOOK_C01_V01_SCRIPT.json",
       "url": "sources/assets/gemini-canvas-tts/assets/demo/MYBOOK_C01_V01_SCRIPT.json",
       "bytes": 9374,
       "sha256": "02ae5b53428b31fb2c285085d6c2bb54208f873d4f06f32fb1b980527399fc6f"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/assets/demo-drama/code-copy/.gitattributes",
+      "url": "sources/assets/gemini-canvas-tts/assets/demo-drama/code-copy/.gitattributes",
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/assets/demo-drama/code-copy/chapters/DRAMA_C01_V02_GEMINI_CANVAS_TTS.html",
+      "url": "sources/assets/gemini-canvas-tts/assets/demo-drama/code-copy/chapters/DRAMA_C01_V02_GEMINI_CANVAS_TTS.html",
+      "bytes": 81671,
+      "sha256": "93ee125966d0de44d54a3157213e8b98ac1560a0d6b7bc355d4192540f8c9515"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/assets/demo-drama/code-copy/index.html",
+      "url": "sources/assets/gemini-canvas-tts/assets/demo-drama/code-copy/index.html",
+      "bytes": 5195,
+      "sha256": "32cbc42932c51e0ead2ddd9d4ec801bd216b53836d56fef10f7c38338062349a"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/assets/demo-drama/code-copy/manifest.json",
+      "url": "sources/assets/gemini-canvas-tts/assets/demo-drama/code-copy/manifest.json",
+      "bytes": 485,
+      "sha256": "4f0462cf512947077c02ee0e3c07a671111ab664f785a76464b66947ac4d21ec"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/assets/demo-drama/DRAMA_AUDIO_INDEX_V02.csv",
+      "url": "sources/assets/gemini-canvas-tts/assets/demo-drama/DRAMA_AUDIO_INDEX_V02.csv",
+      "bytes": 754,
+      "sha256": "d1a29deae9e2e77e2a6c7358549184bd9f4b83e5a19f8e517b66974d4d2cfd0b"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/assets/demo-drama/DRAMA_AUDIO_INDEX_V02.json",
+      "url": "sources/assets/gemini-canvas-tts/assets/demo-drama/DRAMA_AUDIO_INDEX_V02.json",
+      "bytes": 1652,
+      "sha256": "45115f2b4ae9ebba3b4c0215b2548bd2f33eba46438e43d3ba062194626d6b1a"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/assets/demo-drama/DRAMA_C01_V02_GEMINI_CANVAS_TTS.html",
+      "url": "sources/assets/gemini-canvas-tts/assets/demo-drama/DRAMA_C01_V02_GEMINI_CANVAS_TTS.html",
+      "bytes": 81671,
+      "sha256": "93ee125966d0de44d54a3157213e8b98ac1560a0d6b7bc355d4192540f8c9515"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/assets/demo-drama/DRAMA_C01_V02_SCRIPT.json",
+      "url": "sources/assets/gemini-canvas-tts/assets/demo-drama/DRAMA_C01_V02_SCRIPT.json",
+      "bytes": 16118,
+      "sha256": "331053e5e76a6285aed7c9e91a9746d8c5f5190390dff3dafe6b4d19f94b5afe"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/assets/demo-drama/script-review/DRAMA_SCRIPT.html",
+      "url": "sources/assets/gemini-canvas-tts/assets/demo-drama/script-review/DRAMA_SCRIPT.html",
+      "bytes": 10387,
+      "sha256": "8ea7104bf4510fdb1bdab59c72cf308910ba2f6d9b01b579fc7d973f78a36f51"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/assets/demo-drama/script-review/DRAMA_SCRIPT.md",
+      "url": "sources/assets/gemini-canvas-tts/assets/demo-drama/script-review/DRAMA_SCRIPT.md",
+      "bytes": 6743,
+      "sha256": "26c4ed7859c23737b3b7a764f3128fcbe286d33a8733bc6ddc6b33aff47cf1ff"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/assets/demo-drama/script-review/REVIEW_MANIFEST.json",
+      "url": "sources/assets/gemini-canvas-tts/assets/demo-drama/script-review/REVIEW_MANIFEST.json",
+      "bytes": 374,
+      "sha256": "76765fba46d0515266b61ecd4192cf12a70ba64c9883781fe57c4c7ac152bfb3"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/assets/demo-drama/script-review/REVIEW_RECEIPT.json",
+      "url": "sources/assets/gemini-canvas-tts/assets/demo-drama/script-review/REVIEW_RECEIPT.json",
+      "bytes": 647,
+      "sha256": "63ff319dddac54404562ca0299e98eb3529dc4e1d62a9ae513f1b63c62d499bd"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/assets/dramatic-example.json",
+      "url": "sources/assets/gemini-canvas-tts/assets/dramatic-example.json",
+      "bytes": 7389,
+      "sha256": "6edec3eb3a179f7f65236111c410c9752b44599b2c7f4813e5958fe30f761e7e"
     },
     {
       "path": "assets/gemini-canvas-tts/assets/example-book.json",
@@ -232,20 +321,32 @@
     {
       "path": "assets/gemini-canvas-tts/scripts/build.py",
       "url": "sources/assets/gemini-canvas-tts/scripts/build.py",
-      "bytes": 7803,
-      "sha256": "d7ed6dbec1dc0a09724d8ae6cb69e54a015402e4843825a9db5fc3c26b8487fb"
+      "bytes": 8794,
+      "sha256": "16e5147208773ebb6974d1dee1014d56ae65a03b99d5d3d94f39ac6c09419f4d"
     },
     {
       "path": "assets/gemini-canvas-tts/scripts/copy_site.py",
       "url": "sources/assets/gemini-canvas-tts/scripts/copy_site.py",
-      "bytes": 3633,
-      "sha256": "bd504f3914b920cb8cd306280a176704f16d788c026eaa26162f21c370b06c54"
+      "bytes": 3709,
+      "sha256": "fc7e8da9aa1c12aebb6047b90106ff2f7bdf181500379cb38bb2adabdf404d27"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/scripts/drama_contract.py",
+      "url": "sources/assets/gemini-canvas-tts/scripts/drama_contract.py",
+      "bytes": 8741,
+      "sha256": "5f86b6d8132545e32c77fad3a1b5653285269d413c2ee04bbf12d4bacaab9c08"
     },
     {
       "path": "assets/gemini-canvas-tts/scripts/prepare_template.py",
       "url": "sources/assets/gemini-canvas-tts/scripts/prepare_template.py",
       "bytes": 2787,
       "sha256": "b9a89d301d86388d15384337e64faf709e7d5e6359cf230ab1288600bb88b35a"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/scripts/review_script.py",
+      "url": "sources/assets/gemini-canvas-tts/scripts/review_script.py",
+      "bytes": 5572,
+      "sha256": "52ee926c2362932565f30e9dcc19b8b64b2139ff29af687504acd20217ba680b"
     },
     {
       "path": "assets/gemini-canvas-tts/scripts/self_test.py",
@@ -260,6 +361,12 @@
       "sha256": "61b690c51e64b0fecbba568b5691781105c1c3bd51a19b9dbcc6c59c77265e38"
     },
     {
+      "path": "assets/gemini-canvas-tts/scripts/test_drama_contract.py",
+      "url": "sources/assets/gemini-canvas-tts/scripts/test_drama_contract.py",
+      "bytes": 6943,
+      "sha256": "a421548a6052584ab0166545d1faffed3195c07d57f74352b7e0b742e99406f8"
+    },
+    {
       "path": "assets/gemini-canvas-tts/scripts/test_sentence_contract.py",
       "url": "sources/assets/gemini-canvas-tts/scripts/test_sentence_contract.py",
       "bytes": 1639,
@@ -268,8 +375,8 @@
     {
       "path": "assets/gemini-canvas-tts/scripts/verify.cjs",
       "url": "sources/assets/gemini-canvas-tts/scripts/verify.cjs",
-      "bytes": 5630,
-      "sha256": "419256b54bcada3528e15c2c5625672f2b1df5347f20ecc6730a8106e5951664"
+      "bytes": 6127,
+      "sha256": "efc5aa41501d4c64262bd585be79fd9a509f486a70b4f6e232b86ff9cb7cabd7"
     },
     {
       "path": "assets/gemini-canvas-tts/scripts/verify_copy_site.py",
@@ -280,14 +387,14 @@
     {
       "path": "assets/gemini-canvas-tts/scripts/verify_site_episodes.cjs",
       "url": "sources/assets/gemini-canvas-tts/scripts/verify_site_episodes.cjs",
-      "bytes": 1591,
-      "sha256": "27af3d6b92bbaffa85c251800d7a3fb1df5ca01a4a12c623e696c405a0e441cb"
+      "bytes": 1963,
+      "sha256": "e66892dd08afb5ba4f5a3b1be261736281059cda2d1532d674714542ed977e63"
     },
     {
       "path": "assets/gemini-canvas-tts/SKILL.md",
       "url": "sources/assets/gemini-canvas-tts/SKILL.md",
-      "bytes": 7959,
-      "sha256": "3f1f4dd4b1802dbeb0cbc9823c5ba2f23498c08bc3262aa406fc6efaab416da8"
+      "bytes": 8603,
+      "sha256": "16a260eaf069c591bfdf7a30face896f5818d02d1da18c9efea5d2bb8b96fdf2"
     },
     {
       "path": "assets/reader-pipeline/docs/AUDIOBOOK_READER_TEMPLATE_KO.md",
@@ -592,14 +699,20 @@
     {
       "path": "README.md",
       "url": "sources/README.md",
-      "bytes": 2217,
-      "sha256": "826402809a53186f334476a088a4b6a1d621ac59ba210ec41968eb0437654734"
+      "bytes": 2583,
+      "sha256": "42afe49dbeb17c3ef193737ec986cf93b2ef13127c9dfb93e431e020975ae0b5"
     },
     {
       "path": "references/AUDIOBOOK_READER_TEMPLATE_KO.md",
       "url": "sources/references/AUDIOBOOK_READER_TEMPLATE_KO.md",
       "bytes": 46102,
       "sha256": "deaf6c28e618ceb71f1f9084a8003e6dc9c4c6b7c6d9812017984bf01c9eb0bb"
+    },
+    {
+      "path": "references/DRAMATIC_SCRIPT_REVIEW.md",
+      "url": "sources/references/DRAMATIC_SCRIPT_REVIEW.md",
+      "bytes": 7962,
+      "sha256": "06a951cff203da5dc0eb4554305bce511599e4a9bc97f13b633c3bf27076e1fb"
     },
     {
       "path": "references/IMPROVEMENT_EXECUTION_REPORT_KO.md",
@@ -628,8 +741,8 @@
     {
       "path": "references/PRODUCTION_PLAYBOOK_KO.md",
       "url": "sources/references/PRODUCTION_PLAYBOOK_KO.md",
-      "bytes": 55858,
-      "sha256": "21c03bac0ae46afa9af8ae9f929912018b8cc52e6b4741150f15c65c0fe4d021"
+      "bytes": 62809,
+      "sha256": "12b664ca0f4221f3493023944a5ad521533f1728bf022e98f6b58eeb041f17ac"
     },
     {
       "path": "references/READER_FEATURE_PARITY.md",
@@ -664,14 +777,14 @@
     {
       "path": "references/START_HERE.md",
       "url": "sources/references/START_HERE.md",
-      "bytes": 5054,
-      "sha256": "377663846835fafa8c64a7a203aaa74d069ee79fb8dd5976d61a8816fce9a63a"
+      "bytes": 5679,
+      "sha256": "ef2b1a1f3f9b1263ec5ed97a725406d8d391330b94f87a7c961cbc85bb1b9d24"
     },
     {
       "path": "references/TTS_CODE_COPY_SITE.md",
       "url": "sources/references/TTS_CODE_COPY_SITE.md",
-      "bytes": 6259,
-      "sha256": "f950ce74b9d91cdbc6746713f4ad6b19076ad35e291e89672846d4cc64b321b1"
+      "bytes": 6564,
+      "sha256": "8ee4de3879c3583de49d1aa396cb49d9cef58b61a97d27add9cb793e13509940"
     },
     {
       "path": "references/WHISPER_KARAOKE.md",
@@ -682,8 +795,8 @@
     {
       "path": "scripts/build_playbook.py",
       "url": "sources/scripts/build_playbook.py",
-      "bytes": 18492,
-      "sha256": "8a5342ce2131d6c8b4fb5f21c0a83cda25b5fe46f76d439852bd15dcb5f60a71"
+      "bytes": 25203,
+      "sha256": "83a2bc3bb9e19f00abee6156ef5033eba95810558958f096eb3f10d00d65fd8b"
     },
     {
       "path": "scripts/incremental_audio.py",
@@ -700,14 +813,20 @@
     {
       "path": "scripts/level_incremental.py",
       "url": "sources/scripts/level_incremental.py",
-      "bytes": 3006,
-      "sha256": "25e83966f0f43f168be0fbc63e34accbeea5709a219586b6e73233fad29f61e9"
+      "bytes": 5071,
+      "sha256": "05ac6494361ff18fc0a765a224fffe5441eadd776ed8647a549be120833b559b"
     },
     {
       "path": "scripts/package_tts_audio.py",
       "url": "sources/scripts/package_tts_audio.py",
       "bytes": 2316,
       "sha256": "d1735a0ae6a70b6b3547b905da6197dfd0d7d4cb1f7237fa2d4cdd1f0081d77f"
+    },
+    {
+      "path": "scripts/prepare_drama_example.py",
+      "url": "sources/scripts/prepare_drama_example.py",
+      "bytes": 2233,
+      "sha256": "d63409ced45adfaddbd617e27bf4d98c412ab9c8a129f02d83dd4998a28883b5"
     },
     {
       "path": "scripts/refresh_reader_bundle.py",
@@ -718,8 +837,8 @@
     {
       "path": "scripts/smoke_canvas_zip.py",
       "url": "sources/scripts/smoke_canvas_zip.py",
-      "bytes": 7998,
-      "sha256": "7b27c27504c76832d241c3a23384b49f0230bee2c0b095b3bc901703655e0d5f"
+      "bytes": 9214,
+      "sha256": "a96578b96aaafd9f2ff69f4551923a6b467014b48ca6b423552fc8f0ba6e5a2a"
     },
     {
       "path": "scripts/update_manifest.py",
@@ -732,6 +851,12 @@
       "url": "sources/scripts/validate_package.py",
       "bytes": 1702,
       "sha256": "33314a54bef17790a87edb3b7490bacfc4d57e4e885f03074960350be777ce52"
+    },
+    {
+      "path": "scripts/verify_drama_workflow.py",
+      "url": "sources/scripts/verify_drama_workflow.py",
+      "bytes": 3919,
+      "sha256": "a4ab4a142b2a5cd0931f34c0ab628678410e33bb22584a746adea5dd71494c58"
     },
     {
       "path": "scripts/verify_fullscreen.py",
@@ -754,8 +879,8 @@
     {
       "path": "scripts/verify_playbook.py",
       "url": "sources/scripts/verify_playbook.py",
-      "bytes": 13198,
-      "sha256": "0aebc944801ff93b31d5577df7f070ff98a87379d8138365d9d85f72e28e7b26"
+      "bytes": 15695,
+      "sha256": "535847170a60b531ef06477bbe7ebdb1e6e58ab2159c42e5eb822805ea01795e"
     },
     {
       "path": "scripts/verify_reader_features.py",
@@ -766,14 +891,14 @@
     {
       "path": "SKILL.md",
       "url": "sources/SKILL.md",
-      "bytes": 8700,
-      "sha256": "7ff7b04c8142eaba05128e9cda565324c7d1baabdfff6f54dbe989929613a74c"
+      "bytes": 9478,
+      "sha256": "a14d8fd378613b4086844ba4f894f58cf8c95f69a075df26174ebba8f8fba73b"
     },
     {
       "path": "CONTENT_MANIFEST.json",
       "url": "sources/CONTENT_MANIFEST.json",
-      "bytes": 13677,
-      "sha256": "897ba7bc4ae00bde67be740ebcf7c0338e3c2fffecc3b86699cda38e4f047cfa"
+      "bytes": 16305,
+      "sha256": "411386b2666ce241be66541e153cd39197d054ae3d87b403b00e2106aade438c"
     }
   ]
 }

@@ -6,6 +6,7 @@ import json
 import re
 from pathlib import Path
 from copy_site import render_episode, build_copy_site
+from drama_contract import CONTRACT,validate_book,validate_receipt,digest_book,enrich
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -17,13 +18,19 @@ def token(value, label):
         raise ValueError(f'{label}: use 1–64 ASCII letters, digits, _ or -')
     return value
 
-def generate(book, output):
+def generate(book, output, review_receipt=None):
     if book.get('execution_mode', 'canvas-host') != 'canvas-host':
         raise ValueError('Only key-free Gemini Canvas host execution is supported')
     prefix = token(book['prefix'], 'prefix')
     revision = token(book.get('revision', 'V01'), 'revision')
     cast = book['cast']
+    if not book.get('production_contract') and any('speech_profile' in actor for actor in cast.values()):
+        raise ValueError('Speech profiles require production_contract dramatic-tts-2 and a reviewed script; they must not be silently ignored')
     cast_hash = digest(json.dumps(cast, ensure_ascii=False, sort_keys=True))
+    registry = None
+    if book.get('production_contract'):
+        registry=validate_book(book)
+        validate_receipt(book,review_receipt)
     model = book.get('model', 'gemini-2.5-flash-preview-tts')
     rows, used, chapters_seen = [], set(), set()
     output = Path(output); output.mkdir(parents=True, exist_ok=True)
@@ -73,6 +80,7 @@ def generate(book, output):
             if 'review' in segment:
                 unit['review'] = segment['review']
             for key in ('sentence_id','paragraph_id','context_before','context_after'):unit[key]=segment.get(key)
+            if registry is not None:unit.update(enrich(segment,cast,registry))
             units.append(unit)
             rows.append(dict(chapter=number, order=order, scene_id=scene, segment_id=unit['id'],
                              speaker=unit['speaker'], kind=role, cast_id=cid, filename=filename,
@@ -86,6 +94,9 @@ def generate(book, output):
                        cast_revision=revision, cast_sha256=cast_hash,
                        voices={p.get('name', c):p['voice'] for c,p in cast.items()},
                        scenes=[dict(scene_id=f'C{number:02}', title=chapter['title'], segments=units)])
+        if registry is not None:
+            episode.update(production_contract=CONTRACT,script_review=review_receipt,
+                           reviewed_book_sha256=digest_book(book),cast_profiles=cast)
         page = render_episode(episode, stem, book['title']+' · '+chapter['title'])
         (output/f'{stem}_GEMINI_CANVAS_TTS.html').write_bytes(page.encode('utf-8'))
         (output/f'{stem}_SCRIPT.json').write_text(json.dumps(episode,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
@@ -103,6 +114,7 @@ def main():
     parser.add_argument('--out',required=True,type=Path)
     parser.add_argument('--prefix',default='BOOK')
     parser.add_argument('--title',default='이야기')
+    parser.add_argument('--review',type=Path,help='REVIEW_RECEIPT.json from the reviewed dramatic script')
     args=parser.parse_args()
     if args.source.suffix.lower()=='.txt':
         raw=args.source.read_text(encoding='utf-8-sig')
@@ -113,7 +125,8 @@ def main():
         book=dict(prefix=args.prefix,title=args.title,cast={'narrator':dict(name='나레이터',voice='Charon',persona='친절하고 또렷한 이야기 서술자')},chapters=[dict(number=1,title='1장',segments=[dict(text=p,cast_id='narrator') for p in parts])])
     else:
         book=json.loads(args.source.read_text(encoding='utf-8-sig'))
-    index=generate(book,args.out)
+    receipt=json.loads(args.review.read_text('utf8')) if args.review else None
+    index=generate(book,args.out,receipt)
     print(f"Built {len(book['chapters'])} chapters, {len(index['segments'])} segments")
 
 if __name__=='__main__': main()

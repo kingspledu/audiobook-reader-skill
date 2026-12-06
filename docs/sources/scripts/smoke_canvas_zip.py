@@ -11,6 +11,7 @@ parser.add_argument('--out',type=Path,required=True,help='New empty test directo
 parser.add_argument('--public-site',type=Path,required=True,help='Downloaded code-copy site with manifest.json and chapters/')
 parser.add_argument('--encoder',type=Path,required=True,help='Local lamejs 1.2.1 lame.min.js')
 parser.add_argument('--browser-path',required=True,help='Installed Chrome or Chromium executable')
+parser.add_argument('--dramatic',action='store_true',help='Exercise the v2 script-review/profile contract')
 args=parser.parse_args()
 SKILL=Path(__file__).resolve().parents[1]
 BASE=args.out.resolve();WORK=BASE/'fresh-workspace';CHROME=args.browser_path
@@ -43,11 +44,23 @@ def main():
   assert render_episode(episode,stem,title).encode('utf8')==data
  report['public_html_exact_rerender']=True
  report['public_chapters']=len(manifest['chapters'])
- book=json.loads((WORK/'tts/assets/example-book.json').read_text('utf8'))
- book['prefix']='SMOKE';book['title']='Fresh smoke <UTF-8 한글> & test'
+ book=json.loads((WORK/('tts/assets/dramatic-example.json' if args.dramatic else 'tts/assets/example-book.json')).read_text('utf8'))
+ book['prefix']='SMOKE';book['revision']='V01';book['title']='Fresh smoke <UTF-8 한글> & test'
  book['chapters'].append(copy.deepcopy(book['chapters'][0]));book['chapters'][1]['number']=2
  book['chapters'][1]['segments'][0]['text']='Escaping stays intact: </script> 한글 & __FILE_STEM__.'
- generate(book,WORK/'generated')
+ receipt=None
+ if args.dramatic:
+  from drama_contract import record_review
+  second=book['chapters'][1];mapping={s['sentence_id']:'c2-'+s['sentence_id'] for s in second['segments']}
+  for s in second['segments']:
+   s['sentence_id']=mapping[s['sentence_id']];s['paragraph_id']='c2-'+s['paragraph_id']
+   for k in ('context_before','context_after'):s[k]=[mapping[x] for x in s[k]]
+   s['performance']['cue_links']=[]
+  book['chapters'][0]['segments'][-1]['context_after']=[second['segments'][0]['sentence_id']]
+  second['segments'][0]['context_before']=[book['chapters'][0]['segments'][-1]['sentence_id']]
+  receipt=record_review(book,'Synthetic fixture author','Explicit review of authored fixture, second-chapter escaping sentence and cross-chapter context; no real book or speech')
+ generate(book,WORK/'generated',receipt)
+ report['production_contract']=book.get('production_contract','legacy sentence contract')
  command('node',WORK/'tts/scripts/verify.cjs',WORK/'generated')
  command(sys.executable,'-X','utf8',WORK/'tts/scripts/self_test.py')
  command('node',WORK/'tts/scripts/verify_site_episodes.cjs',PUBLIC)
@@ -77,6 +90,7 @@ def main():
       assert len(matched)==1
       i,segment=matched[0];calls.append(i);attempts[i]=attempts.get(i,0)+1
       for value in segment['performance']['design'].values():assert value in prompt
+      if args.dramatic:assert json.dumps(book['cast'][segment['cast_id']]['speech_profile'],ensure_ascii=False,separators=(',',':')) in prompt
       voice=payload['generationConfig']['speechConfig']['voiceConfig']['prebuiltVoiceConfig']['voiceName']
       assert voice==book['cast'][segment['cast_id']]['voice']
       assert 'key=' in address and not address.split('key=',1)[1]

@@ -15,6 +15,10 @@ for(const entry of manifest.chapters){
   for(const value of Object.values(t.performance.design||{}))assert(prompt.includes(value),'Missing acting direction');
   assert.equal(episode.voices[t.speaker],t.voice);assert(t.performance.character_persona);
   assert.equal(t.performance.audio_effect,t.kind==='monologue'?'echo-v4':'dry');
+  if(episode.production_contract==='dramatic-tts-2'){
+   for(const value of [t.speech_profile,t.context_before_resolved,t.context_after_resolved,t.cue_sources])assert(prompt.includes(JSON.stringify(value)),'Missing reviewed profile/context/cue evidence');
+   assert(episode.script_review.reviewed_by&&episode.script_review.book_sha256===episode.reviewed_book_sha256);
+  }
   count++;
  }
 }

@@ -18,8 +18,13 @@ python production/build_reading_html.py --input book.json --output story-reader
 
 ## 3. TTS HTML 생성
 
+신규 제작은 [드라마 대본 선행 검수](DRAMATIC_SCRIPT_REVIEW.md)를 따른다. 읽기 HTML의 ID를 확정한 뒤 배역 프로필·원문·연기를 작성하고, 검수용 대본 확인과 검토 기록을 먼저 마친다. 아래 예제 복사 후 실제 입력으로 편집한다.
+
 ```shell
-python tts/scripts/build.py tts/assets/example-book.json --out output
+Copy-Item tts/assets/dramatic-example.json tts-book.json
+python tts/scripts/review_script.py prepare tts-book.json --out script-review
+python tts/scripts/review_script.py approve tts-book.json --out script-review --reviewer "실제 검토자" --note "실제로 검토한 구체적인 판단 근거"
+python tts/scripts/build.py tts-book.json --review script-review/REVIEW_RECEIPT.json --out output
 node tts/scripts/verify.cjs output
 python tts/scripts/self_test.py
 ```

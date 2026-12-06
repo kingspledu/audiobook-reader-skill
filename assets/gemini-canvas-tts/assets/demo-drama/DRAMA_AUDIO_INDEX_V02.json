@@ -1,0 +1,55 @@
+{
+  "schema": "audio-index-1",
+  "prefix": "DRAMA",
+  "revision": "V02",
+  "segments": [
+    {
+      "chapter": 1,
+      "order": 0,
+      "scene_id": "C01_P001",
+      "segment_id": "C01_0000",
+      "speaker": "Narrator",
+      "kind": "narration",
+      "cast_id": "narrator",
+      "filename": "DRAMA_C01_V02_0000_C01_P001_NARRATOR.wav",
+      "voice": "Charon",
+      "model": "gemini-2.5-flash-preview-tts",
+      "cast_revision": "V02",
+      "text_sha256": "55698d5d6fb75bb62dcc6bb4b0b0cb1b62d6529d11e4e1d070b013f764eaa009",
+      "text": "I stop by the window."
+    },
+    {
+      "chapter": 1,
+      "order": 1,
+      "scene_id": "C01_P001",
+      "segment_id": "C01_0001",
+      "speaker": "Friend",
+      "kind": "dialogue",
+      "cast_id": "friend",
+      "filename": "DRAMA_C01_V02_0001_C01_P001_FRIEND.wav",
+      "voice": "Kore",
+      "model": "gemini-2.5-flash-preview-tts",
+      "cast_revision": "V02",
+      "text_sha256": "2b98d914f9c7ca3b729e6bdaa862617a6ed77311b1a253c5400ed9a355e96ee8",
+      "text": "The street is quiet."
+    },
+    {
+      "chapter": 1,
+      "order": 2,
+      "scene_id": "C01_P002",
+      "segment_id": "C01_0002",
+      "speaker": "Narrator",
+      "kind": "monologue",
+      "cast_id": "narrator",
+      "filename": "DRAMA_C01_V02_0002_C01_P002_NARRATOR.wav",
+      "voice": "Charon",
+      "model": "gemini-2.5-flash-preview-tts",
+      "cast_revision": "V02",
+      "text_sha256": "4b9cb778a2f6d2e24d0923d216bb4739a61b4aee1f0b6356b6a4c2c3de73ba73",
+      "text": "I will wait here."
+    }
+  ],
+  "full_mp3": [
+    "DRAMA_C01_V02_FULL.mp3"
+  ]
+}

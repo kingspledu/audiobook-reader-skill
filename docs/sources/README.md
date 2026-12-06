@@ -4,6 +4,8 @@
 
 [최종 제작 매뉴얼 웹페이지](https://kingspledu.github.io/audiobook-reader-skill/)에서 전체 절차, AI용 Markdown·JSON 색인, 템플릿·실행 소스 ZIP을 제공합니다. [최종 매뉴얼 원문](references/PRODUCTION_PLAYBOOK_KO.md)은 신규 제작과 기존 사이트에 ZIP만 추가하는 경로를 구분합니다.
 
+신규 TTS는 [검수 대본과 고정 말투·억양 프로필](references/DRAMATIC_SCRIPT_REVIEW.md)을 먼저 작성합니다. 검수 HTML/MD → 명시적 검수 기록 → TTS HTML 순서이며, 원문·프로필 변경 시 재검수합니다. [웹 검수 대본 예제](https://kingspledu.github.io/audiobook-reader-skill/review-example/)도 제공합니다.
+
 Codex에서 이 저장소를 스킬 폴더 `audiobook-reader`로 설치하고 `$audiobook-reader`로 호출합니다. 스킬 폴더에는 책 파일을 생성하지 않습니다.
 
 ```shell

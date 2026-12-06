@@ -1,0 +1,15 @@
+{
+  "schema": "drama-review-1",
+  "book_sha256": "d1961ae07c5a21bef04edf463f3e9f6c5901c140ce3936a6aa2c95aa9f48aa87",
+  "reviewed_by": "Package example author — text review only",
+  "review_evidence": "Original three-sentence fixture: checked source preservation, two fixed actors, private thought identity, literal action cue and paragraph continuity. No audio was generated or listened to.",
+  "checks": [
+    "source_preservation",
+    "speaker_and_profile",
+    "cue_links",
+    "sentence_acting",
+    "continuity"
+  ],
+  "semantic_review": "operator attestation; not automatically proven",
+  "actual_audio_listening": false
+}

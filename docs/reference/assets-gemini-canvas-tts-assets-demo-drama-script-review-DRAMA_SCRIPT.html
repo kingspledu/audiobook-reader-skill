@@ -1,0 +1,188 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DRAMA_SCRIPT · 오디오북 제작 자료</title><link rel="stylesheet" href="../style.css"><main class="ref-main"><a class="back" href="../">← 전체 제작 매뉴얼</a><p><a href="../sources/assets/gemini-canvas-tts/assets/demo-drama/script-review/DRAMA_SCRIPT.md">원문 Markdown</a></p><article><h1 id="heading-1">음성 생성 전 대본 검수</h1>
+<p>Original production example</p>
+<p>입력 지문: <code>d1961ae07c5a21bef04edf463f3e9f6c5901c140ce3936a6aa2c95aa9f48aa87</code></p>
+<h2 id="heading-2">배역 narrator</h2>
+<pre><code>{
+  &quot;name&quot;: &quot;Narrator&quot;,
+  &quot;voice&quot;: &quot;Charon&quot;,
+  &quot;persona&quot;: &quot;Clear, restrained first-person narrator; normal voiced delivery; no whisper.&quot;,
+  &quot;speech_profile&quot;: {
+    &quot;language&quot;: &quot;en-US&quot;,
+    &quot;accent&quot;: &quot;Use the same General American English accent throughout this original example.&quot;,
+    &quot;intonation&quot;: &quot;Measured, restrained phrases; preserve this identity while allowing context-specific stress.&quot;,
+    &quot;pace_baseline&quot;: &quot;Conversational, with clear consonants; do not read the directions.&quot;,
+    &quot;pronunciation&quot;: [],
+    &quot;avoid&quot;: [
+      &quot;Unplanned accent or dialect switches.&quot;,
+      &quot;Whispering, breathy ASMR or invented nonverbal events.&quot;
+    ]
+  }
+}</code></pre>
+<h2 id="heading-3">배역 friend</h2>
+<pre><code>{
+  &quot;name&quot;: &quot;Friend&quot;,
+  &quot;voice&quot;: &quot;Kore&quot;,
+  &quot;persona&quot;: &quot;Warm, measured response; a distinct stable identity, without exaggerated breath.&quot;,
+  &quot;speech_profile&quot;: {
+    &quot;language&quot;: &quot;en-US&quot;,
+    &quot;accent&quot;: &quot;Use the same General American English accent throughout this original example.&quot;,
+    &quot;intonation&quot;: &quot;Measured, restrained phrases; preserve this identity while allowing context-specific stress.&quot;,
+    &quot;pace_baseline&quot;: &quot;Conversational, with clear consonants; do not read the directions.&quot;,
+    &quot;pronunciation&quot;: [],
+    &quot;avoid&quot;: [
+      &quot;Unplanned accent or dialect switches.&quot;,
+      &quot;Whispering, breathy ASMR or invented nonverbal events.&quot;
+    ]
+  }
+}</code></pre>
+<h2 id="heading-4">The open window</h2>
+<h3 id="heading-5">p0001-s1 · Narrator · narration</h3>
+<p>검토 기록 있음</p>
+<p>낭독 본문:</p>
+<p>I stop by the window.</p>
+<p>연기 지시 — 낭독하지 않음:</p>
+<ul>
+<li>addressee_intention: Bring the listener beside the window before the reply.</li>
+<li>outer_inner: The physical action is calm; attention sharpens toward the street.</li>
+<li>pivot: Light emphasis on stop; no reversal or invented alarm.</li>
+<li>prosody: Begin at normal pace; give window a clear, soft falling ending.</li>
+<li>nonverbal: None; the authored sentence contains no laugh, cough or sigh.</li>
+<li>continuation: Keep the stillness through the friend&#x27;s reply in this paragraph.</li>
+</ul>
+<h4 id="heading-6">문맥</h4>
+<pre><code>{
+  &quot;context_before&quot;: [],
+  &quot;context_after&quot;: [
+    {
+      &quot;sentence_id&quot;: &quot;p0001-s2&quot;,
+      &quot;paragraph_id&quot;: &quot;p0001&quot;,
+      &quot;chapter&quot;: 1,
+      &quot;speaker&quot;: &quot;Friend&quot;,
+      &quot;cast_id&quot;: &quot;friend&quot;,
+      &quot;kind&quot;: &quot;dialogue&quot;,
+      &quot;text&quot;: &quot;The street is quiet.&quot;
+    }
+  ]
+}</code></pre>
+<h4 id="heading-7">행동 묘사 연결</h4>
+<pre><code>[]</code></pre>
+<h4 id="heading-8">검토 근거</h4>
+<pre><code>{
+  &quot;attribution&quot;: &quot;confirmed&quot;,
+  &quot;classification&quot;: &quot;confirmed&quot;,
+  &quot;performance&quot;: &quot;confirmed&quot;,
+  &quot;speaker_pass&quot;: &quot;confirmed&quot;,
+  &quot;cue_pass&quot;: &quot;confirmed&quot;,
+  &quot;continuity_pass&quot;: &quot;confirmed&quot;,
+  &quot;evidence&quot;: &quot;Original three-sentence fixture authored for this package: the first-person observer narrates, the friend replies, then the observer thinks. No external source is being attributed.&quot;,
+  &quot;sentence_boundary_evidence&quot;: &quot;One complete first-person sentence ending at the period.&quot;
+}</code></pre>
+<h3 id="heading-9">p0001-s2 · Friend · dialogue</h3>
+<p>검토 기록 있음</p>
+<p>낭독 본문:</p>
+<p>The street is quiet.</p>
+<p>연기 지시 — 낭독하지 않음:</p>
+<ul>
+<li>addressee_intention: Direct the observer&#x27;s attention toward the street.</li>
+<li>outer_inner: Reassuring on the surface, curious about the unexpected stillness.</li>
+<li>pivot: Settle onto quiet with one light emphasis, without making it threatening.</li>
+<li>prosody: Normal speech volume; slightly slow the final word and finish clearly.</li>
+<li>nonverbal: None; do not add an audible sigh, laugh or breath effect.</li>
+<li>continuation: Allow the paragraph boundary to remain before the private thought.</li>
+</ul>
+<h4 id="heading-10">문맥</h4>
+<pre><code>{
+  &quot;context_before&quot;: [
+    {
+      &quot;sentence_id&quot;: &quot;p0001-s1&quot;,
+      &quot;paragraph_id&quot;: &quot;p0001&quot;,
+      &quot;chapter&quot;: 1,
+      &quot;speaker&quot;: &quot;Narrator&quot;,
+      &quot;cast_id&quot;: &quot;narrator&quot;,
+      &quot;kind&quot;: &quot;narration&quot;,
+      &quot;text&quot;: &quot;I stop by the window.&quot;
+    }
+  ],
+  &quot;context_after&quot;: [
+    {
+      &quot;sentence_id&quot;: &quot;p0002-s1&quot;,
+      &quot;paragraph_id&quot;: &quot;p0002&quot;,
+      &quot;chapter&quot;: 1,
+      &quot;speaker&quot;: &quot;Narrator&quot;,
+      &quot;cast_id&quot;: &quot;narrator&quot;,
+      &quot;kind&quot;: &quot;monologue&quot;,
+      &quot;text&quot;: &quot;I will wait here.&quot;
+    }
+  ]
+}</code></pre>
+<h4 id="heading-11">행동 묘사 연결</h4>
+<pre><code>[]</code></pre>
+<h4 id="heading-12">검토 근거</h4>
+<pre><code>{
+  &quot;attribution&quot;: &quot;confirmed&quot;,
+  &quot;classification&quot;: &quot;confirmed&quot;,
+  &quot;performance&quot;: &quot;confirmed&quot;,
+  &quot;speaker_pass&quot;: &quot;confirmed&quot;,
+  &quot;cue_pass&quot;: &quot;confirmed&quot;,
+  &quot;continuity_pass&quot;: &quot;confirmed&quot;,
+  &quot;evidence&quot;: &quot;The fixture&#x27;s author explicitly assigns this utterance to the friend, replying to the observer; stable Kore voice.&quot;,
+  &quot;sentence_boundary_evidence&quot;: &quot;One declarative sentence; a single final period.&quot;
+}</code></pre>
+<h3 id="heading-13">p0002-s1 · Narrator · monologue</h3>
+<p>검토 기록 있음</p>
+<p>낭독 본문:</p>
+<p>I will wait here.</p>
+<p>연기 지시 — 낭독하지 않음:</p>
+<ul>
+<li>addressee_intention: Decide privately to stay, rather than address the friend.</li>
+<li>outer_inner: Outwardly still; inwardly the small decision becomes settled.</li>
+<li>pivot: Give will a small firm accent; let here resolve the thought.</li>
+<li>prosody: Quiet normal voicing, no whisper or breathiness; articulate the last word.</li>
+<li>nonverbal: None; restraint supplies the contrast, without an invented sigh.</li>
+<li>continuation: Close the thought with a short natural silence, no extra spoken words.</li>
+</ul>
+<h4 id="heading-14">문맥</h4>
+<pre><code>{
+  &quot;context_before&quot;: [
+    {
+      &quot;sentence_id&quot;: &quot;p0001-s1&quot;,
+      &quot;paragraph_id&quot;: &quot;p0001&quot;,
+      &quot;chapter&quot;: 1,
+      &quot;speaker&quot;: &quot;Narrator&quot;,
+      &quot;cast_id&quot;: &quot;narrator&quot;,
+      &quot;kind&quot;: &quot;narration&quot;,
+      &quot;text&quot;: &quot;I stop by the window.&quot;
+    },
+    {
+      &quot;sentence_id&quot;: &quot;p0001-s2&quot;,
+      &quot;paragraph_id&quot;: &quot;p0001&quot;,
+      &quot;chapter&quot;: 1,
+      &quot;speaker&quot;: &quot;Friend&quot;,
+      &quot;cast_id&quot;: &quot;friend&quot;,
+      &quot;kind&quot;: &quot;dialogue&quot;,
+      &quot;text&quot;: &quot;The street is quiet.&quot;
+    }
+  ],
+  &quot;context_after&quot;: []
+}</code></pre>
+<h4 id="heading-15">행동 묘사 연결</h4>
+<pre><code>[
+  {
+    &quot;source_sentence_id&quot;: &quot;p0001-s1&quot;,
+    &quot;target_sentence_id&quot;: &quot;p0002-s1&quot;,
+    &quot;applies_to_cast_id&quot;: &quot;narrator&quot;,
+    &quot;cue_text&quot;: &quot;stop by the window&quot;,
+    &quot;instruction&quot;: &quot;Retain the physical stillness of the earlier stop while deciding to stay; add no sigh.&quot;
+  }
+]</code></pre>
+<h4 id="heading-16">검토 근거</h4>
+<pre><code>{
+  &quot;attribution&quot;: &quot;confirmed&quot;,
+  &quot;classification&quot;: &quot;confirmed&quot;,
+  &quot;performance&quot;: &quot;confirmed&quot;,
+  &quot;speaker_pass&quot;: &quot;confirmed&quot;,
+  &quot;cue_pass&quot;: &quot;confirmed&quot;,
+  &quot;continuity_pass&quot;: &quot;confirmed&quot;,
+  &quot;evidence&quot;: &quot;The fixture&#x27;s author defines a private thought by the original first-person observer; retain the narration&#x27;s Charon voice and apply monologue-only postprocessing.&quot;,
+  &quot;sentence_boundary_evidence&quot;: &quot;One complete sentence ending in a period.&quot;
+}</code></pre></article></main><script src="../site.js" defer></script></html>

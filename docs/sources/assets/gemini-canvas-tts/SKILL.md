@@ -5,6 +5,8 @@ description: 원문이나 각색 원고를 Gemini Canvas용 장별 드라마 TTS
 
 # Gemini Canvas 드라마 TTS
 
+신규 오디오북은 `production_contract: dramatic-tts-2` 입력과 `assets/dramatic-example.json`을 사용한다. 배역별 speech_profile과 실제 앞뒤 문맥·원문 cue를 검토하고 `scripts/review_script.py prepare`로 검수용 HTML/MD를 먼저 만든다. 검토자가 `approve`로 근거를 기록한 REVIEW_RECEIPT를 `build.py --review`에 전달한다. 검수 후 입력을 바꾸면 다시 검수한다. 이 스킬이 포함된 audiobook-reader 패키지의 `references/DRAMATIC_SCRIPT_REVIEW.md`에 전체 실행법이 있다. 아래 과거 TXT·예제 경로를 신규 검수 완료 결과로 취급하지 않는다.
+
 텍스트를 장별로 낭독하는 HTML과 음성 파일 색인을 만든다. Python 3 표준 라이브러리와 검증용 Node.js를 사용한다. 원문 HTML의 모든 글을 무작정 낭독하지 말고 사용자가 지정한 본문 층을 추출한다.
 
 ## 기본 결정

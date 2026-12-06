@@ -54,7 +54,14 @@ async function verify(dir){
   const pctx={turns,originalEpisode:episode};vm.createContext(pctx);vm.runInContext(promptBody+';this.prompt=makePrompt;',pctx);
   for(let i=0;i<turns.length;i++){
    const turn=turns[i],ready=turn.review&&['attribution','classification','performance'].every(k=>turn.review[k]==='confirmed')&&turn.review.evidence?.trim();
-   if(ready){const prompt=pctx.prompt(i);assert(prompt.endsWith(turn.text));for(const value of Object.values(turn.performance.design||{}))assert(prompt.includes(value),'Displayed direction missing from prompt');}
+   if(ready){const prompt=pctx.prompt(i);assert(prompt.endsWith(turn.text));for(const value of Object.values(turn.performance.design||{}))assert(prompt.includes(value),'Displayed direction missing from prompt');
+    if(episode.production_contract==='dramatic-tts-2'){
+     assert(prompt.includes(JSON.stringify(turn.speech_profile)),'Fixed speech profile missing from prompt');
+     assert(prompt.includes(JSON.stringify(turn.context_before_resolved)),'Before context missing from prompt');
+     assert(prompt.includes(JSON.stringify(turn.context_after_resolved)),'After context missing from prompt');
+     assert(prompt.includes(JSON.stringify(turn.cue_sources)),'Cue source missing from prompt');
+    }
+   }
    else assert.throws(()=>pctx.prompt(i),/검토|미확정/,'Unreviewed draft must be blocked');
   }
   console.log('PASS',file,turns.length,'segments; syntax, index, DSP, mocked batch');

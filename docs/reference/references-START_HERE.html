@@ -7,7 +7,11 @@
 <pre><code>python production/build_reading_html.py --input book.json --output story-reader</code></pre>
 <p>본문 문자열과 순서, 문장 ID, 문단 ID를 검토하고 초기 Git 기준 커밋을 만듭니다. 기존 사이트가 있다면 이 단계는 검증으로 대체합니다.</p>
 <h2 id="heading-4">3. TTS HTML 생성</h2>
-<pre><code>python tts/scripts/build.py tts/assets/example-book.json --out output
+<p>신규 제작은 <a href="https://kingspledu.github.io/audiobook-reader-skill/reference/references-DRAMATIC_SCRIPT_REVIEW.html">드라마 대본 선행 검수</a>를 따른다. 읽기 HTML의 ID를 확정한 뒤 배역 프로필·원문·연기를 작성하고, 검수용 대본 확인과 검토 기록을 먼저 마친다. 아래 예제 복사 후 실제 입력으로 편집한다.</p>
+<pre><code>Copy-Item tts/assets/dramatic-example.json tts-book.json
+python tts/scripts/review_script.py prepare tts-book.json --out script-review
+python tts/scripts/review_script.py approve tts-book.json --out script-review --reviewer &quot;실제 검토자&quot; --note &quot;실제로 검토한 구체적인 판단 근거&quot;
+python tts/scripts/build.py tts-book.json --review script-review/REVIEW_RECEIPT.json --out output
 node tts/scripts/verify.cjs output
 python tts/scripts/self_test.py</code></pre>
 <p>실제 책의 원문과 배역별 voice/persona, 나레이션·대사·독백, 문장별 연기 지침을 예제 스키마에 맞게 작성합니다. 원문 누락·중복·미확정 화자는 해결해야 합니다. 생성 HTML을 Gemini Canvas에 올려 사용자 세션에서 실행합니다. 키 입력 UI나 외부 API로 우회하지 않습니다. 모델/호스트가 음성을 반환하지 않으면 생성 성공으로 표시하지 않습니다.</p>

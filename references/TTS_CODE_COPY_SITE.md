@@ -1,5 +1,7 @@
 # TTS HTML 제작의 최종 결과: 코드 복사 웹사이트
 
+신규 원고는 [드라마 대본 선행 검수](DRAMATIC_SCRIPT_REVIEW.md) 후 `build.py --review`로 생성한다. 이 문서의 복사·바이트 검증 알고리즘은 그대로 적용한다. `production_contract`가 없는 과거 자료의 이관은 신규 검수 완료로 표시하지 않는다.
+
 읽기 사이트의 HTML과 Gemini Canvas에 붙여 넣는 TTS HTML은 용도가 다르다. 이 문서는 TTS HTML을 전달하는 **코드 복사 사이트**의 필수 제작 절차다. 기존 읽기 사이트는 유지하고 별도 경로에 연결한다.
 
 ## 하나의 알고리즘

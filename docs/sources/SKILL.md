@@ -11,7 +11,7 @@ description: 원문에서 Gemini Canvas용 드라마 TTS HTML을 제작하고 �
 
 1. `python scripts/init_workspace.py --out PROJECT_ROOT`로 별도 작업공간에 소스와 템플릿을 푼다. 스킬 폴더에서 책 파일을 만들지 않는다.
 2. 원문을 book.json의 chapters/paragraphs/sentences에 넣고 `python production/build_reading_html.py --input book.json --output story-reader`로 기본 HTML을 생성한다. 요약하거나 문단을 임의 변경하지 않는다.
-3. TTS를 새로 만들면 [코드 복사 사이트 제작](references/TTS_CODE_COPY_SITE.md)과 [포함된 TTS 스킬](assets/gemini-canvas-tts/SKILL.md)을 읽는다. 고정 배역·성우·문장별 연기 JSON으로 `python tts/scripts/build.py ... --out output`을 실행한다. 최종 전달물은 장별 Canvas HTML·대본·JSON/CSV 색인과 **실제 HTML 코드를 복사하는 `output/code-copy/` 웹사이트**다. 이 폴더를 통째로 배포한다. 키 입력 없는 Canvas 호스트만 사용하며 실제 지원 여부를 확인한다.
+3. TTS를 새로 만들면 [코드 복사 사이트 제작](references/TTS_CODE_COPY_SITE.md)과 [포함된 TTS 스킬](assets/gemini-canvas-tts/SKILL.md)을 읽는다. 고정 배역·성우·문장별 연기 JSON으로 `python tts/scripts/build.py ... --review script-review/REVIEW_RECEIPT.json --out output`을 실행한다. 최종 전달물은 장별 Canvas HTML·대본·JSON/CSV 색인과 **실제 HTML 코드를 복사하는 `output/code-copy/` 웹사이트**다. 이 폴더를 통째로 배포한다. 키 입력 없는 Canvas 호스트만 사용하며 실제 지원 여부를 확인한다.
 4. 이미 MP3가 있으면 생성 단계를 건너뛴다. 색인 변환·WAV→MP3는 [입출력 연결](references/START_HERE.md)을 따른다.
 5. [전체 재현 매뉴얼](references/AUDIOBOOK_READER_TEMPLATE_KO.md)의 모델·초기 음량 준비 후 `python production/run_pipeline.py`를 실행한다. [전체 본문 가로모드](references/LANDSCAPE_INTEGRATION.md)의 공통 모듈은 파이프라인 마지막에 설치된다. 별도 시험 페이지만으로 전체 적용 완료라고 보고하지 않는다.
 6. [검증 범위](references/IMPROVEMENT_EXECUTION_REPORT_KO.md)에 따라 자동 검사와 실제 청취·휴대폰 잠금 검증을 구분한다.
@@ -43,6 +43,8 @@ Whisper 노래방식 재생은 [타이밍→단어→문장 연결 규약](refer
 `python scripts/validate_package.py`로 포함 파일과 해시를 검사한다. 작업공간에서 `python production/smoke_template.py` 및 브라우저 시험을 수행한다. Canvas 생성·사람 청취·휴대폰 잠금 재생을 자동 시험 통과로 대체하지 않는다.
 
 ## 문장별 음성 제작 필수 규칙
+
+신규 TTS는 [드라마 대본 선행 검수·말투 계약](references/DRAMATIC_SCRIPT_REVIEW.md)을 따른다. `production_contract: dramatic-tts-2`와 배역별 speech_profile을 작성하고 `review_script.py prepare`로 본문·지시가 분리된 검수 HTML/MD를 먼저 만든다. 실제 검토자의 근거 기록 후 해당 입력 지문의 REVIEW_RECEIPT로 build한다. 참조 누락·다른 배역 cue·검수 후 원문/프로필 변경은 차단한다. 프로필이 요청에 전달된 것과 실제 음성의 말투·억양 검수는 구분한다. 기존 자료는 호환 경로를 유지하며 자동으로 신규 검수 완료 상태로 바꾸지 않는다.
 
 한 문장 = 한 생성 요청 = 한 개별 WAV/MP3다. 문단 전체나 배우가 이어 읽을 여러 문장을 한 요청으로 묶지 않는다. 배포 ZIP은 개별 문장 MP3를 유지한다. 합본은 선택적 청취 파생물이며 문장 파일을 대체하지 않는다.
 

@@ -5,19 +5,22 @@
   "physical_devices": false,
   "fixture_audio": "synthetic sine wave; not speech",
   "checks": {
-    "source_bundle_crc_and_every_file_sha": 112,
+    "source_bundle_crc_and_every_file_sha": 131,
     "manual_markdown_exact_source": true,
     "generated_page_links_and_anchors": "PASS",
     "unpacked_bundle_own_content_manifest": "PASS",
     "fresh_unpacked_tts_generation_and_canonical_rerender": "PASS",
     "tts_rejects_unreviewed_or_incomplete_sentence": "PASS",
     "zip_rejects_partial_hash_mismatch_text_mismatch_path_escape_duplicate_order": "PASS",
+    "all_normalized_outputs_decoded_peak_and_gain_checked": "PASS",
     "incremental_mp3_decode_normalization_fixed_gain_and_hash_paths": "PASS",
     "original_reader_and_prior_catalog_preserved": "PASS",
     "same_paragraph_cut_and_different_paragraph_pause": "PASS",
     "offline_existing_entries_and_all_new_hashes": "PASS",
     "alignment_for_this_fixture": "explicit null timing for synthetic tones; no invented word times",
-    "browser_desktop_mobile_toc_clipboard_no_horizontal_overflow": "PASS"
+    "browser_desktop_mobile_toc_clipboard_no_horizontal_overflow": "PASS",
+    "body_search_empty_reset_ai_url_copy_and_denied_fallback": "PASS",
+    "browser_download_markdown_and_source_zip_hashes": "PASS"
   },
   "additional_current_checks": {
     "PLAYBOOK_KARAOKE.json": {
@@ -94,6 +97,7 @@
       },
       "public_html_exact_rerender": true,
       "public_chapters": 1,
+      "production_contract": "dramatic-tts-2",
       "fresh_generated_copy_browser": {
         "status": "PASS",
         "chapters": 2,
@@ -138,6 +142,30 @@
         }
       ],
       "status": "PASS"
+    },
+    "DRAMA_WORKFLOW.json": {
+      "status": "PASS",
+      "contract": "dramatic-tts-2",
+      "contract_tests": 17,
+      "review_script_html_and_markdown": true,
+      "profile_and_resolved_context_in_actual_prompt": true,
+      "unreviewed_runtime_text_or_profile_blocked": true,
+      "mobile_review_no_horizontal_overflow": true,
+      "canonical_copy_browser": {
+        "status": "PASS",
+        "chapters": 1,
+        "render_bytes_exact": true,
+        "clipboard_content_exact_after_os_newline_normalization": true,
+        "http_404_rejected": true,
+        "hash_mismatch_rejected": true,
+        "rapid_selection_tested": false,
+        "clipboard_denied_fallback": true,
+        "actual_canvas_generation_tested": false,
+        "actual_audio_listened": false
+      },
+      "actual_canvas_generation": false,
+      "actual_audio_listened": false,
+      "physical_device_tested": false
     }
   }
 }
