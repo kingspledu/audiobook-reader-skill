@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "fresh_unpacked_project": "[new isolated workspace]",
+  "initial_reader_html": "PASS",
+  "source_sentence_preservation": "PASS",
+  "fixture_chapters": [
+    1,
+    11,
+    21
+  ],
+  "fixture_segments": 5,
+  "real_whisper_executed": true,
+  "fixture_audio": "synthetic sine wave, no speech",
+  "claims_not_covered": [
+    "human-annotated speech timing accuracy",
+    "human listening",
+    "physical phone lock playback",
+    "full book processing"
+  ],
+  "offline_hashes": "PASS"
+}

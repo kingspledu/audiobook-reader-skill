@@ -29,7 +29,7 @@
 
 `install_offline_v2.py`의 현재 manifest는 권별 읽기 자료를 대상으로 하며 별도 `landscape-test/`를 포함하지 않는다. 가로 테스트 페이지까지 완전 오프라인 대상으로 삼으려면 해당 HTML·chapters.json·CSS·JS·manifest와 공유 오디오 경로를 추가해야 한다.
 
-이 문서는 When You Trap a Tiger 읽기 사이트에서 사용한 제작 절차와 가로모드 테스트 방식을 다른 책에 재현하기 위한 매뉴얼이다. **가로모드의 UI 규격을 템플릿으로 확정**한다. 기존 3권 읽기 사이트를 전부 가로모드로 전환했다는 뜻은 아니다. 현재 별도 `landscape-test/` 페이지에서 동작한다.
+이 문서는 삽화 오디오북 읽기 사이트의 제작 절차를 다른 책에 재현하기 위한 상세 부록이다. 현재 파이프라인은 공통 가로 모듈을 모든 권의 기본 읽기 페이지에 설치하며, 별도 `landscape-test/`도 제공한다. 최신 실행 순서·기존 사이트 증분 ZIP 추가·검증 범위는 `PRODUCTION_PLAYBOOK_KO.md`를 우선한다.
 
 실행 소스는 이 문서 옆 `audiobook-template-source.zip`에 보관한다. ZIP의 `production/`을 프로젝트 루트 아래에 풀어 사용한다. 이 ZIP에는 책 원문, 삽화, MP3, API 키가 포함되지 않는다. 책 데이터는 별도로 준비해야 한다. 아래의 스크립트는 현재 프로젝트 구조에 맞춘 구현으로, 다른 책에서는 경로·권 구분·언어·장 수를 먼저 변경한다. 범용 패키지처럼 책 이름만 입력하면 완성되는 도구는 아니다.
 
@@ -125,11 +125,11 @@ ID는 책 안에서 유일해야 한다. 구두점과 띄어쓰기는 원문 그
 ### 4.2 장별 TTS ZIP
 
 ```text
-WYTT_C01_V05_MP3.zip
-  WYTT_C01_V05_0000_C01_P001_LILY.mp3
-  WYTT_C01_V05_0001_C01_P002_SAM.mp3
-  WYTT_C01_V05_MP3_INDEX.json
-  WYTT_C01_V05_MP3_INDEX.csv
+MYBOOK_C01_V05_MP3.zip
+  MYBOOK_C01_V05_0000_C01_P001_NARRATOR.mp3
+  MYBOOK_C01_V05_0001_C01_P002_FRIEND.mp3
+  MYBOOK_C01_V05_MP3_INDEX.json
+  MYBOOK_C01_V05_MP3_INDEX.csv
 ```
 
 최소 JSON 예시:
@@ -143,7 +143,7 @@ WYTT_C01_V05_MP3.zip
   "segments": [
     {
       "order": 0,
-      "filename": "WYTT_C01_V05_0000_C01_P001_LILY.mp3",
+      "filename": "MYBOOK_C01_V05_0000_C01_P001_NARRATOR.mp3",
       "speaker": "Lily / first-person narrator",
       "voice": "Leda",
       "kind": "narration",
@@ -352,7 +352,7 @@ python production/install_offline_v2.py
   "chapter": 1,
   "duration": 100.0,
   "segments": [{
-    "src": "audio/ch01/clips/BOOK_C01_0000_LILY.mp3",
+    "src": "audio/ch01/clips/BOOK_C01_0000_NARRATOR.mp3",
     "order": 0,
     "speaker": "Lily",
     "sentences": ["p0001-s1"],
@@ -601,8 +601,8 @@ manifest가 없는 새 프로젝트라면 먼저 생성한다. 문서의 OWNER/R
 
 기존 실제 주소:
 
-- 읽기: https://kingspledu.github.io/when-you-trap-a-tiger-story-reader/volume-1/
-- 가로 UI: https://kingspledu.github.io/when-you-trap-a-tiger-story-reader/landscape-test/
+- 읽기: https://YOUR_ACCOUNT.github.io/YOUR_REPOSITORY/volume-1/
+- 가로 UI: https://YOUR_ACCOUNT.github.io/YOUR_REPOSITORY/landscape-test/
 
 ## 18. 문제 해결
 

@@ -1,0 +1,184 @@
+{
+  "schema_version": "canvas-tts-1",
+  "chapter": 1,
+  "title": "The open window",
+  "language": "en-US",
+  "revision": "V01",
+  "model": "gemini-2.5-flash-preview-tts",
+  "execution_mode": "canvas-host",
+  "cast_revision": "V01",
+  "cast_sha256": "cbd0ed7de213d6c37f2f4ee6275daaf19a7da5ab3ab3b359150e1965f9acd799",
+  "voices": {
+    "Narrator": "Charon",
+    "Friend": "Kore"
+  },
+  "scenes": [
+    {
+      "scene_id": "C01",
+      "title": "The open window",
+      "segments": [
+        {
+          "id": "C01_0000",
+          "speaker": "Narrator",
+          "kind": "narration",
+          "cast_id": "narrator",
+          "text": "I stop by the window.",
+          "scene_id": "C01_P001",
+          "filename": "MYBOOK_C01_V01_0000_C01_P001_NARRATOR.wav",
+          "voice": "Charon",
+          "model": "gemini-2.5-flash-preview-tts",
+          "cast_revision": "V01",
+          "cast_sha256": "cbd0ed7de213d6c37f2f4ee6275daaf19a7da5ab3ab3b359150e1965f9acd799",
+          "performance": {
+            "emotion": "장면에 맞춘 자연스러운 감정",
+            "intensity": 0.42,
+            "pace": "medium",
+            "delivery": "natural voiced speech",
+            "pause_after_ms": 450,
+            "character_persona": "Clear, restrained first-person narrator; normal voiced delivery; no whisper.",
+            "character_state": "same identity",
+            "acting_notes": "앞뒤 상황을 연결하고 본문 단어를 추가하거나 생략하지 않는다.",
+            "mic_direction": "또렷한 보통 발성. 잔향 없는 원음 생성.",
+            "nonverbal": "웃음·울음·기침·숨 고르기는 장면 근거가 있을 때만 짧게 연기한다. 지시문을 읽지 않는다.",
+            "cough_rule": "원문에 없는 기침·울음·비명·노래·음악을 임의로 넣지 않는다.",
+            "audio_effect": "dry",
+            "sentence_persona": "The observer stops moving to listen.",
+            "cue_links": [],
+            "design": {
+              "addressee_intention": "Bring the listener beside the window before the reply.",
+              "outer_inner": "The physical action is calm; attention sharpens toward the street.",
+              "pivot": "Light emphasis on stop; no reversal or invented alarm.",
+              "prosody": "Begin at normal pace; give window a clear, soft falling ending.",
+              "nonverbal": "None; the authored sentence contains no laugh, cough or sigh.",
+              "continuation": "Keep the stillness through the friend's reply in this paragraph."
+            }
+          },
+          "review": {
+            "attribution": "confirmed",
+            "classification": "confirmed",
+            "performance": "confirmed",
+            "speaker_pass": "confirmed",
+            "cue_pass": "confirmed",
+            "continuity_pass": "confirmed",
+            "evidence": "Original three-sentence fixture authored for this package: the first-person observer narrates, the friend replies, then the observer thinks. No external source is being attributed.",
+            "sentence_boundary_evidence": "One complete first-person sentence ending at the period."
+          },
+          "sentence_id": "p0001-s1",
+          "paragraph_id": "p0001",
+          "context_before": [],
+          "context_after": [
+            "p0001-s2"
+          ]
+        },
+        {
+          "id": "C01_0001",
+          "speaker": "Friend",
+          "kind": "dialogue",
+          "cast_id": "friend",
+          "text": "The street is quiet.",
+          "scene_id": "C01_P001",
+          "filename": "MYBOOK_C01_V01_0001_C01_P001_FRIEND.wav",
+          "voice": "Kore",
+          "model": "gemini-2.5-flash-preview-tts",
+          "cast_revision": "V01",
+          "cast_sha256": "cbd0ed7de213d6c37f2f4ee6275daaf19a7da5ab3ab3b359150e1965f9acd799",
+          "performance": {
+            "emotion": "장면에 맞춘 자연스러운 감정",
+            "intensity": 0.55,
+            "pace": "medium",
+            "delivery": "natural voiced speech",
+            "pause_after_ms": 280,
+            "character_persona": "Warm, measured response; a distinct stable identity, without exaggerated breath.",
+            "character_state": "same identity",
+            "acting_notes": "앞뒤 상황을 연결하고 본문 단어를 추가하거나 생략하지 않는다.",
+            "mic_direction": "또렷한 보통 발성. 잔향 없는 원음 생성.",
+            "nonverbal": "웃음·울음·기침·숨 고르기는 장면 근거가 있을 때만 짧게 연기한다. 지시문을 읽지 않는다.",
+            "cough_rule": "원문에 없는 기침·울음·비명·노래·음악을 임의로 넣지 않는다.",
+            "audio_effect": "dry",
+            "sentence_persona": "A friend points out what the observer can hear.",
+            "cue_links": [],
+            "design": {
+              "addressee_intention": "Direct the observer's attention toward the street.",
+              "outer_inner": "Reassuring on the surface, curious about the unexpected stillness.",
+              "pivot": "Settle onto quiet with one light emphasis, without making it threatening.",
+              "prosody": "Normal speech volume; slightly slow the final word and finish clearly.",
+              "nonverbal": "None; do not add an audible sigh, laugh or breath effect.",
+              "continuation": "Allow the paragraph boundary to remain before the private thought."
+            }
+          },
+          "review": {
+            "attribution": "confirmed",
+            "classification": "confirmed",
+            "performance": "confirmed",
+            "speaker_pass": "confirmed",
+            "cue_pass": "confirmed",
+            "continuity_pass": "confirmed",
+            "evidence": "The fixture's author explicitly assigns this utterance to the friend, replying to the observer; stable Kore voice.",
+            "sentence_boundary_evidence": "One declarative sentence; a single final period."
+          },
+          "sentence_id": "p0001-s2",
+          "paragraph_id": "p0001",
+          "context_before": [
+            "p0001-s1"
+          ],
+          "context_after": [
+            "p0002-s1"
+          ]
+        },
+        {
+          "id": "C01_0002",
+          "speaker": "Narrator",
+          "kind": "monologue",
+          "cast_id": "narrator",
+          "text": "I will wait here.",
+          "scene_id": "C01_P002",
+          "filename": "MYBOOK_C01_V01_0002_C01_P002_NARRATOR.wav",
+          "voice": "Charon",
+          "model": "gemini-2.5-flash-preview-tts",
+          "cast_revision": "V01",
+          "cast_sha256": "cbd0ed7de213d6c37f2f4ee6275daaf19a7da5ab3ab3b359150e1965f9acd799",
+          "performance": {
+            "emotion": "장면에 맞춘 자연스러운 감정",
+            "intensity": 0.55,
+            "pace": "medium",
+            "delivery": "natural voiced speech",
+            "pause_after_ms": 500,
+            "character_persona": "Clear, restrained first-person narrator; normal voiced delivery; no whisper.",
+            "character_state": "same identity",
+            "acting_notes": "앞뒤 상황을 연결하고 본문 단어를 추가하거나 생략하지 않는다.",
+            "mic_direction": "가까운 사람에게 나직하게 말하되 정상 발성을 유지한다. 속삭임·ASMR·과한 숨소리 금지. 잔향 없는 원음 생성.",
+            "nonverbal": "웃음·울음·기침·숨 고르기는 장면 근거가 있을 때만 짧게 연기한다. 지시문을 읽지 않는다.",
+            "cough_rule": "원문에 없는 기침·울음·비명·노래·음악을 임의로 넣지 않는다.",
+            "audio_effect": "echo-v4",
+            "sentence_persona": "The same observer makes a private, modest decision.",
+            "cue_links": [],
+            "design": {
+              "addressee_intention": "Decide privately to stay, rather than address the friend.",
+              "outer_inner": "Outwardly still; inwardly the small decision becomes settled.",
+              "pivot": "Give will a small firm accent; let here resolve the thought.",
+              "prosody": "Quiet normal voicing, no whisper or breathiness; articulate the last word.",
+              "nonverbal": "None; restraint supplies the contrast, without an invented sigh.",
+              "continuation": "Close the thought with a short natural silence, no extra spoken words."
+            }
+          },
+          "review": {
+            "attribution": "confirmed",
+            "classification": "confirmed",
+            "performance": "confirmed",
+            "speaker_pass": "confirmed",
+            "cue_pass": "confirmed",
+            "continuity_pass": "confirmed",
+            "evidence": "The fixture's author defines a private thought by the original first-person observer; retain the narration's Charon voice and apply monologue-only postprocessing.",
+            "sentence_boundary_evidence": "One complete sentence ending in a period."
+          },
+          "sentence_id": "p0002-s1",
+          "paragraph_id": "p0002",
+          "context_before": [
+            "p0001-s2"
+          ],
+          "context_after": []
+        }
+      ]
+    }
+  ]
+}

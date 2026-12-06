@@ -1,0 +1,143 @@
+{
+  "status": "PASS",
+  "actual_canvas_generation": false,
+  "actual_listening": false,
+  "physical_devices": false,
+  "fixture_audio": "synthetic sine wave; not speech",
+  "checks": {
+    "source_bundle_crc_and_every_file_sha": 112,
+    "manual_markdown_exact_source": true,
+    "generated_page_links_and_anchors": "PASS",
+    "unpacked_bundle_own_content_manifest": "PASS",
+    "fresh_unpacked_tts_generation_and_canonical_rerender": "PASS",
+    "tts_rejects_unreviewed_or_incomplete_sentence": "PASS",
+    "zip_rejects_partial_hash_mismatch_text_mismatch_path_escape_duplicate_order": "PASS",
+    "incremental_mp3_decode_normalization_fixed_gain_and_hash_paths": "PASS",
+    "original_reader_and_prior_catalog_preserved": "PASS",
+    "same_paragraph_cut_and_different_paragraph_pause": "PASS",
+    "offline_existing_entries_and_all_new_hashes": "PASS",
+    "alignment_for_this_fixture": "explicit null timing for synthetic tones; no invented word times",
+    "browser_desktop_mobile_toc_clipboard_no_horizontal_overflow": "PASS"
+  },
+  "additional_current_checks": {
+    "PLAYBOOK_KARAOKE.json": {
+      "status": "PASS",
+      "real_audiobook_js": true,
+      "controlled_clock": true,
+      "trim_offset_word_boundaries": true,
+      "null_sentence_fallback": true,
+      "nested_vocab_preserved": true,
+      "vocab_click_does_not_seek": true,
+      "rate_change": true,
+      "text_preserved": true,
+      "actual_whisper_run": false,
+      "actual_audio_listened": false
+    },
+    "PLAYBOOK_FULLSCREEN.json": {
+      "status": "PASS",
+      "real_bundled_module": true,
+      "enter_exit": true,
+      "browser_exit_state": true,
+      "split_state_preserved": true,
+      "default_layout_button_visible": true,
+      "denied_fallback": true,
+      "unsupported_fallback": true,
+      "physical_device_tested": false,
+      "actual_audio_listened": false
+    },
+    "PLAYBOOK_READER_FEATURES.json": {
+      "status": "PASS",
+      "fresh_generated_volumes": 3,
+      "vocab_slide_close_escape": true,
+      "context_meaning": true,
+      "progress": true,
+      "paragraph_position_resume": true,
+      "character_page_and_links": true,
+      "actual_book_assets_included": false
+    },
+    "PLAYBOOK_PIPELINE.json": {
+      "status": "PASS",
+      "fresh_unpacked_project": "[new isolated workspace]",
+      "initial_reader_html": "PASS",
+      "source_sentence_preservation": "PASS",
+      "fixture_chapters": [
+        1,
+        11,
+        21
+      ],
+      "fixture_segments": 5,
+      "real_whisper_executed": true,
+      "fixture_audio": "synthetic sine wave, no speech",
+      "claims_not_covered": [
+        "human-annotated speech timing accuracy",
+        "human listening",
+        "physical phone lock playback",
+        "full book processing"
+      ],
+      "offline_hashes": "PASS"
+    },
+    "PLAYBOOK_CANVAS_ZIP.json": {
+      "source": "installed skill, supplied public-site snapshot, fresh workspace",
+      "actual_canvas_generation_tested": false,
+      "actual_audio_listened": false,
+      "public_copy_browser": {
+        "status": "PASS",
+        "chapters": 1,
+        "render_bytes_exact": true,
+        "clipboard_content_exact_after_os_newline_normalization": true,
+        "http_404_rejected": true,
+        "hash_mismatch_rejected": true,
+        "rapid_selection_tested": false,
+        "clipboard_denied_fallback": true,
+        "actual_canvas_generation_tested": false,
+        "actual_audio_listened": false
+      },
+      "public_html_exact_rerender": true,
+      "public_chapters": 1,
+      "fresh_generated_copy_browser": {
+        "status": "PASS",
+        "chapters": 2,
+        "render_bytes_exact": true,
+        "clipboard_content_exact_after_os_newline_normalization": true,
+        "http_404_rejected": true,
+        "hash_mismatch_rejected": true,
+        "rapid_selection_tested": true,
+        "clipboard_denied_fallback": true,
+        "actual_canvas_generation_tested": false,
+        "actual_audio_listened": false
+      },
+      "fresh_workspace_2_chapters_6_segments": true,
+      "zip_smoke": [
+        {
+          "scenario": "retry_then_complete",
+          "status": "PASS",
+          "api_attempts": {
+            "0": 1,
+            "1": 2,
+            "2": 1
+          },
+          "mp3_files": 3,
+          "actual_browser_pcm_wav_dsp_mp3_zip": true,
+          "download_event_received": true,
+          "button_reenabled": true,
+          "all_design_fields_in_request": true
+        },
+        {
+          "scenario": "permanent_failure_partial",
+          "status": "PASS",
+          "api_attempts": {
+            "0": 1,
+            "1": 3,
+            "2": 1
+          },
+          "mp3_files": 2,
+          "actual_browser_pcm_wav_dsp_mp3_zip": true,
+          "download_event_received": true,
+          "button_reenabled": true,
+          "all_design_fields_in_request": true
+        }
+      ],
+      "status": "PASS"
+    }
+  }
+}

@@ -31,7 +31,8 @@ with tempfile.TemporaryDirectory() as temp:
     except ValueError:pass
     else:raise AssertionError('Non-Canvas execution accepted')
     source=Path(temp)/'source.txt';raw='첫 문단.\n\n둘째 문단.\n줄바꿈.\n';source.write_text(raw,encoding='utf-8')
-    subprocess.run(['python',str(ROOT/'scripts/build.py'),str(source),'--out',str(Path(temp)/'plain')],check=True)
-    plain=json.loads((Path(temp)/'plain/BOOK_C01_V01_SCRIPT.json').read_text(encoding='utf-8'))
-    assert ''.join(s['text'] for s in plain['scenes'][0]['segments'])==raw
-print('PASS: two-chapter generalization, script escaping, text preservation, missing cast refusal, TXT roundtrip')
+    # Plain text lacks reviewed attribution, sentence metadata and acting design.
+    # It must not bypass the current fail-closed publication contract.
+    rejected=subprocess.run(['python',str(ROOT/'scripts/build.py'),str(source),'--out',str(Path(temp)/'plain')],capture_output=True)
+    assert rejected.returncode!=0
+print('PASS: two-chapter generalization, script escaping, text preservation, missing cast refusal, unreviewed TXT rejection')

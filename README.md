@@ -2,6 +2,8 @@
 
 원문 → 읽기 HTML → Gemini Canvas TTS HTML → 개별 MP3 → Whisper 시간 연결 → 가로·오프라인 읽기 사이트 제작 자료와 실행 소스입니다.
 
+[최종 제작 매뉴얼 웹페이지](https://kingspledu.github.io/audiobook-reader-skill/)에서 전체 절차, AI용 Markdown·JSON 색인, 템플릿·실행 소스 ZIP을 제공합니다. [최종 매뉴얼 원문](references/PRODUCTION_PLAYBOOK_KO.md)은 신규 제작과 기존 사이트에 ZIP만 추가하는 경로를 구분합니다.
+
 Codex에서 이 저장소를 스킬 폴더 `audiobook-reader`로 설치하고 `$audiobook-reader`로 호출합니다. 스킬 폴더에는 책 파일을 생성하지 않습니다.
 
 ```shell

@@ -5,7 +5,7 @@ description: 원문에서 Gemini Canvas용 드라마 TTS HTML을 제작하고 �
 
 # 오디오북 읽기 사이트 제작
 
-먼저 [제작 시작과 입출력 연결](references/START_HERE.md)을 읽는다. **기본 읽기 HTML을 먼저 만들고 문단·문장 ID를 검증한 뒤 오디오를 연결**한다. 기존 읽기 페이지는 새로 덮어쓰지 않는다.
+먼저 [최종 제작·증분 ZIP 통합 매뉴얼](references/PRODUCTION_PLAYBOOK_KO.md)을 읽고 [제작 시작과 입출력 연결](references/START_HERE.md)을 확인한다. **기본 읽기 HTML을 먼저 만들고 문단·문장 ID를 검증한 뒤 오디오를 연결**한다. 기존 읽기 페이지는 새로 덮어쓰지 않는다. 매뉴얼은 https://kingspledu.github.io/audiobook-reader-skill/ 에서 전문·AI 색인·재현 소스 ZIP으로 제공한다.
 
 ## 실행 경로
 
@@ -38,7 +38,7 @@ Whisper 노래방식 재생은 [타이밍→단어→문장 연결 규약](refer
 
 ## 현재 프로필 제한
 
-읽기 파이프라인은 영어 토큰과 1~29장·3권을 기준으로 한다. 다른 언어·권수는 문서의 고정값을 모두 수정하고 시험한다. TTS 생성기가 한국어를 지원해도 읽기 도구의 한국어 정렬까지 검증된 것은 아니다. `--real-speech` 스모크는 과거 책의 로컬 fixture를 요구하므로 공개 기본 시험에는 사용하지 않는다.
+기본 읽기 생성기·전체 파이프라인은 영어 토큰과 1~29장·3권을 기준으로 한다. 이미 존재하는 읽기 사이트의 30장 이후는 매뉴얼의 `scripts/incremental_audio.py`로 장·권을 명시해 추가한다(현재 1~99장). 기존 catalog와 본문을 보존하고 빈 staging에서 작업한다. 다른 언어·권수는 문서의 고정값을 모두 수정하고 시험한다. TTS 생성기가 한국어를 지원해도 읽기 도구의 한국어 정렬까지 검증된 것은 아니다. `--real-speech` 스모크는 과거 책의 로컬 fixture를 요구하므로 공개 기본 시험에는 사용하지 않는다.
 
 `python scripts/validate_package.py`로 포함 파일과 해시를 검사한다. 작업공간에서 `python production/smoke_template.py` 및 브라우저 시험을 수행한다. Canvas 생성·사람 청취·휴대폰 잠금 재생을 자동 시험 통과로 대체하지 않는다.
 

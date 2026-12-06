@@ -1,0 +1,4 @@
+﻿chapter,order,scene_id,segment_id,speaker,kind,cast_id,filename,voice,model,cast_revision,text_sha256,text
+1,0,C01_P001,C01_0000,Narrator,narration,narrator,MYBOOK_C01_V01_0000_C01_P001_NARRATOR.wav,Charon,gemini-2.5-flash-preview-tts,V01,55698d5d6fb75bb62dcc6bb4b0b0cb1b62d6529d11e4e1d070b013f764eaa009,I stop by the window.
+1,1,C01_P001,C01_0001,Friend,dialogue,friend,MYBOOK_C01_V01_0001_C01_P001_FRIEND.wav,Kore,gemini-2.5-flash-preview-tts,V01,2b98d914f9c7ca3b729e6bdaa862617a6ed77311b1a253c5400ed9a355e96ee8,The street is quiet.
+1,2,C01_P002,C01_0002,Narrator,monologue,narrator,MYBOOK_C01_V01_0002_C01_P002_NARRATOR.wav,Charon,gemini-2.5-flash-preview-tts,V01,4b9cb778a2f6d2e24d0923d216bb4739a61b4aee1f0b6356b6a4c2c3de73ba73,I will wait here.

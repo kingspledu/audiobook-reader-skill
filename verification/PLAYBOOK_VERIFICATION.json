@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "actual_canvas_generation": false,
+  "actual_listening": false,
+  "physical_devices": false,
+  "fixture_audio": "synthetic sine wave; not speech",
+  "checks": {
+    "source_bundle_crc_and_every_file_sha": 112,
+    "manual_markdown_exact_source": true,
+    "generated_page_links_and_anchors": "PASS",
+    "unpacked_bundle_own_content_manifest": "PASS",
+    "fresh_unpacked_tts_generation_and_canonical_rerender": "PASS",
+    "tts_rejects_unreviewed_or_incomplete_sentence": "PASS",
+    "zip_rejects_partial_hash_mismatch_text_mismatch_path_escape_duplicate_order": "PASS",
+    "incremental_mp3_decode_normalization_fixed_gain_and_hash_paths": "PASS",
+    "original_reader_and_prior_catalog_preserved": "PASS",
+    "same_paragraph_cut_and_different_paragraph_pause": "PASS",
+    "offline_existing_entries_and_all_new_hashes": "PASS",
+    "alignment_for_this_fixture": "explicit null timing for synthetic tones; no invented word times",
+    "browser_desktop_mobile_toc_clipboard_no_horizontal_overflow": "PASS"
+  }
+}

@@ -59,7 +59,7 @@
   if(Date.now()-saveAt>1500){saveAt=Date.now();try{localStorage.setItem(storage,JSON.stringify({chapter:track.chapter,index,time:t,rate:audio.playbackRate}))}catch{}}
  }
  function tick(){mark();if(!audio.paused)frame=requestAnimationFrame(tick)}
- function state(){playing=!audio.paused;play.textContent=playing?'❚❚ 일시정지':'▶ 듣기';play.setAttribute('aria-label',playing?'오디오북 일시정지':'오디오북 재생');if('mediaSession'in navigator){navigator.mediaSession.playbackState=playing?'playing':'paused';if(track)navigator.mediaSession.metadata=new MediaMetadata({title:`When You Trap a Tiger · Chapter ${track.chapter}`,artist:'Dramatic audiobook',artwork:[{src:new URL('assets/app-icon-512.png',location.href).href,sizes:'512x512',type:'image/png'}]})}}
+ function state(){playing=!audio.paused;play.textContent=playing?'❚❚ 일시정지':'▶ 듣기';play.setAttribute('aria-label',playing?'오디오북 일시정지':'오디오북 재생');if('mediaSession'in navigator){navigator.mediaSession.playbackState=playing?'playing':'paused';if(track)navigator.mediaSession.metadata=new MediaMetadata({title:`${document.title} · Chapter ${track.chapter}`,artist:'Dramatic audiobook',artwork:[{src:new URL('assets/app-icon-512.png',location.href).href,sizes:'512x512',type:'image/png'}]})}}
  async function load(i,autoplay,time=0){
   if(!track)return;const token=++generation;audio.pause();cancelAnimationFrame(frame);clear();index=Math.max(0,Math.min(track.segments.length-1,i));retries=0;
   const seg=track.segments[index];audio.playbackRate=Number(rate.value);audio.currentTime=seg.offset+Math.min(time,Math.max(0,seg.duration-.01));

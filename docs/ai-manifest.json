@@ -1,0 +1,779 @@
+{
+  "schema": "audiobook-playbook-1",
+  "date": "2026-12-06",
+  "canonical_url": "https://kingspledu.github.io/audiobook-reader-skill/",
+  "start_here": "llms.txt",
+  "manual": "manual.md",
+  "verification": "verification.json",
+  "scope": {
+    "language": "English alignment profile; TTS can use input language",
+    "fresh_reader": "chapters 1..29, 3 volumes",
+    "incremental": "explicit existing HTML chapters 1..99"
+  },
+  "source_archive": {
+    "url": "reproduction-source.zip",
+    "bytes": 408222,
+    "sha256": "8cbab7ed2b3e61c3b91e83a23100d15da149571b9f02de7251dc8b238716c34a"
+  },
+  "manual_sha256": "21c03bac0ae46afa9af8ae9f929912018b8cc52e6b4741150f15c65c0fe4d021",
+  "documents": [
+    {
+      "source": "assets/gemini-canvas-tts/references/input-and-index.md",
+      "url": "reference/assets-gemini-canvas-tts-references-input-and-index.html"
+    },
+    {
+      "source": "assets/gemini-canvas-tts/references/model-and-voices.md",
+      "url": "reference/assets-gemini-canvas-tts-references-model-and-voices.html"
+    },
+    {
+      "source": "assets/gemini-canvas-tts/references/provenance.md",
+      "url": "reference/assets-gemini-canvas-tts-references-provenance.html"
+    },
+    {
+      "source": "assets/gemini-canvas-tts/references/runtime-and-download.md",
+      "url": "reference/assets-gemini-canvas-tts-references-runtime-and-download.html"
+    },
+    {
+      "source": "assets/gemini-canvas-tts/references/workflow.md",
+      "url": "reference/assets-gemini-canvas-tts-references-workflow.html"
+    },
+    {
+      "source": "assets/gemini-canvas-tts/SKILL.md",
+      "url": "reference/assets-gemini-canvas-tts-SKILL.html"
+    },
+    {
+      "source": "assets/reader-pipeline/docs/AUDIOBOOK_READER_TEMPLATE_KO.md",
+      "url": "reference/assets-reader-pipeline-docs-AUDIOBOOK_READER_TEMPLATE_KO.html"
+    },
+    {
+      "source": "README.md",
+      "url": "reference/README.html"
+    },
+    {
+      "source": "references/AUDIOBOOK_READER_TEMPLATE_KO.md",
+      "url": "reference/references-AUDIOBOOK_READER_TEMPLATE_KO.html"
+    },
+    {
+      "source": "references/IMPROVEMENT_EXECUTION_REPORT_KO.md",
+      "url": "reference/references-IMPROVEMENT_EXECUTION_REPORT_KO.html"
+    },
+    {
+      "source": "references/karaoke-viewport-follow.md",
+      "url": "reference/references-karaoke-viewport-follow.html"
+    },
+    {
+      "source": "references/LANDSCAPE_INTEGRATION.md",
+      "url": "reference/references-LANDSCAPE_INTEGRATION.html"
+    },
+    {
+      "source": "references/PARAGRAPH_JUMP_CUTS.md",
+      "url": "reference/references-PARAGRAPH_JUMP_CUTS.html"
+    },
+    {
+      "source": "references/PRODUCTION_PLAYBOOK_KO.md",
+      "url": "reference/references-PRODUCTION_PLAYBOOK_KO.html"
+    },
+    {
+      "source": "references/READER_FEATURE_PARITY.md",
+      "url": "reference/references-READER_FEATURE_PARITY.html"
+    },
+    {
+      "source": "references/READER_RESOURCES.md",
+      "url": "reference/references-READER_RESOURCES.html"
+    },
+    {
+      "source": "references/REPRODUCIBILITY_REPORT_KO.md",
+      "url": "reference/references-REPRODUCIBILITY_REPORT_KO.html"
+    },
+    {
+      "source": "references/START_HERE.md",
+      "url": "reference/references-START_HERE.html"
+    },
+    {
+      "source": "references/TTS_CODE_COPY_SITE.md",
+      "url": "reference/references-TTS_CODE_COPY_SITE.html"
+    },
+    {
+      "source": "references/WHISPER_KARAOKE.md",
+      "url": "reference/references-WHISPER_KARAOKE.html"
+    },
+    {
+      "source": "SKILL.md",
+      "url": "reference/SKILL.html"
+    }
+  ],
+  "files": [
+    {
+      "path": ".gitattributes",
+      "url": "sources/.gitattributes",
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "path": ".gitignore",
+      "url": "sources/.gitignore",
+      "bytes": 46,
+      "sha256": "fb518867d6898851e88658b5e5d516a4c70ac718057140b4fc98ffb744929730"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "url": "sources/agents/openai.yaml",
+      "bytes": 294,
+      "sha256": "6cd302526b11f853a27bae378a0d5db1a1fd2c5fae36d561df4b42763666d4fd"
+    },
+    {
+      "path": "assets/audiobook-template-source.zip",
+      "url": "sources/assets/audiobook-template-source.zip",
+      "bytes": 93230,
+      "sha256": "faaa9732e136c6d7fc19571d80e95ecd65167d32b3ceb91891edf02ccafafcd7"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/agents/openai.yaml",
+      "url": "sources/assets/gemini-canvas-tts/agents/openai.yaml",
+      "bytes": 272,
+      "sha256": "318001f67c3733ff8a9127faeaaf0f5341b35aabece35307cef391fb57eabed2"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/assets/canvas-template.html",
+      "url": "sources/assets/gemini-canvas-tts/assets/canvas-template.html",
+      "bytes": 67901,
+      "sha256": "725e44beff1c64aa74f4831c1bf8a743c19dc688e0185dd5af254e6e2c859e04"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/assets/code-copy-template.html",
+      "url": "sources/assets/gemini-canvas-tts/assets/code-copy-template.html",
+      "bytes": 5145,
+      "sha256": "37b3fb221164a843fe0aa85143f57f60570aedc19764e79cd820cecfb6ab1f3a"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/assets/demo/code-copy/.gitattributes",
+      "url": "sources/assets/gemini-canvas-tts/assets/demo/code-copy/.gitattributes",
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/assets/demo/code-copy/chapters/MYBOOK_C01_V01_GEMINI_CANVAS_TTS.html",
+      "url": "sources/assets/gemini-canvas-tts/assets/demo/code-copy/chapters/MYBOOK_C01_V01_GEMINI_CANVAS_TTS.html",
+      "bytes": 74301,
+      "sha256": "59be0b8f738f7e145c7c59b90ed569e358c397c1a2a8c48619382386e5b6bed7"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/assets/demo/code-copy/index.html",
+      "url": "sources/assets/gemini-canvas-tts/assets/demo/code-copy/index.html",
+      "bytes": 5195,
+      "sha256": "32cbc42932c51e0ead2ddd9d4ec801bd216b53836d56fef10f7c38338062349a"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/assets/demo/code-copy/manifest.json",
+      "url": "sources/assets/gemini-canvas-tts/assets/demo/code-copy/manifest.json",
+      "bytes": 486,
+      "sha256": "ea86cdca0443e9f2d243299360b85df1344c8f9ee256641cd97652e5c6a2eb47"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/assets/demo/MYBOOK_AUDIO_INDEX_V01.csv",
+      "url": "sources/assets/gemini-canvas-tts/assets/demo/MYBOOK_AUDIO_INDEX_V01.csv",
+      "bytes": 757,
+      "sha256": "5155b6551fa7bf186d28e2cb60c932e2ad1b3f932710f5a5273f1e3cc6d5c942"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/assets/demo/MYBOOK_AUDIO_INDEX_V01.json",
+      "url": "sources/assets/gemini-canvas-tts/assets/demo/MYBOOK_AUDIO_INDEX_V01.json",
+      "bytes": 1657,
+      "sha256": "a9d635765009e47a905a24fc213bdc431fb39675081e1001a9a3593f95a2cb74"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/assets/demo/MYBOOK_C01_V01_GEMINI_CANVAS_TTS.html",
+      "url": "sources/assets/gemini-canvas-tts/assets/demo/MYBOOK_C01_V01_GEMINI_CANVAS_TTS.html",
+      "bytes": 74301,
+      "sha256": "59be0b8f738f7e145c7c59b90ed569e358c397c1a2a8c48619382386e5b6bed7"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/assets/demo/MYBOOK_C01_V01_SCRIPT.json",
+      "url": "sources/assets/gemini-canvas-tts/assets/demo/MYBOOK_C01_V01_SCRIPT.json",
+      "bytes": 9374,
+      "sha256": "02ae5b53428b31fb2c285085d6c2bb54208f873d4f06f32fb1b980527399fc6f"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/assets/example-book.json",
+      "url": "sources/assets/gemini-canvas-tts/assets/example-book.json",
+      "bytes": 4912,
+      "sha256": "cc8f36670ee45f156659292df7ec1ea16b876552dfa839a0f1efb1aa65d1800a"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/references/input-and-index.md",
+      "url": "sources/assets/gemini-canvas-tts/references/input-and-index.md",
+      "bytes": 4756,
+      "sha256": "582226e955fbb448a1d7d6590f7aa339fde5a8f4931b145780e834f715e61cd1"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/references/model-and-voices.md",
+      "url": "sources/assets/gemini-canvas-tts/references/model-and-voices.md",
+      "bytes": 9216,
+      "sha256": "9546f62e8e444fae4d6a4772a3d4223f9c8bf874a950c54b07c5f00b9c32d15f"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/references/provenance.md",
+      "url": "sources/assets/gemini-canvas-tts/references/provenance.md",
+      "bytes": 2003,
+      "sha256": "99e73ca29518d34282b67c65a5b6918abb63e0c9d1f0b6f7193a73837c297439"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/references/runtime-and-download.md",
+      "url": "sources/assets/gemini-canvas-tts/references/runtime-and-download.md",
+      "bytes": 4474,
+      "sha256": "f41f31dd904291f800eb942fe6c2b8592d574cbd0f16b139b85bc68b1a09919b"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/references/workflow.md",
+      "url": "sources/assets/gemini-canvas-tts/references/workflow.md",
+      "bytes": 5535,
+      "sha256": "a54f0d7cfa95444e2dfb5055817037136ddb1245696c3ef99d3fa9a6dfe115ac"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/scripts/build.py",
+      "url": "sources/assets/gemini-canvas-tts/scripts/build.py",
+      "bytes": 7803,
+      "sha256": "d7ed6dbec1dc0a09724d8ae6cb69e54a015402e4843825a9db5fc3c26b8487fb"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/scripts/copy_site.py",
+      "url": "sources/assets/gemini-canvas-tts/scripts/copy_site.py",
+      "bytes": 3633,
+      "sha256": "bd504f3914b920cb8cd306280a176704f16d788c026eaa26162f21c370b06c54"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/scripts/prepare_template.py",
+      "url": "sources/assets/gemini-canvas-tts/scripts/prepare_template.py",
+      "bytes": 2787,
+      "sha256": "b9a89d301d86388d15384337e64faf709e7d5e6359cf230ab1288600bb88b35a"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/scripts/self_test.py",
+      "url": "sources/assets/gemini-canvas-tts/scripts/self_test.py",
+      "bytes": 2121,
+      "sha256": "5e6eb42ee38e31897372a11cddaa20502fa311112a03966c1d740b46983f9ef6"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/scripts/sentence_contract.py",
+      "url": "sources/assets/gemini-canvas-tts/scripts/sentence_contract.py",
+      "bytes": 1790,
+      "sha256": "61b690c51e64b0fecbba568b5691781105c1c3bd51a19b9dbcc6c59c77265e38"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/scripts/test_sentence_contract.py",
+      "url": "sources/assets/gemini-canvas-tts/scripts/test_sentence_contract.py",
+      "bytes": 1639,
+      "sha256": "e111b98960f9a2af6bbfed25a60dade32477d6591a9605d6a655ddd7f164f5de"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/scripts/verify.cjs",
+      "url": "sources/assets/gemini-canvas-tts/scripts/verify.cjs",
+      "bytes": 5630,
+      "sha256": "419256b54bcada3528e15c2c5625672f2b1df5347f20ecc6730a8106e5951664"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/scripts/verify_copy_site.py",
+      "url": "sources/assets/gemini-canvas-tts/scripts/verify_copy_site.py",
+      "bytes": 5569,
+      "sha256": "3094bfce9c79033680b252433d4c689859bda381bca394e66071e72f5fddd09f"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/scripts/verify_site_episodes.cjs",
+      "url": "sources/assets/gemini-canvas-tts/scripts/verify_site_episodes.cjs",
+      "bytes": 1591,
+      "sha256": "27af3d6b92bbaffa85c251800d7a3fb1df5ca01a4a12c623e696c405a0e441cb"
+    },
+    {
+      "path": "assets/gemini-canvas-tts/SKILL.md",
+      "url": "sources/assets/gemini-canvas-tts/SKILL.md",
+      "bytes": 7959,
+      "sha256": "3f1f4dd4b1802dbeb0cbc9823c5ba2f23498c08bc3262aa406fc6efaab416da8"
+    },
+    {
+      "path": "assets/reader-pipeline/docs/AUDIOBOOK_READER_TEMPLATE_KO.md",
+      "url": "sources/assets/reader-pipeline/docs/AUDIOBOOK_READER_TEMPLATE_KO.md",
+      "bytes": 46130,
+      "sha256": "1e5104a818cc3915f4af3ce1d60bcca9257239690933142f3b1671736e659d36"
+    },
+    {
+      "path": "assets/reader-pipeline/docs/requirements-audiobook-full-lock.txt",
+      "url": "sources/assets/reader-pipeline/docs/requirements-audiobook-full-lock.txt",
+      "bytes": 509,
+      "sha256": "47aa79a7f623bac9dea48e1f62ff27fc46048a6086058468c427ba902c5a1378"
+    },
+    {
+      "path": "assets/reader-pipeline/docs/requirements-audiobook-lock.txt",
+      "url": "sources/assets/reader-pipeline/docs/requirements-audiobook-lock.txt",
+      "bytes": 161,
+      "sha256": "5fef9828474e9af641f5d3b94932493af5b0e20ab66af5a63b9200551aaa3652"
+    },
+    {
+      "path": "assets/reader-pipeline/production/add_test_fullscreen.py",
+      "url": "sources/assets/reader-pipeline/production/add_test_fullscreen.py",
+      "bytes": 2675,
+      "sha256": "a88eb7040288cd4919dbf592eba44026baa490f66fe0e3fd1b5a95a5f1ef4a18"
+    },
+    {
+      "path": "assets/reader-pipeline/production/audiobook.css",
+      "url": "sources/assets/reader-pipeline/production/audiobook.css",
+      "bytes": 2296,
+      "sha256": "6a99a5a4c3990eea25115fbfd3edefd98fd15661d595e7ab08c6ebb1454a2366"
+    },
+    {
+      "path": "assets/reader-pipeline/production/audiobook.js",
+      "url": "sources/assets/reader-pipeline/production/audiobook.js",
+      "bytes": 13776,
+      "sha256": "08cad49a87dbdf5b71caf29ae2c456f2bc6cd382bcc70221193189ddcdbd9fd4"
+    },
+    {
+      "path": "assets/reader-pipeline/production/bootstrap_speaker_levels.py",
+      "url": "sources/assets/reader-pipeline/production/bootstrap_speaker_levels.py",
+      "bytes": 982,
+      "sha256": "3ba31f4d30cf14a5eb831e02e147ec392d81d1abf416f9073f8a2b95252e280f"
+    },
+    {
+      "path": "assets/reader-pipeline/production/build_character_sheets.py",
+      "url": "sources/assets/reader-pipeline/production/build_character_sheets.py",
+      "bytes": 1957,
+      "sha256": "4c78d40eabd299042fb9755b8e14affe16d1bd4e936debb81dc8ca6f71942f93"
+    },
+    {
+      "path": "assets/reader-pipeline/production/build_landscape_test.py",
+      "url": "sources/assets/reader-pipeline/production/build_landscape_test.py",
+      "bytes": 1364,
+      "sha256": "fa487f97a5f7e78f2a4a9aa55f2611a7a39d25030f166f8bb0537020db7416f5"
+    },
+    {
+      "path": "assets/reader-pipeline/production/build_reading_html.py",
+      "url": "sources/assets/reader-pipeline/production/build_reading_html.py",
+      "bytes": 5714,
+      "sha256": "e77ab7d4aa73205468b4892c8c5c4b090c3e68af0d97b47c525b4d2ff4fb9f7d"
+    },
+    {
+      "path": "assets/reader-pipeline/production/cache_guard.py",
+      "url": "sources/assets/reader-pipeline/production/cache_guard.py",
+      "bytes": 4247,
+      "sha256": "c8d38c7690a5b33d9dc0187bdbbf8565e0c271a9cf7ba294170f2bf0759fa3d5"
+    },
+    {
+      "path": "assets/reader-pipeline/production/clip-player.js",
+      "url": "sources/assets/reader-pipeline/production/clip-player.js",
+      "bytes": 5460,
+      "sha256": "c872373704a10c16105930a53560b0a77dc0f4d9f2a3585eca3167be73a7d1ab"
+    },
+    {
+      "path": "assets/reader-pipeline/production/install_landscape_reader.py",
+      "url": "sources/assets/reader-pipeline/production/install_landscape_reader.py",
+      "bytes": 3964,
+      "sha256": "1664df9ee67347a7f77d37dd11d4f56f9f8e4ec7efa6003d98da85c56a3fddac"
+    },
+    {
+      "path": "assets/reader-pipeline/production/install_offline_v2.py",
+      "url": "sources/assets/reader-pipeline/production/install_offline_v2.py",
+      "bytes": 3645,
+      "sha256": "6b8a316697b3a867d4244ae25a15108d01c96626e35b94cdc85a437204d345be"
+    },
+    {
+      "path": "assets/reader-pipeline/production/landscape-reader.css",
+      "url": "sources/assets/reader-pipeline/production/landscape-reader.css",
+      "bytes": 5479,
+      "sha256": "b85a33968f3f963b5827c6a56d7dcc984cb2d7db687befcad9c7d58d42a89d7d"
+    },
+    {
+      "path": "assets/reader-pipeline/production/landscape-reader.js",
+      "url": "sources/assets/reader-pipeline/production/landscape-reader.js",
+      "bytes": 9599,
+      "sha256": "3c1a28f0fdb221b39ed5973aefae52f83b4684e16fa082214f15b9d7e946d36d"
+    },
+    {
+      "path": "assets/reader-pipeline/production/landscape-test/index.html",
+      "url": "sources/assets/reader-pipeline/production/landscape-test/index.html",
+      "bytes": 2691,
+      "sha256": "e93877ab8fbaced61f15498d9ff613be377e50a7dc350092f5ba4afeda677077"
+    },
+    {
+      "path": "assets/reader-pipeline/production/landscape-test/manifest.webmanifest",
+      "url": "sources/assets/reader-pipeline/production/landscape-test/manifest.webmanifest",
+      "bytes": 554,
+      "sha256": "3cf6ddbc1a6c768ab0b4e715d97b398540ee2cfdcb5b84aad4ffeff4657d486d"
+    },
+    {
+      "path": "assets/reader-pipeline/production/landscape-test/test.css",
+      "url": "sources/assets/reader-pipeline/production/landscape-test/test.css",
+      "bytes": 4483,
+      "sha256": "a2c9edfba5f5ea0bceb5a85f07bdbb72da725159965ed6a4b3221f5b7a8b4ac2"
+    },
+    {
+      "path": "assets/reader-pipeline/production/landscape-test/test.js",
+      "url": "sources/assets/reader-pipeline/production/landscape-test/test.js",
+      "bytes": 7849,
+      "sha256": "8e0bdfa3f3feb3dd9a644c00df855dc8d0d8110f227cf467a29a9357a0244130"
+    },
+    {
+      "path": "assets/reader-pipeline/production/lock_dependencies.py",
+      "url": "sources/assets/reader-pipeline/production/lock_dependencies.py",
+      "bytes": 1094,
+      "sha256": "b699cc02e798c3dd70abc18b249358d147d367be86021ae2e01460508f7e8017"
+    },
+    {
+      "path": "assets/reader-pipeline/production/measure_new_clips.py",
+      "url": "sources/assets/reader-pipeline/production/measure_new_clips.py",
+      "bytes": 726,
+      "sha256": "11119119470eb0d6c0724fc2b0cd18cf8305422529e11a7a3f82ee0cc50750f0"
+    },
+    {
+      "path": "assets/reader-pipeline/production/media-player.js",
+      "url": "sources/assets/reader-pipeline/production/media-player.js",
+      "bytes": 2897,
+      "sha256": "3bcc6477e0138910a42fdbae5e696b3b7c93b4aad1b9690b97d6a0cb6c5d415b"
+    },
+    {
+      "path": "assets/reader-pipeline/production/normalize_clips.py",
+      "url": "sources/assets/reader-pipeline/production/normalize_clips.py",
+      "bytes": 2678,
+      "sha256": "89b3789980146456cc002102896a455824d957dba1cd58d3159b219e7b065ca3"
+    },
+    {
+      "path": "assets/reader-pipeline/production/offline-v2.js",
+      "url": "sources/assets/reader-pipeline/production/offline-v2.js",
+      "bytes": 8241,
+      "sha256": "4995da1e39e4d54b8e71571cdac92848f1bc5833343c765bb11e091136749554"
+    },
+    {
+      "path": "assets/reader-pipeline/production/paragraph_cuts.py",
+      "url": "sources/assets/reader-pipeline/production/paragraph_cuts.py",
+      "bytes": 849,
+      "sha256": "c5630cfaf5dc84a171e8faa69514c67f993e15dc3b5932e4e78316dca57e4b76"
+    },
+    {
+      "path": "assets/reader-pipeline/production/prepare_audio_release.py",
+      "url": "sources/assets/reader-pipeline/production/prepare_audio_release.py",
+      "bytes": 1350,
+      "sha256": "7623110f06484e49b5698ac8ac99bec6cde17ba75d0005362656752b110c2c91"
+    },
+    {
+      "path": "assets/reader-pipeline/production/prepare_audiobook.py",
+      "url": "sources/assets/reader-pipeline/production/prepare_audiobook.py",
+      "bytes": 2631,
+      "sha256": "3195183a73f5720d188ffc3a839d676a23d23a8877fbf84b04d6d251a41ca749"
+    },
+    {
+      "path": "assets/reader-pipeline/production/publish_audiobook.py",
+      "url": "sources/assets/reader-pipeline/production/publish_audiobook.py",
+      "bytes": 5441,
+      "sha256": "05680046a6fa23725c8eba7114ea26e9e345efd53efcb19aaff93c11ff35134b"
+    },
+    {
+      "path": "assets/reader-pipeline/production/reader-template/app.js",
+      "url": "sources/assets/reader-pipeline/production/reader-template/app.js",
+      "bytes": 4480,
+      "sha256": "a2b8dbd7126c3aece065885db454a35631028ad12cc53f2aa7a2e811e314c6eb"
+    },
+    {
+      "path": "assets/reader-pipeline/production/reader-template/book.sample.json",
+      "url": "sources/assets/reader-pipeline/production/reader-template/book.sample.json",
+      "bytes": 559,
+      "sha256": "29c80d06a44bd4e5897f700abaac5836ab2354f9654fdea39b239dce15d9f1a6"
+    },
+    {
+      "path": "assets/reader-pipeline/production/reader-template/index.html",
+      "url": "sources/assets/reader-pipeline/production/reader-template/index.html",
+      "bytes": 1570,
+      "sha256": "c1d596c8e5f8e31716c5acb198e3236d18e60800845aba213bee167b5cd704c9"
+    },
+    {
+      "path": "assets/reader-pipeline/production/reader-template/pwa.js",
+      "url": "sources/assets/reader-pipeline/production/reader-template/pwa.js",
+      "bytes": 1134,
+      "sha256": "33e077bd5525328c7f5c6712fdea877d265b0965195421fe800aec299af56050"
+    },
+    {
+      "path": "assets/reader-pipeline/production/reader-template/style.css",
+      "url": "sources/assets/reader-pipeline/production/reader-template/style.css",
+      "bytes": 2497,
+      "sha256": "07d33f48ad49697bf5576765aa0eec1f7796a493079ffcdc4d03fcd4ada4bda0"
+    },
+    {
+      "path": "assets/reader-pipeline/production/render_audiobook.py",
+      "url": "sources/assets/reader-pipeline/production/render_audiobook.py",
+      "bytes": 5642,
+      "sha256": "b1a023f456c69a9785392e4df552433ddbad7522104679e9d36f2aa6aa99906f"
+    },
+    {
+      "path": "assets/reader-pipeline/production/run_pipeline.py",
+      "url": "sources/assets/reader-pipeline/production/run_pipeline.py",
+      "bytes": 1940,
+      "sha256": "b91fad996937b7c007cf60ca94ee85cb166d6435b0579e05d219a6cf166cecb5"
+    },
+    {
+      "path": "assets/reader-pipeline/production/smoke_template.py",
+      "url": "sources/assets/reader-pipeline/production/smoke_template.py",
+      "bytes": 6390,
+      "sha256": "7870cd62b1ae5002282a9ee1a7908c9bbb066c697a4563a8e6fecf28f951ffe8"
+    },
+    {
+      "path": "assets/reader-pipeline/production/validate_audio_assets.py",
+      "url": "sources/assets/reader-pipeline/production/validate_audio_assets.py",
+      "bytes": 2083,
+      "sha256": "f4f0ebe34917db07f5aa581b6af39531fe1a980e256ace5e627b88372a1bbb1c"
+    },
+    {
+      "path": "assets/reader-pipeline/production/validate_reader_audio.py",
+      "url": "sources/assets/reader-pipeline/production/validate_reader_audio.py",
+      "bytes": 2432,
+      "sha256": "a2a67246709a710e42e2cd0c1c4209d055cd041c0cfd0822e6c7f48d15a031bc"
+    },
+    {
+      "path": "assets/reader-pipeline/production/verify_audiobook.cjs",
+      "url": "sources/assets/reader-pipeline/production/verify_audiobook.cjs",
+      "bytes": 4460,
+      "sha256": "bfce162c5a13fb5033fcc6f48c1bc1c7fb4de2146c2b6e6b526c6fbdc653d3b8"
+    },
+    {
+      "path": "assets/reader-pipeline/production/verify_cache_pipeline.py",
+      "url": "sources/assets/reader-pipeline/production/verify_cache_pipeline.py",
+      "bytes": 3474,
+      "sha256": "0e0848346bd8a56b926dc2d237e98c0acf588356e287a7d314e97525107e8758"
+    },
+    {
+      "path": "assets/reader-pipeline/production/verify_fullscreen.cjs",
+      "url": "sources/assets/reader-pipeline/production/verify_fullscreen.cjs",
+      "bytes": 941,
+      "sha256": "97842456cc94a02fdb836dcf9f9652d6afcaa45786a1648e8153b863b8758031"
+    },
+    {
+      "path": "assets/reader-pipeline/production/verify_landscape.cjs",
+      "url": "sources/assets/reader-pipeline/production/verify_landscape.cjs",
+      "bytes": 3079,
+      "sha256": "bb47ddb35550f885b550d31fca3d2b460f2fbdf8165dcf97f527603d5bdfafbf"
+    },
+    {
+      "path": "assets/reader-pipeline/production/verify_mobile_features.cjs",
+      "url": "sources/assets/reader-pipeline/production/verify_mobile_features.cjs",
+      "bytes": 3019,
+      "sha256": "6e45213ffda3d35cca8ef14845c7a75a3fdd71b1a492b333e33f252d1fe08038"
+    },
+    {
+      "path": "assets/reader-pipeline/production/verify_offline_all.cjs",
+      "url": "sources/assets/reader-pipeline/production/verify_offline_all.cjs",
+      "bytes": 2014,
+      "sha256": "0bf62221d9f1eb40acf62a7a4d7cd0bd4329733131a0abc076d9c5fbf7ee6eb4"
+    },
+    {
+      "path": "assets/reader-pipeline/production/verify_settings_invalidation.py",
+      "url": "sources/assets/reader-pipeline/production/verify_settings_invalidation.py",
+      "bytes": 942,
+      "sha256": "20306feec57468d4fc48da9762cb93033bf3d13af3458896f9f3b8192f418e70"
+    },
+    {
+      "path": "assets/reader-pipeline/production/verify_template_smoke.cjs",
+      "url": "sources/assets/reader-pipeline/production/verify_template_smoke.cjs",
+      "bytes": 3509,
+      "sha256": "1730bb09619323f3c62f139ca7014a2aa2384c72c4e51d41a3fdd94878fc2efe"
+    },
+    {
+      "path": "assets/reader-pipeline/production/whisper_force_align.py",
+      "url": "sources/assets/reader-pipeline/production/whisper_force_align.py",
+      "bytes": 4863,
+      "sha256": "0630675fe62a08c91d67455e557328fff9cff6f68ae48e13475821c1cda071fa"
+    },
+    {
+      "path": "assets/reader-pipeline/SOURCE_MANIFEST.json",
+      "url": "sources/assets/reader-pipeline/SOURCE_MANIFEST.json",
+      "bytes": 5701,
+      "sha256": "954a722fad315f297fa428f4015b592c05110b8a3077f516dfd247a412279fe7"
+    },
+    {
+      "path": "examples/reviewed-tts-book.json",
+      "url": "sources/examples/reviewed-tts-book.json",
+      "bytes": 4912,
+      "sha256": "cc8f36670ee45f156659292df7ec1ea16b876552dfa839a0f1efb1aa65d1800a"
+    },
+    {
+      "path": "README.md",
+      "url": "sources/README.md",
+      "bytes": 2217,
+      "sha256": "826402809a53186f334476a088a4b6a1d621ac59ba210ec41968eb0437654734"
+    },
+    {
+      "path": "references/AUDIOBOOK_READER_TEMPLATE_KO.md",
+      "url": "sources/references/AUDIOBOOK_READER_TEMPLATE_KO.md",
+      "bytes": 46102,
+      "sha256": "deaf6c28e618ceb71f1f9084a8003e6dc9c4c6b7c6d9812017984bf01c9eb0bb"
+    },
+    {
+      "path": "references/IMPROVEMENT_EXECUTION_REPORT_KO.md",
+      "url": "sources/references/IMPROVEMENT_EXECUTION_REPORT_KO.md",
+      "bytes": 2966,
+      "sha256": "5ae0b0a70953c30572bf36933d330ce96b54bc22f87eda925fd3215954836a7c"
+    },
+    {
+      "path": "references/karaoke-viewport-follow.md",
+      "url": "sources/references/karaoke-viewport-follow.md",
+      "bytes": 1455,
+      "sha256": "d3cd36247950a1cc49a09599e9fe78b31b9d3925ba2ee12a6098fbe1d95717ae"
+    },
+    {
+      "path": "references/LANDSCAPE_INTEGRATION.md",
+      "url": "sources/references/LANDSCAPE_INTEGRATION.md",
+      "bytes": 18505,
+      "sha256": "487a688706030ba2ea94e6fadb739b13294b7c3e3a3e6363abb470498898220c"
+    },
+    {
+      "path": "references/PARAGRAPH_JUMP_CUTS.md",
+      "url": "sources/references/PARAGRAPH_JUMP_CUTS.md",
+      "bytes": 3390,
+      "sha256": "0c74e7ccd43b0f0282e81187a4293de4f7c079912ebb81a198fbb93a1bb65195"
+    },
+    {
+      "path": "references/PRODUCTION_PLAYBOOK_KO.md",
+      "url": "sources/references/PRODUCTION_PLAYBOOK_KO.md",
+      "bytes": 55858,
+      "sha256": "21c03bac0ae46afa9af8ae9f929912018b8cc52e6b4741150f15c65c0fe4d021"
+    },
+    {
+      "path": "references/READER_FEATURE_PARITY.md",
+      "url": "sources/references/READER_FEATURE_PARITY.md",
+      "bytes": 3686,
+      "sha256": "8b7e572aa5f7c62c33889824ca0444d10c4110eb07bc13b0dbc0090fff4247e1"
+    },
+    {
+      "path": "references/READER_RESOURCES.md",
+      "url": "sources/references/READER_RESOURCES.md",
+      "bytes": 3622,
+      "sha256": "892e0c05dc4567bb841007265c63ba12bdf2fc535dbeca6dc81a83d12d183a8c"
+    },
+    {
+      "path": "references/REPRODUCIBILITY_REPORT_KO.md",
+      "url": "sources/references/REPRODUCIBILITY_REPORT_KO.md",
+      "bytes": 1360,
+      "sha256": "7e157cecadb2a77c71d9d16515ce112bb73c2724711bcb6c3cbac4a1ab87e361"
+    },
+    {
+      "path": "references/requirements-audiobook-full-lock.txt",
+      "url": "sources/references/requirements-audiobook-full-lock.txt",
+      "bytes": 509,
+      "sha256": "47aa79a7f623bac9dea48e1f62ff27fc46048a6086058468c427ba902c5a1378"
+    },
+    {
+      "path": "references/requirements-audiobook-lock.txt",
+      "url": "sources/references/requirements-audiobook-lock.txt",
+      "bytes": 161,
+      "sha256": "5fef9828474e9af641f5d3b94932493af5b0e20ab66af5a63b9200551aaa3652"
+    },
+    {
+      "path": "references/START_HERE.md",
+      "url": "sources/references/START_HERE.md",
+      "bytes": 5054,
+      "sha256": "377663846835fafa8c64a7a203aaa74d069ee79fb8dd5976d61a8816fce9a63a"
+    },
+    {
+      "path": "references/TTS_CODE_COPY_SITE.md",
+      "url": "sources/references/TTS_CODE_COPY_SITE.md",
+      "bytes": 6259,
+      "sha256": "f950ce74b9d91cdbc6746713f4ad6b19076ad35e291e89672846d4cc64b321b1"
+    },
+    {
+      "path": "references/WHISPER_KARAOKE.md",
+      "url": "sources/references/WHISPER_KARAOKE.md",
+      "bytes": 7975,
+      "sha256": "d4d7d0bb2063278311d256a13b7acd276666c5772b8ddee6f2b837017b567471"
+    },
+    {
+      "path": "scripts/build_playbook.py",
+      "url": "sources/scripts/build_playbook.py",
+      "bytes": 18492,
+      "sha256": "8a5342ce2131d6c8b4fb5f21c0a83cda25b5fe46f76d439852bd15dcb5f60a71"
+    },
+    {
+      "path": "scripts/incremental_audio.py",
+      "url": "sources/scripts/incremental_audio.py",
+      "bytes": 12882,
+      "sha256": "3493940518967159f243d4281b15c4eb6e5fcee29f8dd24c16a53b0447bc8e2a"
+    },
+    {
+      "path": "scripts/init_workspace.py",
+      "url": "sources/scripts/init_workspace.py",
+      "bytes": 933,
+      "sha256": "9269c3961f09d4972e72e18c0ea53fc2fd86c0ff3e54857c69ec7339358d12bf"
+    },
+    {
+      "path": "scripts/level_incremental.py",
+      "url": "sources/scripts/level_incremental.py",
+      "bytes": 3006,
+      "sha256": "25e83966f0f43f168be0fbc63e34accbeea5709a219586b6e73233fad29f61e9"
+    },
+    {
+      "path": "scripts/package_tts_audio.py",
+      "url": "sources/scripts/package_tts_audio.py",
+      "bytes": 2316,
+      "sha256": "d1735a0ae6a70b6b3547b905da6197dfd0d7d4cb1f7237fa2d4cdd1f0081d77f"
+    },
+    {
+      "path": "scripts/refresh_reader_bundle.py",
+      "url": "sources/scripts/refresh_reader_bundle.py",
+      "bytes": 951,
+      "sha256": "0e5e35b0a43c9d0f882cc16886604d68e5a63e7e55178f04812684e9903dd8d2"
+    },
+    {
+      "path": "scripts/smoke_canvas_zip.py",
+      "url": "sources/scripts/smoke_canvas_zip.py",
+      "bytes": 7998,
+      "sha256": "7b27c27504c76832d241c3a23384b49f0230bee2c0b095b3bc901703655e0d5f"
+    },
+    {
+      "path": "scripts/update_manifest.py",
+      "url": "sources/scripts/update_manifest.py",
+      "bytes": 566,
+      "sha256": "02334c2e652d677395e66b3d2e1c6454bf379ad699712bf6ca258869e47ca065"
+    },
+    {
+      "path": "scripts/validate_package.py",
+      "url": "sources/scripts/validate_package.py",
+      "bytes": 1702,
+      "sha256": "33314a54bef17790a87edb3b7490bacfc4d57e4e885f03074960350be777ce52"
+    },
+    {
+      "path": "scripts/verify_fullscreen.py",
+      "url": "sources/scripts/verify_fullscreen.py",
+      "bytes": 3959,
+      "sha256": "696f4c67495996fe3309110b86a55717894e4fa3bcc02aea68082355b62a7606"
+    },
+    {
+      "path": "scripts/verify_karaoke.py",
+      "url": "sources/scripts/verify_karaoke.py",
+      "bytes": 3601,
+      "sha256": "8aa179427e584b3ea180b46c00b7d456edeafcd8829bebbb244199bc74ac140d"
+    },
+    {
+      "path": "scripts/verify_paragraph_cuts.py",
+      "url": "sources/scripts/verify_paragraph_cuts.py",
+      "bytes": 2495,
+      "sha256": "aa132d03952a437112740076c2dcbc28258e04452496a1d24eff65dd2d0a8f52"
+    },
+    {
+      "path": "scripts/verify_playbook.py",
+      "url": "sources/scripts/verify_playbook.py",
+      "bytes": 13198,
+      "sha256": "0aebc944801ff93b31d5577df7f070ff98a87379d8138365d9d85f72e28e7b26"
+    },
+    {
+      "path": "scripts/verify_reader_features.py",
+      "url": "sources/scripts/verify_reader_features.py",
+      "bytes": 3431,
+      "sha256": "984aabda2c0914c457b5024520ecbd964e642ea19f80ac0fc27531273127e555"
+    },
+    {
+      "path": "SKILL.md",
+      "url": "sources/SKILL.md",
+      "bytes": 8700,
+      "sha256": "7ff7b04c8142eaba05128e9cda565324c7d1baabdfff6f54dbe989929613a74c"
+    },
+    {
+      "path": "CONTENT_MANIFEST.json",
+      "url": "sources/CONTENT_MANIFEST.json",
+      "bytes": 13677,
+      "sha256": "897ba7bc4ae00bde67be740ebcf7c0338e3c2fffecc3b86699cda38e4f047cfa"
+    }
+  ]
+}

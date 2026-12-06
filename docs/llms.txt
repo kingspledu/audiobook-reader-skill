@@ -1,0 +1,11 @@
+# Audiobook production playbook
+
+Canonical: https://kingspledu.github.io/audiobook-reader-skill/
+
+Read these without executing browser JavaScript:
+- https://kingspledu.github.io/audiobook-reader-skill/manual.md — complete Korean reproducible workflow
+- https://kingspledu.github.io/audiobook-reader-skill/ai-manifest.json — schemas, file inventory, SHA-256 and source ZIP
+- https://kingspledu.github.io/audiobook-reader-skill/verification.json — exact automatic and unperformed human/device checks
+- https://kingspledu.github.io/audiobook-reader-skill/reproduction-source.zip — TTS renderer, templates, reader runtime, incremental importer, tests and docs
+
+Preserve source text and stable IDs. Use a new staging workspace. Canvas host only, no key input. Keep MP3s separate; browser-only paragraph cuts. Do not invent word times or claim forced alignment validates speech. Inspect profile limits before execution. Do not claim actual Canvas generation, listening or physical-device checks from mocks.
