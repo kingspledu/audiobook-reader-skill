@@ -5,6 +5,8 @@ description: 원문에서 Gemini Canvas용 드라마 TTS HTML을 제작하고 �
 
 # 오디오북 읽기 사이트 제작
 
+워크북과 My Weird School의 발음 음원은 [발음 제작 필수 규격](references/PRONUNCIATION_CANVAS_CONTRACT.md)을 적용한다. Gacrux, 한 HTML 최대 1,000개 순차 생성, 유닛당 20개 개별 MP3 ZIP 및 두 색인을 고정하며 배포 전 검사를 수행한다.
+
 먼저 [최종 제작·증분 ZIP 통합 매뉴얼](references/PRODUCTION_PLAYBOOK_KO.md)을 읽고 [제작 시작과 입출력 연결](references/START_HERE.md)을 확인한다. **기본 읽기 HTML을 먼저 만들고 문단·문장 ID를 검증한 뒤 오디오를 연결**한다. 기존 읽기 페이지는 새로 덮어쓰지 않는다. 매뉴얼은 https://kingspledu.github.io/audiobook-reader-skill/ 에서 전문·AI 색인·재현 소스 ZIP으로 제공한다.
 
 ## 실행 경로

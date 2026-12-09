@@ -1,0 +1,12 @@
+{
+  "contract": "pronunciation-canvas-unit-zip-v1",
+  "voice": "Gacrux",
+  "language": "en-US",
+  "items_per_unit": 20,
+  "max_items_per_html": 1000,
+  "zip_schema": "mp3-zip-index-1",
+  "templates": [
+    {"file": "workbook-vol1-canvas.html", "first_unit": 1, "last_unit": 28},
+    {"file": "workbook-vol1-canvas-from-u2.html", "first_unit": 2, "last_unit": 28}
+  ]
+}

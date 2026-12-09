@@ -8,6 +8,11 @@
   "verification": "verification.json",
   "review_example": "review-example/",
   "production_contract": "dramatic-tts-2",
+  "pronunciation_contract": {
+    "reference": "reference/references-PRONUNCIATION_CANVAS_CONTRACT.html",
+    "profile": "sources/assets/pronunciation-canvas/profile.json",
+    "verifier": "sources/scripts/verify_pronunciation_canvas.py"
+  },
   "supplementary_resources": "production-kit/",
   "supplementary_manifest": "production-kit/resources.json",
   "scope": {
@@ -17,11 +22,15 @@
   },
   "source_archive": {
     "url": "reproduction-source.zip",
-    "bytes": 1495998,
-    "sha256": "bfa8f02bf6b32f191f7d57fe47ac579bd3bdc92ca03d7818c0dc2c0818103dfc"
+    "bytes": 1624611,
+    "sha256": "c38ff6cdc44b804fdf4d69f41a57fec38872b82f5a49ddc2d5fe8dbf100fb94f"
   },
-  "manual_sha256": "ec19180814722e11efbc21998d262c10feec3b80ce2155ac79ac380b0fbea218",
+  "manual_sha256": "a7771421fd4f9832c2d69af24edf88c1121a5e9e680768480934d8bd11bd3fe8",
   "documents": [
+    {
+      "source": "AGENTS.md",
+      "url": "reference/AGENTS.html"
+    },
     {
       "source": "assets/gemini-canvas-tts/assets/demo-drama/script-review/DRAMA_SCRIPT.md",
       "url": "reference/assets-gemini-canvas-tts-assets-demo-drama-script-review-DRAMA_SCRIPT.html"
@@ -119,6 +128,10 @@
       "url": "reference/references-PRODUCTION_PLAYBOOK_KO.html"
     },
     {
+      "source": "references/PRONUNCIATION_CANVAS_CONTRACT.md",
+      "url": "reference/references-PRONUNCIATION_CANVAS_CONTRACT.html"
+    },
+    {
       "source": "references/READER_FEATURE_PARITY.md",
       "url": "reference/references-READER_FEATURE_PARITY.html"
     },
@@ -169,6 +182,12 @@
       "url": "sources/agents/openai.yaml",
       "bytes": 294,
       "sha256": "6cd302526b11f853a27bae378a0d5db1a1fd2c5fae36d561df4b42763666d4fd"
+    },
+    {
+      "path": "AGENTS.md",
+      "url": "sources/AGENTS.md",
+      "bytes": 986,
+      "sha256": "454f17bf81b97f657cfa8ffba068b85ae6ff86aa2ee4928adb86936f19030b33"
     },
     {
       "path": "assets/audiobook-template-source.zip",
@@ -615,6 +634,30 @@
       "sha256": "83364b36fb0ec3955b6621caac395d9255f9c1f829586fd5f9b24de7ce8e7d0c"
     },
     {
+      "path": "assets/pronunciation-canvas/mp3-index.json",
+      "url": "sources/assets/pronunciation-canvas/mp3-index.json",
+      "bytes": 140176,
+      "sha256": "9754b900a6c525a8ea7fcb8f9d8491965d191457411408c93a3d9ac819b1ec98"
+    },
+    {
+      "path": "assets/pronunciation-canvas/profile.json",
+      "url": "sources/assets/pronunciation-canvas/profile.json",
+      "bytes": 369,
+      "sha256": "1b830e47d6b434d211b9392f02f0de79d0e6b698fd93649b12b82be46fec5911"
+    },
+    {
+      "path": "assets/pronunciation-canvas/workbook-vol1-canvas-from-u2.html",
+      "url": "sources/assets/pronunciation-canvas/workbook-vol1-canvas-from-u2.html",
+      "bytes": 259170,
+      "sha256": "11660e5838d9fdd4464e4186ffa0e13caf023d90e9d739d9dcd87480405b4966"
+    },
+    {
+      "path": "assets/pronunciation-canvas/workbook-vol1-canvas.html",
+      "url": "sources/assets/pronunciation-canvas/workbook-vol1-canvas.html",
+      "bytes": 265843,
+      "sha256": "d734e47e648640b1f549a60147dcb0697bb802d96cc0931242dec7d33da645d5"
+    },
+    {
       "path": "assets/reader-pipeline/docs/AUDIOBOOK_READER_TEMPLATE_KO.md",
       "url": "sources/assets/reader-pipeline/docs/AUDIOBOOK_READER_TEMPLATE_KO.md",
       "bytes": 46130,
@@ -1007,8 +1050,14 @@
     {
       "path": "references/PRODUCTION_PLAYBOOK_KO.md",
       "url": "sources/references/PRODUCTION_PLAYBOOK_KO.md",
-      "bytes": 63836,
-      "sha256": "ec19180814722e11efbc21998d262c10feec3b80ce2155ac79ac380b0fbea218"
+      "bytes": 64088,
+      "sha256": "a7771421fd4f9832c2d69af24edf88c1121a5e9e680768480934d8bd11bd3fe8"
+    },
+    {
+      "path": "references/PRONUNCIATION_CANVAS_CONTRACT.md",
+      "url": "sources/references/PRONUNCIATION_CANVAS_CONTRACT.md",
+      "bytes": 3314,
+      "sha256": "bf8f2f71c476b928b01140b70b11806214c8671d44276b24aeb2940141f49022"
     },
     {
       "path": "references/READER_FEATURE_PARITY.md",
@@ -1073,8 +1122,8 @@
     {
       "path": "scripts/build_playbook.py",
       "url": "sources/scripts/build_playbook.py",
-      "bytes": 26380,
-      "sha256": "96ff411a80a7e380e28ceea77e59a98cfa86b8687c14140f3411c6dcfc73dbbe"
+      "bytes": 27482,
+      "sha256": "81dda57ad1a06e1a58becf021d634a7db1f3b0fd6f3dd93e384ddae50db1b142"
     },
     {
       "path": "scripts/build_resource_hub.py",
@@ -1191,6 +1240,12 @@
       "sha256": "ca7f894b0da2bce7b145c3571869ae4b69a7c0d0fd77c13e78afa3047acd0e39"
     },
     {
+      "path": "scripts/verify_pronunciation_canvas.py",
+      "url": "sources/scripts/verify_pronunciation_canvas.py",
+      "bytes": 4093,
+      "sha256": "6dc39e2e98536eef2c15ad0c26c128925dcb4bcd614c7f65bd5d2654ecce63b5"
+    },
+    {
       "path": "scripts/verify_reader_features.py",
       "url": "sources/scripts/verify_reader_features.py",
       "bytes": 3431,
@@ -1199,14 +1254,14 @@
     {
       "path": "SKILL.md",
       "url": "sources/SKILL.md",
-      "bytes": 9997,
-      "sha256": "04a0ad007e129e69ef5c9da26ec4f4994e669b3ffea5fa44969e422bec040bd2"
+      "bytes": 10286,
+      "sha256": "2ec56edb3d9bba29285f67c010a9866ad35cb4d6c8522e4ea5525b1f99d0f745"
     },
     {
       "path": "CONTENT_MANIFEST.json",
       "url": "sources/CONTENT_MANIFEST.json",
-      "bytes": 21809,
-      "sha256": "71a0f1399aea642b9d776d805bc2aca2e21608bf31f416437fcab2f512dc34f5"
+      "bytes": 22627,
+      "sha256": "4b5838bc442778c75a4564d537c829f2db4ee5447892a108beeef992807dbc4d"
     }
   ]
 }

@@ -90,6 +90,8 @@ if('IntersectionObserver'in window&&links.length){const observer=new Intersectio
 DOCUMENTS={}
 def main():
     global DOCUMENTS
+    from verify_pronunciation_canvas import verify_public_templates
+    verify_public_templates()
     OUT.mkdir(exist_ok=True); files=source_files()
     DOCUMENTS={p.relative_to(ROOT).as_posix():p for p in files if p.suffix=='.md'}
     # Remove only generated subdirectories after checking their exact resolved paths.
@@ -133,6 +135,7 @@ def main():
     page=page.replace('<p id="toc-count">','<button id="clear-search" type="button">검색 지우기</button><p id="toc-empty" hidden role="status">일치하는 내용이 없습니다. 다른 검색어를 입력하세요.</p><p id="toc-count" role="status" aria-live="polite">')
     cards='<div class="route-cards"><a href="#step-07"><strong>새 TTS 제작</strong><small>검수 대본 → 검수 기록 → Canvas HTML</small></a><a href="#step-11"><strong>기존 사이트에 ZIP 추가</strong><small>본문 보존 → 음량·Whisper → 추가 배포</small></a><a href="review-example/"><strong>검수 대본 예제 보기</strong><small>별도 원문·연기 지시·배역 프로필 확인</small></a></div>'
     page=page.replace('<div class="flow">',cards+'<div class="flow">',1)
+    page=page.replace('<a href="manual.md" download>전체 Markdown</a>', '<a href="reference/references-PRONUNCIATION_CANVAS_CONTRACT.html">발음 제작 필수 규격</a><a href="manual.md" download>전체 Markdown</a>',1)
     page=page.replace('<a href="llms.txt">AI 시작 문서</a>','<a href="llms.txt">AI 시작 문서</a><button id="copy-ai-url" type="button">AI 참조 주소 복사</button>')
     page=page.replace('<main class="shell">','<p id="ai-address" hidden class="ref-main"><a href="llms.txt">'+URL+'llms.txt</a></p><main class="shell">')
     page=page.replace('<a href="verification.json">이번 검증 결과</a>','<a href="verification.html">이번 검증 결과</a>')
@@ -165,6 +168,7 @@ def main():
     resource_count=build_resources()
     manifest=dict(schema='audiobook-playbook-1',manual_revision=3,date='2026-12-06',canonical_url=URL,
         start_here='llms.txt',manual='manual.md',verification='verification.json',review_example='review-example/',production_contract='dramatic-tts-2',
+        pronunciation_contract=dict(reference='reference/references-PRONUNCIATION_CANVAS_CONTRACT.html',profile='sources/assets/pronunciation-canvas/profile.json',verifier='sources/scripts/verify_pronunciation_canvas.py'),
         supplementary_resources='production-kit/',supplementary_manifest='production-kit/resources.json',
         scope=dict(language='English alignment profile; TTS can use input language',fresh_reader='legacy profile chapters 1..29, 3 volumes; extended production_kit reader accepts explicit positive chapter/volume numbers',incremental='explicit existing HTML chapters 1..99'),
         source_archive=dict(url=archive.name,bytes=archive.stat().st_size,sha256=sha(archive.read_bytes())),
@@ -172,6 +176,7 @@ def main():
     (OUT/'ai-manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n','utf8')
     (OUT/'llms.txt').write_text('# Audiobook production playbook\n\nCanonical: '+URL+'\n\nRead these without executing browser JavaScript:\n- '+URL+'manual.md — complete Korean reproducible workflow, revision 2\n- '+URL+'ai-manifest.json — schemas, file inventory, SHA-256 and source ZIP\n- '+URL+'sources/references/DRAMATIC_SCRIPT_REVIEW.md — new dramatic-tts-2 contract and exact commands\n- '+URL+'review-example/DRAMA_SCRIPT.md — authored demonstration of separate spoken text, direction and context\n- '+URL+'verification.json — exact automatic and unperformed human/device checks\n- '+URL+'reproduction-source.zip — TTS renderer, templates, reader runtime, incremental importer, tests and docs\n\nNew TTS: freeze body IDs; define cast voice/persona/speech_profile; prepare a separate review HTML/Markdown; review actual text, acting, cues and continuity; record an explicit reviewer attestation; build with the matching REVIEW_RECEIPT.json. Changed input invalidates the receipt. Profiles are natural-language directions, not new model API parameters. Legacy material remains a compatibility path and is never automatically promoted to reviewed v2.\n\nPreserve source text and stable IDs. Use a new staging workspace. Canvas host only, no key input. Keep MP3s separate; browser-only paragraph cuts. Do not invent word times or claim forced alignment validates speech. Inspect profile limits before execution. Do not claim actual Canvas generation, accent consistency, listening or physical-device checks from mocks.\n','utf8')
     llms=(OUT/'llms.txt').read_text('utf8').replace('revision 2','revision 3')+'\nSupplementary production knowledge:\n- '+URL+'production-kit/manual.md — art/character approval, PDF/OCR/source reconstruction, arbitrary chapter/volume reader, all-chapter Canvas, contextual vocabulary, print/PDF, capacity/timing experiment\n- '+URL+'production-kit/resources.json — exact supplementary demo file inventory\nUse scripts/production_kit.py for the extended reader; do not silently broaden the legacy audio pipeline. Scan OCR needs a local Tesseract binary and language data. Capacity and model-quality results require actual manual experiments.\n'
+    llms += '\nMandatory workflow for workbook and My Weird School pronunciation:\n- '+URL+'reference/references-PRONUNCIATION_CANVAS_CONTRACT.html — official whole-unit HTML and continuation template\n- '+URL+'sources/assets/pronunciation-canvas/profile.json — Gacrux, 20 items per unit, maximum 1,000 items per HTML\nUse the self-contained sequential Gemini Canvas queue. Generate one MP3 per source item and one ZIP per unit with JSON and CSV indexes. Verify Canvas HTML during the build and validate each ZIP before updating the listening page.\n'
     (OUT/'llms.txt').write_text(llms,'utf8')
     print(json.dumps(dict(status='BUILT',sources=len(entries),documents=len(DOCUMENTS),sections=len(headings),archive_bytes=archive.stat().st_size,html_bytes=len(page.encode('utf8')))))
 if __name__=='__main__':main()

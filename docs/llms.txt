@@ -18,3 +18,8 @@ Supplementary production knowledge:
 - https://kingspledu.github.io/audiobook-reader-skill/production-kit/manual.md — art/character approval, PDF/OCR/source reconstruction, arbitrary chapter/volume reader, all-chapter Canvas, contextual vocabulary, print/PDF, capacity/timing experiment
 - https://kingspledu.github.io/audiobook-reader-skill/production-kit/resources.json — exact supplementary demo file inventory
 Use scripts/production_kit.py for the extended reader; do not silently broaden the legacy audio pipeline. Scan OCR needs a local Tesseract binary and language data. Capacity and model-quality results require actual manual experiments.
+
+Mandatory workflow for workbook and My Weird School pronunciation:
+- https://kingspledu.github.io/audiobook-reader-skill/reference/references-PRONUNCIATION_CANVAS_CONTRACT.html — official whole-unit HTML and continuation template
+- https://kingspledu.github.io/audiobook-reader-skill/sources/assets/pronunciation-canvas/profile.json — Gacrux, 20 items per unit, maximum 1,000 items per HTML
+Use the self-contained sequential Gemini Canvas queue. Generate one MP3 per source item and one ZIP per unit with JSON and CSV indexes. Verify Canvas HTML during the build and validate each ZIP before updating the listening page.

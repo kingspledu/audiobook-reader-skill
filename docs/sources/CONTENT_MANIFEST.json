@@ -3,6 +3,7 @@
     ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
     ".gitignore": "fb518867d6898851e88658b5e5d516a4c70ac718057140b4fc98ffb744929730",
     "agents/openai.yaml": "6cd302526b11f853a27bae378a0d5db1a1fd2c5fae36d561df4b42763666d4fd",
+    "AGENTS.md": "454f17bf81b97f657cfa8ffba068b85ae6ff86aa2ee4928adb86936f19030b33",
     "assets/audiobook-template-source.zip": "faaa9732e136c6d7fc19571d80e95ecd65167d32b3ceb91891edf02ccafafcd7",
     "assets/gemini-canvas-tts/agents/openai.yaml": "318001f67c3733ff8a9127faeaaf0f5341b35aabece35307cef391fb57eabed2",
     "assets/gemini-canvas-tts/assets/canvas-template.html": "89e9fcb93879c59e740d7b085b51e39ce45742d9109f1d9c813cf1c2b88b1a3b",
@@ -77,6 +78,10 @@
     "assets/production-kit/requirements-tested.txt": "54b213ae3abf5576f356da53072cc0422e6bb8f3b5a2b4fd4cd364120a705747",
     "assets/production-kit/requirements.txt": "ebc5fb1787c4ab87c86e132af5899b34a9237b2fd12bcf79ce0e4400accb9b67",
     "assets/production-kit/source-review.template.json": "83364b36fb0ec3955b6621caac395d9255f9c1f829586fd5f9b24de7ce8e7d0c",
+    "assets/pronunciation-canvas/mp3-index.json": "9754b900a6c525a8ea7fcb8f9d8491965d191457411408c93a3d9ac819b1ec98",
+    "assets/pronunciation-canvas/profile.json": "1b830e47d6b434d211b9392f02f0de79d0e6b698fd93649b12b82be46fec5911",
+    "assets/pronunciation-canvas/workbook-vol1-canvas-from-u2.html": "11660e5838d9fdd4464e4186ffa0e13caf023d90e9d739d9dcd87480405b4966",
+    "assets/pronunciation-canvas/workbook-vol1-canvas.html": "d734e47e648640b1f549a60147dcb0697bb802d96cc0931242dec7d33da645d5",
     "assets/reader-pipeline/docs/AUDIOBOOK_READER_TEMPLATE_KO.md": "1e5104a818cc3915f4af3ce1d60bcca9257239690933142f3b1671736e659d36",
     "assets/reader-pipeline/docs/requirements-audiobook-full-lock.txt": "47aa79a7f623bac9dea48e1f62ff27fc46048a6086058468c427ba902c5a1378",
     "assets/reader-pipeline/docs/requirements-audiobook-lock.txt": "5fef9828474e9af641f5d3b94932493af5b0e20ab66af5a63b9200551aaa3652",
@@ -142,7 +147,8 @@
     "references/LANDSCAPE_INTEGRATION.md": "487a688706030ba2ea94e6fadb739b13294b7c3e3a3e6363abb470498898220c",
     "references/PARAGRAPH_JUMP_CUTS.md": "0c74e7ccd43b0f0282e81187a4293de4f7c079912ebb81a198fbb93a1bb65195",
     "references/PRINT_READER_PDF.md": "d246007ee79dc08ba961ead51e4f248b2a861072cd2112a71099f48a59420e4c",
-    "references/PRODUCTION_PLAYBOOK_KO.md": "ec19180814722e11efbc21998d262c10feec3b80ce2155ac79ac380b0fbea218",
+    "references/PRODUCTION_PLAYBOOK_KO.md": "a7771421fd4f9832c2d69af24edf88c1121a5e9e680768480934d8bd11bd3fe8",
+    "references/PRONUNCIATION_CANVAS_CONTRACT.md": "bf8f2f71c476b928b01140b70b11806214c8671d44276b24aeb2940141f49022",
     "references/READER_FEATURE_PARITY.md": "8b7e572aa5f7c62c33889824ca0444d10c4110eb07bc13b0dbc0090fff4247e1",
     "references/READER_RESOURCES.md": "2351ac830953c330091ea3a73addead10d484c47c29a08859728bc95e9f4079a",
     "references/REPRODUCIBILITY_REPORT_KO.md": "7e157cecadb2a77c71d9d16515ce112bb73c2724711bcb6c3cbac4a1ab87e361",
@@ -153,7 +159,7 @@
     "references/TTS_CODE_COPY_SITE.md": "58b08dfde5ae985e9f0dd80ea132b9f829230b1e3263f1633e4b9821c28a9a7e",
     "references/WHISPER_KARAOKE.md": "d4d7d0bb2063278311d256a13b7acd276666c5772b8ddee6f2b837017b567471",
     "scripts/assemble_reviewed_source.py": "9008da4db42217bb6aa5fbf31393130fcf642f1ca2b264d806db4b418cf7d3bd",
-    "scripts/build_playbook.py": "96ff411a80a7e380e28ceea77e59a98cfa86b8687c14140f3411c6dcfc73dbbe",
+    "scripts/build_playbook.py": "81dda57ad1a06e1a58becf021d634a7db1f3b0fd6f3dd93e384ddae50db1b142",
     "scripts/build_resource_hub.py": "45ad69ae88958e348775c83dbaef1fc4945920c659c0ae9c794e1cf80a3d2d82",
     "scripts/create_kit_examples.py": "e1db0fab99d4e56622b11c61cdcd98841b61f9e557b4ee17829a6452104c023a",
     "scripts/export_print_pdf.py": "23f5046696d7e4f6655c7c117afcf0863de068f1f239506fc285ada3344c0ace",
@@ -173,7 +179,8 @@
     "scripts/verify_paragraph_cuts.py": "aa132d03952a437112740076c2dcbc28258e04452496a1d24eff65dd2d0a8f52",
     "scripts/verify_playbook.py": "ffdaa5ed425a51c2f1f14f7233ff498450f5000fb17432636dc5c979767e8d42",
     "scripts/verify_production_kit.py": "ca7f894b0da2bce7b145c3571869ae4b69a7c0d0fd77c13e78afa3047acd0e39",
+    "scripts/verify_pronunciation_canvas.py": "6dc39e2e98536eef2c15ad0c26c128925dcb4bcd614c7f65bd5d2654ecce63b5",
     "scripts/verify_reader_features.py": "984aabda2c0914c457b5024520ecbd964e642ea19f80ac0fc27531273127e555",
-    "SKILL.md": "04a0ad007e129e69ef5c9da26ec4f4994e669b3ffea5fa44969e422bec040bd2"
+    "SKILL.md": "2ec56edb3d9bba29285f67c010a9866ad35cb4d6c8522e4ea5525b1f99d0f745"
   }
 }
