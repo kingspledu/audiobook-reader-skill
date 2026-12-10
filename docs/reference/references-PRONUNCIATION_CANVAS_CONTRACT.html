@@ -15,6 +15,7 @@
 </ol>
 <h2 id="heading-4">필수 검사와 공개 배포</h2>
 <ul>
+<li><a href="https://kingspledu.github.io/audiobook-reader-skill/reference/references-MY_WEIRD_SCHOOL_PRONUNCIATION_RELEASE.html">My Weird School 제작·검증·재현 자료</a>를 참고한다. 이 배포의 C25에만 승인된 예외가 있다. 정확히 두 위치를 기존 TTS로 두고, 검증을 통과한 MP3 18개를 적용한다.</li>
 <li>문서 게시 전 <a href="https://kingspledu.github.io/audiobook-reader-skill/sources/scripts/verify_pronunciation_canvas.py">검사기</a>로 기준 HTML에 내장된 유닛 순서, 원문 해시, 파일명, Gacrux 설정, 유닛당 20개, HTML당 최대 1,000개 및 참조 실행 구조를 검사한다. 제작 매뉴얼 빌드도 이 검사를 통과해야 한다.</li>
 <li>MP3 배포 전 <code>mp3-zip-index-1</code>의 완성 여부, 누락 목록, 유닛 번호, 항목 순서, 본문과 해시, 성우, JSON·CSV 및 MP3 파일 목록과 ZIP CRC를 대조한다. 실제 MP3를 디코딩해 비어 있거나 무음에 가까운 파일을 걸러 낸다. 불완전하거나 일치하지 않는 유닛은 공개 페이지에 추가하지 않는다.</li>
 <li>순차 제작 중에는 <strong>검증이 끝난 유닛만 먼저 공개</strong>할 수 있다. 기존 워크북 번호 버튼 또는 My Weird School의 한글 뜻 버튼을 해당 MP3에 연결한다. 배포 뒤 공개 파일의 바이트와 버튼 연결을 대조한다. 다운로드 요청, 실제 디스크 저장, 브라우저 재생, 사람의 발음 청취는 각각 확인한다.</li>

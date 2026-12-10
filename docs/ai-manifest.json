@@ -13,6 +13,11 @@
     "profile": "sources/assets/pronunciation-canvas/profile.json",
     "verifier": "sources/scripts/verify_pronunciation_canvas.py"
   },
+  "my_weird_school_release": {
+    "reference": "reference/references-MY_WEIRD_SCHOOL_PRONUNCIATION_RELEASE.html",
+    "receipt": "sources/assets/pronunciation-canvas/my-weird-school/release-verification.json",
+    "verifier": "sources/scripts/verify_mws_pronunciation_release.py"
+  },
   "supplementary_resources": "production-kit/",
   "supplementary_manifest": "production-kit/resources.json",
   "scope": {
@@ -22,8 +27,8 @@
   },
   "source_archive": {
     "url": "reproduction-source.zip",
-    "bytes": 1624611,
-    "sha256": "c38ff6cdc44b804fdf4d69f41a57fec38872b82f5a49ddc2d5fe8dbf100fb94f"
+    "bytes": 1888494,
+    "sha256": "ff6a07485fb890b3281d2aac581045607e539cc2dc665dc64d332fda9c4f7a92"
   },
   "manual_sha256": "a7771421fd4f9832c2d69af24edf88c1121a5e9e680768480934d8bd11bd3fe8",
   "documents": [
@@ -114,6 +119,10 @@
     {
       "source": "references/LANDSCAPE_INTEGRATION.md",
       "url": "reference/references-LANDSCAPE_INTEGRATION.html"
+    },
+    {
+      "source": "references/MY_WEIRD_SCHOOL_PRONUNCIATION_RELEASE.md",
+      "url": "reference/references-MY_WEIRD_SCHOOL_PRONUNCIATION_RELEASE.html"
     },
     {
       "source": "references/PARAGRAPH_JUMP_CUTS.md",
@@ -640,6 +649,60 @@
       "sha256": "9754b900a6c525a8ea7fcb8f9d8491965d191457411408c93a3d9ac819b1ec98"
     },
     {
+      "path": "assets/pronunciation-canvas/my-weird-school/listening-library.json",
+      "url": "sources/assets/pronunciation-canvas/my-weird-school/listening-library.json",
+      "bytes": 115741,
+      "sha256": "4a1d22fd74a68e2e26fee6a4326a6a65390e2ef9bb350063f8e9202be19c56a7"
+    },
+    {
+      "path": "assets/pronunciation-canvas/my-weird-school/mp3-index.json",
+      "url": "sources/assets/pronunciation-canvas/my-weird-school/mp3-index.json",
+      "bytes": 270164,
+      "sha256": "73c2df5ff29fde7bec0da78158aba50445748e22b12e8860a6a0590166ec9d06"
+    },
+    {
+      "path": "assets/pronunciation-canvas/my-weird-school/MWS_C25_V01_MP3_INDEX.csv",
+      "url": "sources/assets/pronunciation-canvas/my-weird-school/MWS_C25_V01_MP3_INDEX.csv",
+      "bytes": 3636,
+      "sha256": "f3513016350b5f1662f7b55f711031405b4b0a2800ffb3b98949d78b848491ae"
+    },
+    {
+      "path": "assets/pronunciation-canvas/my-weird-school/MWS_C25_V01_MP3_INDEX.json",
+      "url": "sources/assets/pronunciation-canvas/my-weird-school/MWS_C25_V01_MP3_INDEX.json",
+      "bytes": 7309,
+      "sha256": "d30f6e91a36fe562772bee5ef944591eb4c9fc0ed8fb402168ac70e0162489e8"
+    },
+    {
+      "path": "assets/pronunciation-canvas/my-weird-school/my-weird-school-c25-recovery-canvas.html",
+      "url": "sources/assets/pronunciation-canvas/my-weird-school/my-weird-school-c25-recovery-canvas.html",
+      "bytes": 75673,
+      "sha256": "c9d9281da8ceadd2c9e4ba88c0b1cb2b1c4e6e6ec9acefb4f653b43dda8e6d1b"
+    },
+    {
+      "path": "assets/pronunciation-canvas/my-weird-school/my-weird-school-canvas.html",
+      "url": "sources/assets/pronunciation-canvas/my-weird-school/my-weird-school-canvas.html",
+      "bytes": 338158,
+      "sha256": "c3b36225ce79f56c468dbd4abde365c7f064a88b1bfe78070e5dd0b052da98b2"
+    },
+    {
+      "path": "assets/pronunciation-canvas/my-weird-school/my-weird-school-remaining-canvas.html",
+      "url": "sources/assets/pronunciation-canvas/my-weird-school/my-weird-school-remaining-canvas.html",
+      "bytes": 146593,
+      "sha256": "9cf0c67866f2f70096158d3e9225b9680fe7c64cacb29e3feceed7772ddae75d"
+    },
+    {
+      "path": "assets/pronunciation-canvas/my-weird-school/my-weird-school-tts-book.json",
+      "url": "sources/assets/pronunciation-canvas/my-weird-school/my-weird-school-tts-book.json",
+      "bytes": 1459500,
+      "sha256": "f4517e25524c7f570519b5e19033f28fd958c3010f3fb292df7a5825a2b5432c"
+    },
+    {
+      "path": "assets/pronunciation-canvas/my-weird-school/release-verification.json",
+      "url": "sources/assets/pronunciation-canvas/my-weird-school/release-verification.json",
+      "bytes": 98841,
+      "sha256": "3aa4facd155a4b84dd4cbd94932ced45324d57c477882b369b7d135ea89729aa"
+    },
+    {
       "path": "assets/pronunciation-canvas/profile.json",
       "url": "sources/assets/pronunciation-canvas/profile.json",
       "bytes": 369,
@@ -1036,6 +1099,12 @@
       "sha256": "487a688706030ba2ea94e6fadb739b13294b7c3e3a3e6363abb470498898220c"
     },
     {
+      "path": "references/MY_WEIRD_SCHOOL_PRONUNCIATION_RELEASE.md",
+      "url": "sources/references/MY_WEIRD_SCHOOL_PRONUNCIATION_RELEASE.md",
+      "bytes": 5236,
+      "sha256": "5e2fbfa82f5c27bc922bbb7bf1f253a197438167cb6df65a4eff6ba34eeea384"
+    },
+    {
       "path": "references/PARAGRAPH_JUMP_CUTS.md",
       "url": "sources/references/PARAGRAPH_JUMP_CUTS.md",
       "bytes": 3390,
@@ -1056,8 +1125,8 @@
     {
       "path": "references/PRONUNCIATION_CANVAS_CONTRACT.md",
       "url": "sources/references/PRONUNCIATION_CANVAS_CONTRACT.md",
-      "bytes": 3314,
-      "sha256": "bf8f2f71c476b928b01140b70b11806214c8671d44276b24aeb2940141f49022"
+      "bytes": 3568,
+      "sha256": "1c35646c73c4008c3ca8c6a4dcdbb52c82e67ecd3361f9aebaf5c855f3cb4ae5"
     },
     {
       "path": "references/READER_FEATURE_PARITY.md",
@@ -1122,8 +1191,8 @@
     {
       "path": "scripts/build_playbook.py",
       "url": "sources/scripts/build_playbook.py",
-      "bytes": 27482,
-      "sha256": "81dda57ad1a06e1a58becf021d634a7db1f3b0fd6f3dd93e384ddae50db1b142"
+      "bytes": 28240,
+      "sha256": "03c00ab3ee09daf775770b3bcebfca242a674f1ea83eca319c3a59e075508d8c"
     },
     {
       "path": "scripts/build_resource_hub.py",
@@ -1222,6 +1291,12 @@
       "sha256": "8aa179427e584b3ea180b46c00b7d456edeafcd8829bebbb244199bc74ac140d"
     },
     {
+      "path": "scripts/verify_mws_pronunciation_release.py",
+      "url": "sources/scripts/verify_mws_pronunciation_release.py",
+      "bytes": 3767,
+      "sha256": "a28685c0db42020ccf4d2cb9e19ad6b71945151936ed2243a6fa5e3f5703801e"
+    },
+    {
       "path": "scripts/verify_paragraph_cuts.py",
       "url": "sources/scripts/verify_paragraph_cuts.py",
       "bytes": 2495,
@@ -1242,8 +1317,8 @@
     {
       "path": "scripts/verify_pronunciation_canvas.py",
       "url": "sources/scripts/verify_pronunciation_canvas.py",
-      "bytes": 4093,
-      "sha256": "6dc39e2e98536eef2c15ad0c26c128925dcb4bcd614c7f65bd5d2654ecce63b5"
+      "bytes": 6079,
+      "sha256": "00aa43347b763cafabbb86cea9e7339a5b55431b219d1e6fb8f87196905d3944"
     },
     {
       "path": "scripts/verify_reader_features.py",
@@ -1258,10 +1333,52 @@
       "sha256": "2ec56edb3d9bba29285f67c010a9866ad35cb4d6c8522e4ea5525b1f99d0f745"
     },
     {
+      "path": "workbook-production/build_my_weird_school_missing_tts.py",
+      "url": "sources/workbook-production/build_my_weird_school_missing_tts.py",
+      "bytes": 8253,
+      "sha256": "137c515e33a9aeddfed675dee75855cf50219bbd235a5c8136caefb439c31073"
+    },
+    {
+      "path": "workbook-production/build_my_weird_school_tts.py",
+      "url": "sources/workbook-production/build_my_weird_school_tts.py",
+      "bytes": 6368,
+      "sha256": "f25a1e118ad50cf0c8c4e52d8c975af3ffc7c1afe43e14ae68c0a0d875ec02e2"
+    },
+    {
+      "path": "workbook-production/build_workbook_mp3.py",
+      "url": "sources/workbook-production/build_workbook_mp3.py",
+      "bytes": 18232,
+      "sha256": "ab998b16fa253d24265efd2a02d745b7c4ee1338694c3dfe10d050f716971475"
+    },
+    {
+      "path": "workbook-production/my-weird-school-playback.js",
+      "url": "sources/workbook-production/my-weird-school-playback.js",
+      "bytes": 2650,
+      "sha256": "20dfb58f546c7f8326fdee1f1e961fbcc517daad634b51c8b159f3ba0d0fc476"
+    },
+    {
+      "path": "workbook-production/pronunciation-voice.json",
+      "url": "sources/workbook-production/pronunciation-voice.json",
+      "bytes": 47,
+      "sha256": "19d2572748270396f233b8e46973284adc9c183db987e2baf8304e54836968b4"
+    },
+    {
+      "path": "workbook-production/stage_gacrux_release.py",
+      "url": "sources/workbook-production/stage_gacrux_release.py",
+      "bytes": 10177,
+      "sha256": "b8030e49d9349d4460f483b75b1b1a5eec05cce6aea36c055a71bd0768c8313e"
+    },
+    {
+      "path": "workbook-production/stage_my_weird_school_release.py",
+      "url": "sources/workbook-production/stage_my_weird_school_release.py",
+      "bytes": 7717,
+      "sha256": "c1115d1dced9952e53bee048c7dc7b3e76448323b1d9ec063d56161dbe3888c3"
+    },
+    {
       "path": "CONTENT_MANIFEST.json",
       "url": "sources/CONTENT_MANIFEST.json",
-      "bytes": 22627,
-      "sha256": "4b5838bc442778c75a4564d537c829f2db4ee5447892a108beeef992807dbc4d"
+      "bytes": 25061,
+      "sha256": "dfd4587b04138230b729f2af098755004ddd010fc329ac1e460d2235e7ca0f32"
     }
   ]
 }

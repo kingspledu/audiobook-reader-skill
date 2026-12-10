@@ -67,6 +67,32 @@ def verify_public_templates():
         chapters = list(range(template['first_unit'], template['last_unit'] + 1))
         count = verify_canvas(folder / template['file'], index, profile, chapters)
         print(f'PASS {template["file"]}: {len(chapters)} units, {count} {profile["voice"]} expressions')
+    mws = folder / 'my-weird-school'
+    mws_index = json.loads((mws / 'mp3-index.json').read_text(encoding='utf-8'))
+    for name, first, last, size in (
+        ('my-weird-school-canvas.html', 1, 34, 680),
+        ('my-weird-school-remaining-canvas.html', 26, 34, 180),
+    ):
+        count = verify_canvas(mws / name, mws_index, profile, list(range(first, last + 1)))
+        if count != size:
+            raise ValueError(f'{name}: unexpected item count')
+        print(f'PASS {name}: {count} {profile["voice"]} expressions')
+    recovery = (mws / 'my-weird-school-c25-recovery-canvas.html').read_text(encoding='utf-8')
+    episode = value_after(recovery, 'const originalEpisode = ')
+    turns = [turn for scene in episode['scenes'] for turn in scene['segments']]
+    rows = mws_index['25']['entries'][13:15]
+    if (episode['chapter'] != 25 or len(turns) != 2 or
+            'mp3-recovery-index-1' not in recovery or 'order:[13, 14][input.index]' not in recovery or
+            [(turn['text'], turn['voice'], Path(turn['filename']).with_suffix('.mp3').name) for turn in turns] !=
+            [(row['text'], row['voice'], row['filename']) for row in rows]):
+        raise ValueError('The C25 recovery file is not limited to the two missing items')
+    receipt = json.loads((mws / 'release-verification.json').read_text(encoding='utf-8'))
+    remaining = [{'lesson_id': mws_index['25']['lesson_id'], 'test': row['test'], 'item': row['item'], 'text': row['text']} for row in rows]
+    paths = {'audio/my-weird-school/v1/' + row['filename'] for group in mws_index.values() for row in group['entries']}
+    paths -= {'audio/my-weird-school/v1/' + row['filename'] for row in rows}
+    if receipt['browser_tts'] != remaining or set(receipt['mp3_sha256']) != paths or len(paths) != 678:
+        raise ValueError('The My Weird School release receipt has incomplete or mismatched coverage')
+    print('PASS My Weird School recovery scope and release coverage: 678 MP3s and 2 TTS positions')
 
 
 if __name__ == '__main__':
